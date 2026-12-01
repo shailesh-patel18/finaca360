@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-tone="ice"] {
+  --surface-bg: #f5f8ff;
+  --surface-card: #ffffff;
+  --surface-card-border: rgba(6, 41, 182, 0.10);
+  --text-primary: #061333;
+  --text-secondary: #3d4c6b;
+  --text-eyebrow: #0629b6;
+  --accent-primary: #0629b6;
+  --focus-ring-offset: #f5f8ff;
+}
+
+[data-tone="navy"] {
+  --surface-bg: #061333;
+  --surface-card: #0c2052;
+  --surface-card-border: rgba(122, 162, 255, 0.28);
+  --text-primary: #ffffff;
+  --text-secondary: #d4def2;
+  --text-eyebrow: #7aa2ff;
+  --accent-primary: #7aa2ff;
+  --focus-ring-offset: #061333;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f5f8ff;
+    color: #061333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: #f5f8ff;
+    color: #061333;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.06;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #0629b6;
+    outline-offset: 2px;
+  }
+}
+
+section#problem,
+section#how-it-works,
+section#features,
+section#privacy,
+section#pricing,
+section#faq,
+section#join {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
+.finaca-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.finaca-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes finacaFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes finacaSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes finacaSheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes finacaModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes finacaCheckDraw {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.finaca-anim-fade {
+  animation: finacaFadeIn 200ms ease-out both;
+}
+
+.finaca-anim-slide-down {
+  animation: finacaSlideDown 220ms ease-out both;
+}
+
+.finaca-anim-sheet-up {
+  animation: finacaSheetUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.finaca-anim-modal-pop {
+  animation: finacaModalPop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.finaca-anim-check {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: finacaCheckDraw 420ms ease-out 100ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finaca-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .finaca-anim-check {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

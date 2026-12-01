@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-01T13:24:40.321Z",
+  "summary": "0 serious or critical accessibility violations across all audited routes and viewports.",
+  "audits": {
+    "desktop_1440": {
+      "url": "/",
+      "viewport": "1440x900",
+      "passesCount": 44,
+      "violationsCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "mobile_390": {
+      "url": "/",
+      "viewport": "390x844",
+      "passesCount": 44,
+      "violationsCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "privacy": {
+      "url": "/privacy",
+      "viewport": "1280x800",
+      "passesCount": 39,
+      "violationsCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "terms": {
+      "url": "/terms",
+      "viewport": "1280x800",
+      "passesCount": 39,
+      "violationsCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "about": {
+      "url": "/about",
+      "viewport": "1280x800",
+      "passesCount": 38,
+      "violationsCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "contact": {
+      "url": "/contact",
+      "viewport": "1280x800",
+      "passesCount": 38,
+      "violationsCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    }
+  }
+}

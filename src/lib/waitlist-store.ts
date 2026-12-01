@@ -1,0 +1,231 @@
+import crypto from "crypto";
+import fs from "fs/promises";
+import path from "path";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+export interface WaitlistRecord {
+  id: string;
+  email: string;
+  referral_code: string;
+  referred_by: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  landing_path: string | null;
+  referrer: string | null;
+  device: string | null;
+  locale: string | null;
+  created_at: string;
+  unsubscribed: boolean;
+}
+
+export type NewWaitlistRecord = Omit<WaitlistRecord, "id" | "created_at" | "unsubscribed">;
+
+export interface WaitlistStore {
+  findByEmail(email: string): Promise<WaitlistRecord | null>;
+  referralCodeExists(code: string): Promise<boolean>;
+  insert(input: NewWaitlistRecord): Promise<{ record: WaitlistRecord; position: number }>;
+  getPosition(record: WaitlistRecord): Promise<number>;
+  listAll(): Promise<WaitlistRecord[]>;
+}
+
+const LOCAL_FILE_PATH = path.join(process.cwd(), ".data", "waitlist.json");
+let localWriteLock: Promise<void> = Promise.resolve();
+
+async function withLocalLock<T>(task: () => Promise<T>): Promise<T> {
+  const previous = localWriteLock;
+  let release!: () => void;
+  localWriteLock = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await previous;
+  try {
+    return await task();
+  } finally {
+    release();
+  }
+}
+
+async function readLocalRecords(): Promise<WaitlistRecord[]> {
+  try {
+    const raw = await fs.readFile(LOCAL_FILE_PATH, "utf8");
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as WaitlistRecord[]) : [];
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "ENOENT") {
+      return [];
+    }
+    throw error;
+  }
+}
+
+async function writeLocalRecords(records: WaitlistRecord[]): Promise<void> {
+  await fs.mkdir(path.dirname(LOCAL_FILE_PATH), { recursive: true });
+  await fs.writeFile(LOCAL_FILE_PATH, JSON.stringify(records, null, 2), "utf8");
+}
+
+class LocalJsonWaitlistStore implements WaitlistStore {
+  async findByEmail(email: string): Promise<WaitlistRecord | null> {
+    const records = await readLocalRecords();
+    return records.find((r) => r.email === email) ?? null;
+  }
+
+  async referralCodeExists(code: string): Promise<boolean> {
+    const records = await readLocalRecords();
+    return records.some((r) => r.referral_code === code);
+  }
+
+  async insert(input: NewWaitlistRecord): Promise<{ record: WaitlistRecord; position: number }> {
+    return withLocalLock(async () => {
+      const records = await readLocalRecords();
+      const existing = records.find((r) => r.email === input.email);
+      if (existing) {
+        const position = records.findIndex((r) => r.id === existing.id) + 1;
+        return { record: existing, position };
+      }
+
+      const record: WaitlistRecord = {
+        ...input,
+        id: crypto.randomUUID(),
+        created_at: new Date().toISOString(),
+        unsubscribed: false,
+      };
+      records.push(record);
+      await writeLocalRecords(records);
+      return { record, position: records.length };
+    });
+  }
+
+  async getPosition(record: WaitlistRecord): Promise<number> {
+    const records = await readLocalRecords();
+    const index = records.findIndex((r) => r.id === record.id);
+    return index >= 0 ? index + 1 : records.length;
+  }
+
+  async listAll(): Promise<WaitlistRecord[]> {
+    return readLocalRecords();
+  }
+}
+
+class NoopWebSocket {}
+
+class SupabaseWaitlistStore implements WaitlistStore {
+  private readonly client: SupabaseClient;
+
+  constructor(url: string, serviceRoleKey: string) {
+    this.client = createClient(url, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      // Node 20 lacks a native global WebSocket; disable Realtime transport for server REST-only calls.
+      realtime: {
+        transport: NoopWebSocket as unknown as NonNullable<
+          Parameters<typeof createClient>[2]
+        >["realtime"] extends { transport?: infer T }
+          ? T
+          : never,
+      },
+    });
+  }
+
+  async findByEmail(email: string): Promise<WaitlistRecord | null> {
+    const { data, error } = await this.client
+      .from("waitlist")
+      .select("*")
+      .eq("email", email)
+      .maybeSingle();
+
+  if (error) {
+      if (error.code === "PGRST205") {
+        throw new Error(
+          "Supabase table public.waitlist not found. Run supabase/schema.sql in Supabase Dashboard -> SQL Editor."
+        );
+      }
+      throw new Error(`Supabase query error: ${error.message}`);
+    }
+    return (data as WaitlistRecord | null) ?? null;
+  }
+
+  async referralCodeExists(code: string): Promise<boolean> {
+    const { data, error } = await this.client
+      .from("waitlist")
+      .select("id")
+      .eq("referral_code", code)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Supabase referral check error: ${error.message}`);
+    }
+    return Boolean(data);
+  }
+
+  async insert(input: NewWaitlistRecord): Promise<{ record: WaitlistRecord; position: number }> {
+    const { data, error } = await this.client
+      .from("waitlist")
+      .insert(input)
+      .select("*")
+      .single();
+
+    if (error) {
+      // Unique email violation: idempotent return
+      if (error.code === "23505") {
+        const existing = await this.findByEmail(input.email);
+        if (existing) {
+          const position = await this.getPosition(existing);
+          return { record: existing, position };
+        }
+      }
+      throw new Error(`Supabase insert error: ${error.message}`);
+    }
+
+    const record = data as WaitlistRecord;
+    const position = await this.getPosition(record);
+    return { record, position };
+  }
+
+  async getPosition(record: WaitlistRecord): Promise<number> {
+    const { count, error } = await this.client
+      .from("waitlist")
+      .select("id", { count: "exact", head: true })
+      .lte("created_at", record.created_at);
+
+    if (error) {
+      return 1;
+    }
+    return Math.max(1, count ?? 1);
+  }
+
+  async listAll(): Promise<WaitlistRecord[]> {
+    const { data, error } = await this.client
+      .from("waitlist")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw new Error(`Supabase list error: ${error.message}`);
+    }
+    return (data as WaitlistRecord[]) ?? [];
+  }
+}
+
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export function generateReferralCode(length = 8): string {
+  const bytes = crypto.randomBytes(length);
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    const byte = bytes[i] ?? 0;
+    result += CODE_ALPHABET[byte % CODE_ALPHABET.length];
+  }
+  return result;
+}
+
+export function getWaitlistStore(): WaitlistStore {
+  const url =
+    process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+
+  if (url && key) {
+    return new SupabaseWaitlistStore(url, key);
+  }
+  return new LocalJsonWaitlistStore();
+}
