@@ -1,3 +1,4 @@
+import { COPY } from "@/content/copy";
 import { PRICING_CONTENT } from "@/content/pricing";
 import { SITE_CONFIG } from "@/content/site";
 
@@ -49,6 +50,12 @@ export function StructuredData() {
       logo: `${SITE_CONFIG.url}/icon.svg`,
       email: SITE_CONFIG.contactEmail,
       description: SITE_CONFIG.description,
+      founder: {
+        "@type": "Person",
+        name: COPY.aboutSection.founderCard.name,
+        image: `${SITE_CONFIG.url}${COPY.aboutSection.founderCard.avatarSrc}`,
+        sameAs: COPY.aboutSection.founderCard.linkedinUrl,
+      },
       sameAs: SITE_CONFIG.footer.socialLinks.map((social) => social.href),
     },
     {

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-02T07:28:59.356Z",
+  "generatedAt": "2026-12-02T09:07:50.689Z",
   "summary": "0 serious or critical accessibility violations across all audited routes and viewports.",
   "audits": {
     "desktop_1440": {
       "url": "/",
       "viewport": "1440x900",
-      "passesCount": 52,
+      "passesCount": 54,
       "violationsCount": 0,
       "seriousOrCriticalCount": 0,
       "violations": []
@@ -13,7 +13,7 @@
     "mobile_390": {
       "url": "/",
       "viewport": "390x844",
-      "passesCount": 48,
+      "passesCount": 50,
       "violationsCount": 0,
       "seriousOrCriticalCount": 0,
       "violations": []
@@ -37,7 +37,7 @@
     "about": {
       "url": "/about",
       "viewport": "1280x800",
-      "passesCount": 38,
+      "passesCount": 40,
       "violationsCount": 0,
       "seriousOrCriticalCount": 0,
       "violations": []

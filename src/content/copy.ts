@@ -363,6 +363,9 @@ export const COPY = {
     founderCard: {
       name: "Shailesh Patel",
       role: "Founder & Product Builder · Finaca",
+      avatarSrc: "/images/shailesh-patel.jpg",
+      avatarAlt: "Portrait of Shailesh Patel, Founder of Finaca",
+      linkedinUrl: "https://www.linkedin.com/in/shailesh-patel-3102bb277",
       note: "\"We didn't build another bank or another spreadsheet. If Finaca saves you from chasing just one overdue client or catching one forgotten fee, it pays for an entire year of Pro.\"",
     },
     whatWeSolveTitle: "What V1 solves out of the box",

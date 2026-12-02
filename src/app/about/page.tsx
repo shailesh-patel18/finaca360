@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Card, Container, Eyebrow, Heading, Section, buttonStyles } from "@/components/ui";
 import { COPY } from "@/content/copy";
@@ -50,16 +51,44 @@ export default function AboutPage() {
             {aboutSection.founderCard.note}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-4">
-            <div>
-              <p className="text-sm font-bold text-navy">{aboutSection.founderCard.name}</p>
-              <p className="text-xs text-navy-muted">{aboutSection.founderCard.role}</p>
+            <div className="flex items-center gap-3.5">
+              <Image
+                src={aboutSection.founderCard.avatarSrc}
+                alt={aboutSection.founderCard.avatarAlt}
+                width={72}
+                height={72}
+                className="h-16 w-16 shrink-0 rounded-full object-cover object-top shadow-xs ring-2 ring-cobalt/25"
+              />
+              <div>
+                <p className="text-sm font-bold text-navy">{aboutSection.founderCard.name}</p>
+                <p className="text-xs text-navy-muted">{aboutSection.founderCard.role}</p>
+              </div>
             </div>
-            <a
-              href={SITE_CONFIG.contactMailto}
-              className="text-sm font-semibold text-cobalt underline underline-offset-4 hover:text-navy"
-            >
-              {SITE_CONFIG.contactEmail}
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={aboutSection.founderCard.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-pill border border-cobalt/25 bg-ice px-3.5 py-1.5 text-xs font-semibold text-cobalt transition-colors hover:border-cobalt hover:bg-cobalt-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                LinkedIn profile
+              </a>
+              <a
+                href={SITE_CONFIG.contactMailto}
+                className="text-sm font-semibold text-cobalt underline underline-offset-4 hover:text-navy"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </div>
           </div>
         </Card>
 

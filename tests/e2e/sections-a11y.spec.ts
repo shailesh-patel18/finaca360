@@ -99,6 +99,14 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
       await locator.screenshot({ path: path.join(SCREENSHOT_DIR, `${sec.name}-1280.png`) });
     }
 
+    // Verify Founder photo loaded properly & LinkedIn link present
+    const founderImg = page.locator('section#about img[alt*="Shailesh Patel"]');
+    await expect(founderImg).toBeVisible();
+    expect(await founderImg.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    await expect(
+      page.locator('section#about a[href="https://www.linkedin.com/in/shailesh-patel-3102bb277"]')
+    ).toBeVisible();
+
     // Check Pricing Monthly / Yearly toggle
     const plusAmount = page.getByTestId("pricing-amount-plus");
     await expect(plusAmount).toHaveText("$29");
