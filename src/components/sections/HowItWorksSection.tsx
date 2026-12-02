@@ -33,7 +33,7 @@ function StepPhoneScreen({ step }: { step: HowItWorksStepCopy }) {
         </div>
         <div className="mx-auto flex items-center gap-1 text-[8.5px] font-semibold text-navy-muted">
           <span className="h-1.5 w-1.5 rounded-full bg-mint-dark" />
-          <span>On-device only</span>
+          <span>Read-only access</span>
         </div>
       </div>
     );
@@ -67,14 +67,13 @@ function StepPhoneScreen({ step }: { step: HowItWorksStepCopy }) {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <rect x="9" y="2" width="6" height="12" rx="3" />
-                <path d="M5 10a7 7 0 0 0 14 0" />
-                <path d="M12 17v5" />
+                <path d="M22 2L11 13" />
+                <path d="M22 2L15 22l-4-9-9-4 20-7z" />
               </svg>
             </span>
           </div>

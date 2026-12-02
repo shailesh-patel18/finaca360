@@ -14,39 +14,39 @@ export const FAQ_CONTENT: FaqContent = {
   items: [
     {
       id: "is-my-data-safe",
-      question: "Is my data safe?",
+      question: "Is my business data safe?",
       answer:
-        "Your spending is processed on your phone. We only read payment messages, never OTPs or personal chats, and you can export or delete your data anytime.",
+        "Yes. Finaca uses read-only connections and never stores bank passwords or moves money. Your records are never sold or used for ads, and you can export or delete everything anytime.",
     },
     {
       id: "which-countries",
-      question: "Which countries does it work in?",
+      question: "Which countries and currencies work?",
       answer:
-        "Finaca works in any currency worldwide. Automatic payment alert capture launches on Android alongside iOS import, voice, and text entry.",
+        "Finaca works worldwide across USD, GBP, EUR, CAD, AUD, and more—built for freelancers and small teams billing clients across borders.",
     },
     {
-      id: "does-it-work-on-iphone",
-      question: "Does it work on iPhone?",
+      id: "who-is-it-for",
+      question: "Who is Finaca built for?",
       answer:
-        "Yes. iOS supports import, voice and text entry. Automatic message capture is Android-only because of platform rules.",
+        "Solo freelancers, consultants, creators, agencies, and small business owners who want faster client payments and clear profit without complicated accounting software.",
     },
     {
-      id: "will-it-really-be-free",
-      question: "Will it really be free?",
+      id: "do-i-need-accounting",
+      question: "Do I need to know accounting?",
       answer:
-        "Yes. The Free plan covers everything you need to track spending. Plus adds extras like unlimited accounts and PDF reports.",
+        "No. Finaca speaks plain English—not accounting jargon. Connect your account or upload a statement and see what is safe to pay yourself right away.",
     },
     {
       id: "when-does-it-launch",
       question: "When does it launch?",
       answer:
-        "We're opening early access in waves. Join the waitlist and we'll email you first.",
+        "We're opening early access in waves on web, iOS, and Android. Join the waitlist and lock in 3 months of Pro free.",
     },
     {
       id: "opt-out-meaning",
       question: "What does 'You can opt out anytime' mean?",
       answer:
-        "Every email we send has an unsubscribe link, and you can ask us to delete your email at any time.",
+        "Every email we send has a one-click unsubscribe link, and you can ask us to delete your waitlist record at any time.",
     },
   ],
 };

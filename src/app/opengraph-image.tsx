@@ -129,7 +129,7 @@ export default function OpenGraphImage() {
               {COPY.hero.primaryCta}
             </div>
             <span style={{ fontSize: "18px", color: "#B8C7E5" }}>
-              3 months of Plus free at launch
+              3 months of Pro free at launch
             </span>
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function OpenGraphImage() {
                 fontWeight: 600,
               }}
             >
-              <span>On track</span>
+              <span>Healthy cash</span>
               <span
                 style={{
                   width: "5px",
@@ -203,7 +203,7 @@ export default function OpenGraphImage() {
                   backgroundColor: "#A8E6CF",
                 }}
               />
-              <span>Private by design</span>
+              <span>Read-only &amp; private</span>
             </div>
           </div>
         </div>

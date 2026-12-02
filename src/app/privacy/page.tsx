@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Pre-launch privacy policy for the Finaca waitlist and privacy-first automatic spending tracker app.",
+    "Pre-launch privacy policy for the Finaca waitlist and read-only freelancer cashflow platform.",
   alternates: {
     canonical: "/privacy",
   },
@@ -24,16 +24,16 @@ export default function PrivacyPage() {
             <Badge variant="ice-cobalt">This is a pre-launch policy</Badge>
           </div>
           <Heading as="h1" tone="light">
-            Your data stays yours.
+            Read-only. Your money never moves.
           </Heading>
           <p className="text-sm font-medium text-navy-muted">
             Effective date: December 1, 2026
           </p>
           <p className="text-base leading-relaxed text-navy-muted sm:text-lg">
-            Finaca is built around a simple principle: your financial life belongs
-            on your phone, not in someone else&apos;s ad profile. This policy explains
-            how we handle information for our pre-launch waitlist website and how
-            the Finaca mobile app is designed to work when it launches.
+            Finaca is built around a simple rule: your business cashflow belongs to
+            you, never to lenders or advertisers. This policy explains how we handle
+            information for our pre-launch waitlist website and how Finaca handles
+            connected accounts when it launches.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             <p className="text-base leading-relaxed text-navy-muted">
               We use your email address solely to notify you about Finaca&apos;s
               launch, early-access invitations, and your early-member offer (3
-              months of Plus free at launch).
+              months of Pro free at launch).
             </p>
             <p className="text-base leading-relaxed text-navy-muted">
               We never sell your email address, rent our list, run third-party
@@ -73,26 +73,25 @@ export default function PrivacyPage() {
 
           <Card variant="light" padding="lg" className="space-y-3">
             <h2 className="text-xl font-bold text-navy">
-              3. How the Finaca app handles your money data
+              3. How Finaca handles your business records
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              When Finaca launches on iOS and Android, your transaction parsing and
-              budgeting calculations are designed to run directly{" "}
-              <strong className="font-semibold text-navy">on your device</strong>.
+              When Finaca launches on web, iOS, and Android, all bank and card
+              connections are designed to be strictly{" "}
+              <strong className="font-semibold text-navy">read-only</strong>.
             </p>
             <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-navy-muted">
               <li>
-                On Android (only if you explicitly grant permission), Finaca reads
-                only bank and card payment alert messages. We never read OTPs,
-                verification codes, or personal chats.
+                Finaca never stores your bank passwords and cannot transfer funds,
+                issue payments, or alter your accounts.
               </li>
               <li>
-                On iOS, automatic SMS reading is not permitted by platform rules,
-                so spending is added through statement import, voice, or text entry.
+                Your invoices, work vs. personal tags, and fee alerts are used only
+                to calculate your cashflow and prepare optional exports you trigger.
               </li>
               <li>
-                No data leaves your phone unless you choose optional cloud backup or
-                export a copy yourself. You can export or delete your data anytime.
+                We never sell your business data to credit bureaus, brokers, or loan
+                advertisers. You can export or permanently delete your account data anytime.
               </li>
             </ul>
           </Card>

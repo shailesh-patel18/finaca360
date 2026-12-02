@@ -33,13 +33,14 @@ test.describe("Phase 3 Hero, 3D phone stage, StatusOrb, and Trust strip", () => 
     // H1 visible immediately without waiting for 3D
     const h1 = page.getByRole("heading", {
       level: 1,
-      name: "Know what's safe to spend, every day.",
+      name: "Get paid faster. Know what's safe to keep.",
     });
     await expect(h1).toBeVisible();
-    await expect(page.getByText("Private by design", { exact: true })).toBeVisible();
-    await expect(page.getByText("Biometric lock", { exact: true })).toBeVisible();
-    await expect(page.getByText("No ads, ever", { exact: true })).toBeVisible();
-    await expect(page.getByText("Works in any currency", { exact: true })).toBeVisible();
+    const trustStrip = page.getByLabel("Key privacy and product guarantees");
+    await expect(trustStrip.getByText("Read-only access", { exact: true })).toBeVisible();
+    await expect(trustStrip.getByText("Get paid on time", { exact: true })).toBeVisible();
+    await expect(trustStrip.getByText("No ads, ever", { exact: true })).toBeVisible();
+    await expect(trustStrip.getByText("Works in any currency", { exact: true })).toBeVisible();
 
     await page.evaluate(() => document.fonts.ready);
 
@@ -47,21 +48,21 @@ test.describe("Phase 3 Hero, 3D phone stage, StatusOrb, and Trust strip", () => 
     await page.waitForTimeout(1200);
 
     // Interactive orb state buttons
-    const onTrackBtn = page.getByRole("button", { name: "On track" });
-    const nearLimitBtn = page.getByRole("button", { name: "Near limit" });
-    const overBudgetBtn = page.getByRole("button", { name: "Over budget" });
+    const healthyBtn = page.getByRole("button", { name: "Healthy cash" });
+    const lateBtn = page.getByRole("button", { name: "Late invoices" });
+    const crunchBtn = page.getByRole("button", { name: "Cash crunch" });
 
-    await expect(onTrackBtn).toHaveAttribute("aria-pressed", "true");
-    await nearLimitBtn.click();
-    await expect(nearLimitBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(onTrackBtn).toHaveAttribute("aria-pressed", "false");
+    await expect(healthyBtn).toHaveAttribute("aria-pressed", "true");
+    await lateBtn.click();
+    await expect(lateBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(healthyBtn).toHaveAttribute("aria-pressed", "false");
 
-    await overBudgetBtn.click();
-    await expect(overBudgetBtn).toHaveAttribute("aria-pressed", "true");
+    await crunchBtn.click();
+    await expect(crunchBtn).toHaveAttribute("aria-pressed", "true");
 
-    // Reset back to On track for hero screenshot comparison against Image 12
-    await onTrackBtn.click();
-    await expect(onTrackBtn).toHaveAttribute("aria-pressed", "true");
+    // Reset back to Healthy cash
+    await healthyBtn.click();
+    await expect(healthyBtn).toHaveAttribute("aria-pressed", "true");
     await page.waitForTimeout(450);
 
     await page.screenshot({
@@ -118,7 +119,7 @@ test.describe("Phase 3 Hero, 3D phone stage, StatusOrb, and Trust strip", () => 
     await expect(page.locator("canvas")).toHaveCount(0);
 
     // Orb state buttons still morph CSS orb smoothly
-    await page.getByRole("button", { name: "Near limit" }).click();
+    await page.getByRole("button", { name: "Late invoices" }).click();
     await expect(
       page.getByTestId("desktop-hero-fallback").locator('[data-orb-status="amber"]')
     ).toBeVisible();

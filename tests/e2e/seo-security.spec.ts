@@ -32,7 +32,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect(htmlLang).toBe("en-US");
 
     const title = await page.title();
-    expect(title).toBe("Finaca: Know what's safe to spend, every day");
+    expect(title).toBe("Finaca: Get paid faster and know your true profit");
     expect(title.length).toBeLessThanOrEqual(60);
 
     const description = await page
@@ -40,9 +40,9 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
       .getAttribute("content");
     expect(description).toBeTruthy();
     expect((description ?? "").length).toBeLessThanOrEqual(155);
-    expect(description?.toLowerCase()).toContain("private spending tracker");
+    expect(description?.toLowerCase()).toContain("freelancers");
     expect(description?.toLowerCase()).toContain("waitlist");
-    expect(description).toContain("iOS and Android");
+    expect(description).toContain("small businesses");
 
     const canonical = await page
       .locator('link[rel="canonical"]')
@@ -96,7 +96,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
 
     const softwareApp = parsedSchemas.find((s) => s["@type"] === "SoftwareApplication");
     expect(softwareApp?.applicationCategory).toBe("FinanceApplication");
-    expect(softwareApp?.operatingSystem).toBe("Android, iOS");
+    expect(softwareApp?.operatingSystem).toBe("Web, Android, iOS");
     expect(Array.isArray(softwareApp?.offers)).toBe(true);
     expect((softwareApp?.offers as unknown[]).length).toBeGreaterThanOrEqual(2);
 
@@ -174,14 +174,14 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     const contentRoutes = [
       { path: "/privacy", expectedText: "This is a pre-launch policy" },
       { path: "/terms", expectedText: "This is a pre-launch policy" },
-      { path: "/about", expectedText: "Calm clarity, without giving up your privacy." },
+      { path: "/about", expectedText: "Get paid faster. Know what's safe to keep." },
       { path: "/contact", expectedText: "Get in touch with Finaca" },
     ];
 
     for (const route of contentRoutes) {
       const response = await page.goto(route.path, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(200);
-      await expect(page.getByText(route.expectedText)).toBeVisible();
+      await expect(page.getByText(route.expectedText).first()).toBeVisible();
 
       const bodyText = (await page.locator("body").innerText()).toLowerCase();
       expect(bodyText).not.toContain("bank-grade");

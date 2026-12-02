@@ -42,12 +42,12 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Verify all section headings
     const expectedHeadings = [
-      "Know what's safe to spend, every day.",
-      "Most money apps get abandoned in 2 weeks.",
-      "Set up in 2 minutes.",
-      "Everything you need. Nothing you don't.",
-      "Your data stays yours.",
-      "Free to start. Upgrade when you're ready.",
+      "Get paid faster. Know what's safe to keep.",
+      "Working hard shouldn't leave your bank empty.",
+      "Clarity in 2 minutes.",
+      "Everything that protects your profit.",
+      "Read-only. Your money never moves.",
+      "Start free. Upgrade when it pays for itself.",
       "Questions, answered.",
       "Be first to try Finaca.",
     ];
@@ -82,12 +82,12 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Check Pricing Monthly / Yearly toggle
     const plusAmount = page.getByTestId("pricing-amount-plus");
-    await expect(plusAmount).toHaveText("$4.99");
+    await expect(plusAmount).toHaveText("$29");
     await page.getByRole("button", { name: /Yearly/i }).click();
-    await expect(plusAmount).toHaveText("$39.99");
+    await expect(plusAmount).toHaveText("$249");
     await expect(page.getByTestId("pricing-amount-free")).toHaveText("$0");
     await page.getByRole("button", { name: "Monthly" }).click();
-    await expect(plusAmount).toHaveText("$4.99");
+    await expect(plusAmount).toHaveText("$29");
 
     // Check FAQ accordion: first open by default, one open at a time, mouse + keyboard
     const faqButtons = page.locator("section#faq button[aria-expanded]");

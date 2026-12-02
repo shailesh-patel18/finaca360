@@ -32,7 +32,7 @@ export default function TermsPage() {
           <p className="text-base leading-relaxed text-navy-muted sm:text-lg">
             These pre-launch terms apply to visiting this website and joining the{" "}
             {SITE_CONFIG.name} early-access waitlist. Updated full product terms will
-            be provided when the mobile apps launch on iOS and Android.
+            be provided when {SITE_CONFIG.name} launches across web, iOS, and Android.
           </p>
         </div>
 
@@ -44,8 +44,7 @@ export default function TermsPage() {
             <p className="text-base leading-relaxed text-navy-muted">
               Joining the waitlist reserves your interest in early access to{" "}
               {SITE_CONFIG.name} and qualifies you for our pre-launch offer of 3
-              months of Finaca Plus free when early access opens for your platform
-              and region.
+              months of Finaca Pro free when early access opens for your region.
             </p>
             <p className="text-base leading-relaxed text-navy-muted">
               Waitlist signup does not charge you anything or require payment
@@ -58,10 +57,10 @@ export default function TermsPage() {
               2. Informational guidance only
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              {SITE_CONFIG.name} is a personal spending awareness tool designed to
-              help you see what is safe to spend day to day. Nothing on this website
-              or within Finaca constitutes financial, investment, tax, or legal
-              advice.
+              {SITE_CONFIG.name} is a cashflow and invoice-reminder tool designed to
+              help freelancers and small teams get paid faster and track what is safe
+              to pay themselves. Nothing on this website or within Finaca constitutes
+              certified accounting, tax filing, investment, or legal advice.
             </p>
           </Card>
 

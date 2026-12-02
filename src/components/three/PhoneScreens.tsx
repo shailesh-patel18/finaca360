@@ -120,7 +120,7 @@ export function LeftPhoneScreen() {
         </div>
         <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-mint-light/70 px-2 py-0.5 text-[8.5px] font-semibold text-navy">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-mint-dark" />
-          On-device check
+          1-tap split
         </span>
         <p className="text-[11px] font-bold leading-snug text-navy">
           {phoneMockup.permissionTitle}

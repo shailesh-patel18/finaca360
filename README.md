@@ -1,8 +1,8 @@
-# Finaca — Pre-Launch Waitlist Website
+# Finaca — Global Cashflow & Invoice Assistant Waitlist
 
-Privacy-first automatic spending tracker (iOS & Android, coming soon).
+Pre-launch waitlist website for **Finaca** — helping freelancers and small businesses get paid faster, separate work from personal money, and know what's safe to keep.
 
-> **Tagline:** Your money, tracked. Your data, yours.
+> **Tagline:** Get paid faster. Know what's safe to keep.
 
 ## Tech Stack
 

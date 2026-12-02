@@ -41,10 +41,10 @@ const CONTACT_EMAIL = "hello@finaca.app";
 
 export const SITE_CONFIG: SiteConfig = {
   name: "Finaca",
-  title: "Finaca: Know what's safe to spend, every day",
-  tagline: "Your money, tracked. Your data, yours.",
+  title: "Finaca: Get paid faster and know your true profit",
+  tagline: "Get paid faster. Know what's safe to keep.",
   description:
-    "Finaca is a private spending tracker for iOS and Android. Know what's safe to spend every day without manual entry. Join the waitlist for early access.",
+    "Finaca helps freelancers and small businesses chase late invoices, separate work from personal money, and spot fee leaks. Join the waitlist.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://finaca.app",
   locale: "en-US",
   contactEmail: CONTACT_EMAIL,

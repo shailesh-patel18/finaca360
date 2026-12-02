@@ -1,8 +1,6 @@
 import { COPY } from "@/content/copy";
 import { Chip, Container, Eyebrow, Heading, Reveal, Section } from "@/components/ui";
 
-const WAVEFORM_BARS = [10, 20, 30, 16, 26, 32, 18, 24, 12] as const;
-
 export function FeaturesSection() {
   const { cards } = COPY.features;
 
@@ -114,7 +112,7 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          {/* Card 2: Voice entry (3 cols, Signature Cobalt Blue) */}
+          {/* Card 2: Safe-to-keep number (3 cols, Signature Cobalt Blue) */}
           <div className="lg:col-span-3">
             <div className="flex h-full flex-col justify-between rounded-card border border-cobalt-bright/30 bg-cobalt p-7 text-white shadow-card-dark transition-all duration-200 hover:-translate-y-1 hover:shadow-cobalt-glow motion-reduce:hover:translate-y-0">
               <div>
@@ -125,18 +123,8 @@ export function FeaturesSection() {
               </div>
 
               <div className="mt-6 space-y-3">
-                {/* Mic + CSS waveform */}
-                <div className="flex items-center justify-center gap-2 py-1" aria-hidden="true">
-                  <div className="flex items-center gap-1">
-                    {WAVEFORM_BARS.slice(0, 4).map((h, i) => (
-                      <span
-                        key={i}
-                        style={{ height: `${h}px`, animationDelay: `${i * 120}ms` }}
-                        className="w-1 rounded-full bg-white/55 animate-pulse motion-reduce:animate-none"
-                      />
-                    ))}
-                  </div>
-
+                {/* Shielded Safe-to-Keep Reserve Icon */}
+                <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-cobalt shadow-sm">
                     <svg
                       width="24"
@@ -148,27 +136,15 @@ export function FeaturesSection() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
-                      <rect x="9" y="2" width="6" height="12" rx="3" />
-                      <path d="M5 10a7 7 0 0 0 14 0" />
-                      <line x1="12" y1="17" x2="12" y2="21" />
-                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+                      <path d="m9 12 2 2 4-4" />
                     </svg>
-                  </div>
-
-                  <div className="flex items-center gap-1">
-                    {WAVEFORM_BARS.slice(5).map((h, i) => (
-                      <span
-                        key={i}
-                        style={{ height: `${h}px`, animationDelay: `${(i + 2) * 120}ms` }}
-                        className="w-1 rounded-full bg-white/55 animate-pulse motion-reduce:animate-none"
-                      />
-                    ))}
                   </div>
                 </div>
 
-                {/* Parsed Voice Transcript Pill */}
+                {/* Live Reserve & Safe-to-Keep Pill */}
                 <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 text-xs shadow-xs">
-                  <span className="font-medium text-navy italic">
+                  <span className="font-medium text-navy">
                     {cards.voiceEntry.sampleTranscript}
                   </span>
                   <span className="shrink-0 font-bold text-cobalt tabular-nums">
@@ -283,9 +259,8 @@ export function FeaturesSection() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-                    <path d="M7 2v20" />
-                    <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                   </svg>
                 </span>
                 <p className="text-xs font-medium leading-snug text-navy">
@@ -295,7 +270,7 @@ export function FeaturesSection() {
                   aria-hidden="true"
                   className="ml-auto inline-flex shrink-0 items-center rounded-full bg-mint-light px-2 py-0.5 text-[10px] font-bold text-navy tabular-nums"
                 >
-                  +$42
+                  +$1,400
                 </span>
               </div>
             </div>
@@ -315,7 +290,7 @@ export function FeaturesSection() {
 
               <div className="mt-6 flex items-center justify-between gap-3 rounded-[14px] border border-navy/10 bg-ice px-4 py-2.5">
                 <div className="flex items-center gap-1.5">
-                  {(["CSV", "JSON", "PDF"] as const).map((fmt) => (
+                  {(["CSV", "XLSX", "PDF"] as const).map((fmt) => (
                     <span
                       key={fmt}
                       className="rounded-md border border-cobalt/15 bg-white px-2 py-1 text-[10px] font-bold tracking-wider text-cobalt shadow-2xs"

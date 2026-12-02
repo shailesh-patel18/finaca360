@@ -72,7 +72,7 @@ export default function DesignSystemPage() {
               <Eyebrow tone="dark">Brand Mark &amp; Color Palette</Eyebrow>
               <Logo size="lg" tone="dark" />
               <p className="text-base text-slate-200">
-                Your money, tracked. Your data, yours.
+                Get paid faster. Know what&apos;s safe to keep.
               </p>
             </div>
             <div>
@@ -273,9 +273,11 @@ export default function DesignSystemPage() {
                 Cobalt Bento Card
               </p>
               <Heading as="h3" tone="dark">
-                Voice entry
+                Safe-to-keep number
               </Heading>
-              <p className="text-base text-slate-200">Just say it to log it.</p>
+              <p className="text-base text-slate-200">
+                Know what&apos;s yours after taxes and bills.
+              </p>
               <div className="flex items-center gap-3 pt-2">
                 <Button variant="dark-navy" size="sm">
                   Join the waitlist

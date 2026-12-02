@@ -64,7 +64,7 @@ export function StructuredData() {
       "@type": "SoftwareApplication",
       name: SITE_CONFIG.name,
       applicationCategory: "FinanceApplication",
-      operatingSystem: "Android, iOS",
+      operatingSystem: "Web, Android, iOS",
       url: SITE_CONFIG.url,
       description: SITE_CONFIG.description,
       offers,

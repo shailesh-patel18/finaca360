@@ -87,6 +87,7 @@ test.describe("Design system verification", () => {
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, filename),
       fullPage: true,
+      animations: "disabled",
     });
     await testInfo.attach(filename, {
       path: path.join(SCREENSHOT_DIR, filename),

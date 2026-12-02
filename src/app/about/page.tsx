@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why we built Finaca — a calm, privacy-first automatic spending tracker coming soon to iOS and Android.",
+    "Why we built Finaca — helping freelancers and small businesses get paid faster, separate work from personal money, and know their true profit.",
   alternates: {
     canonical: "/about",
   },
@@ -21,7 +21,7 @@ export default function AboutPage() {
             About Finaca
           </Eyebrow>
           <Heading as="h1" tone="light">
-            Calm clarity, without giving up your privacy.
+            Get paid faster. Know what&apos;s safe to keep.
           </Heading>
           <p className="text-lg font-medium text-navy-muted">
             {SITE_CONFIG.tagline}
@@ -30,26 +30,23 @@ export default function AboutPage() {
 
         <div className="mt-10 space-y-6 text-base leading-relaxed text-navy-muted sm:text-lg">
           <p>
-            Most money apps get abandoned within two weeks. Typing every coffee or
-            auto ride feels like a second job, endless pie charts offer lots of
-            data with zero actual answers, and constant credit-card upsells turn
-            everyday budgeting into noisy clutter.
+            Running a freelance business or small team shouldn&apos;t feel like fighting spreadsheets.
+            Chasing overdue client invoices feels awkward, mixing personal and work cards hides
+            whether you actually made money, and accounting tools feel built for CPAs—not busy owners.
           </p>
           <p>
-            We are building Finaca to answer one daily question calmly:{" "}
+            We are building Finaca to answer one everyday question cleanly:{" "}
             <strong className="font-semibold text-navy">
-              What&apos;s safe to spend today?
+              What&apos;s safe to pay myself today?
             </strong>{" "}
-            On Android, Finaca captures bank and card payment alerts automatically; on
-            iOS, you can import statements or log expenses in seconds by voice or
-            text. Smart categories, gentle warnings before you overspend, and
-            plain-language insights keep everything effortless.
+            Finaca sends polite automatic reminders on overdue bills, separates work from personal
+            spending in one tap, flags hidden card and currency fees, and reserves upcoming taxes
+            and bills before showing your true take-home number.
           </p>
           <p>
-            Privacy is not an afterthought — it is the architecture. Your spending
-            is processed on your phone, we never read OTPs or personal chats, there
-            are zero ads and your data is never sold, and you can export or delete
-            everything whenever you want.
+            Trust comes first: connections are strictly read-only, we never store banking passwords
+            or move money, there are zero ads or lender upsells, and you can export or delete your
+            records anytime.
           </p>
         </div>
 

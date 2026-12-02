@@ -84,7 +84,7 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     // Footer landmarks, columns, social icons, copyright
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByText("Your money, tracked. Your data, yours.")).toBeVisible();
+    await expect(footer.getByText("Get paid faster. Know what's safe to keep.")).toBeVisible();
     await expect(footer.getByText("© 2026 Finaca. All rights reserved.")).toBeVisible();
     await expect(footer.getByRole("link", { name: "Finaca on YouTube" })).toHaveAttribute(
       "href",

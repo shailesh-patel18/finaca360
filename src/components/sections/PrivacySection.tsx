@@ -74,7 +74,7 @@ export function PrivacySection() {
                 className="pointer-events-none absolute left-5 top-8 hidden items-center gap-1.5 rounded-full border border-navy/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-navy shadow-soft sm:inline-flex"
               >
                 <span className="h-2 w-2 rounded-full bg-mint-dark" />
-                <span>OTPs: Never read</span>
+                <span>Passwords: Never stored</span>
               </div>
 
               <div
@@ -82,7 +82,7 @@ export function PrivacySection() {
                 className="pointer-events-none absolute right-5 bottom-8 hidden items-center gap-1.5 rounded-full border border-cobalt/15 bg-white px-3 py-1.5 text-[11px] font-semibold text-navy shadow-soft sm:inline-flex"
               >
                 <span className="h-2 w-2 rounded-full bg-cobalt" />
-                <span>Processing: On-device</span>
+                <span>Access: Read-only</span>
               </div>
 
               {/* Layered CSS 3D Titanium Phone holding Cobalt Blue shield + padlock */}
@@ -131,7 +131,7 @@ export function PrivacySection() {
                         <path d="M56 70V75" stroke="#0629B6" strokeWidth="2.5" strokeLinecap="round" />
                       </svg>
                       <span className="mt-2 rounded-full border border-cobalt/15 bg-white px-2.5 py-0.5 text-[9.5px] font-semibold text-navy shadow-2xs">
-                        Local storage only
+                        Read-only connection
                       </span>
                     </div>
                   </PhoneChassis>
