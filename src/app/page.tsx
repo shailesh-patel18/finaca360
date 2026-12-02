@@ -1,9 +1,12 @@
 import {
+  AboutSection,
+  ComparisonSection,
   FaqSection,
   FeaturesSection,
   FinalCtaSection,
   HeroSection,
   HowItWorksSection,
+  InteractiveDemoSection,
   PricingSection,
   PrivacySection,
   ProblemSection,
@@ -16,31 +19,40 @@ export default function HomePage() {
     <>
       <StructuredData />
 
-      {/* 2 Hero (ice) */}
+      {/* 1. Hero + Interactive Web/Mobile Workspace Preview */}
       <HeroSection />
 
-      {/* 3 Trust strip */}
+      {/* 2. Compatibility & Zero Bank Switching Strip */}
       <TrustStrip />
 
-      {/* 4 Problem (navy) */}
+      {/* 3. The Core Freelancer & Agency Problem (navy) */}
       <ProblemSection />
 
-      {/* 5 How it works (ice) */}
+      {/* 4. Interactive Live Demo: Safe-to-Keep Calculator, Invoice Chaser, 1-Tap Split */}
+      <InteractiveDemoSection />
+
+      {/* 5. How It Works (3 steps) */}
       <HowItWorksSection />
 
-      {/* 6 Features bento grid (ice) */}
+      {/* 6. Features Bento Grid */}
       <FeaturesSection />
 
-      {/* 7 Privacy (navy) */}
+      {/* 7. Comparison: Spreadsheets vs. QuickBooks vs. Finaca */}
+      <ComparisonSection />
+
+      {/* 8. Security & Read-Only Architecture (navy) */}
       <PrivacySection />
 
-      {/* 8 Pricing (ice) */}
+      {/* 9. Detailed Who We Are, Founder Note & What We Solve */}
+      <AboutSection />
+
+      {/* 10. Pricing */}
       <PricingSection />
 
-      {/* 9 FAQ (ice) */}
+      {/* 11. FAQ */}
       <FaqSection />
 
-      {/* 10 Final CTA / Join Waitlist (navy) */}
+      {/* 12. Final CTA / Join Early Access (navy) */}
       <FinalCtaSection />
     </>
   );

@@ -32,7 +32,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect(htmlLang).toBe("en-US");
 
     const title = await page.title();
-    expect(title).toBe("Finaca: Get paid faster and know your true profit");
+    expect(title).toBe("Finaca: Late Invoice Reminders & Freelance Cashflow");
     expect(title.length).toBeLessThanOrEqual(60);
 
     const description = await page
@@ -42,7 +42,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect((description ?? "").length).toBeLessThanOrEqual(155);
     expect(description?.toLowerCase()).toContain("freelancers");
     expect(description?.toLowerCase()).toContain("waitlist");
-    expect(description).toContain("small businesses");
+    expect(description?.toLowerCase()).toContain("late-invoice reminders");
 
     const canonical = await page
       .locator('link[rel="canonical"]')
@@ -102,7 +102,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
 
     const faqPage = parsedSchemas.find((s) => s["@type"] === "FAQPage");
     expect(Array.isArray(faqPage?.mainEntity)).toBe(true);
-    expect((faqPage?.mainEntity as unknown[]).length).toBe(6);
+    expect((faqPage?.mainEntity as unknown[]).length).toBe(8);
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
@@ -174,7 +174,10 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     const contentRoutes = [
       { path: "/privacy", expectedText: "This is a pre-launch policy" },
       { path: "/terms", expectedText: "This is a pre-launch policy" },
-      { path: "/about", expectedText: "Get paid faster. Know what's safe to keep." },
+      {
+        path: "/about",
+        expectedText: "Built for independent earners tired of guessing their true profit.",
+      },
       { path: "/contact", expectedText: "Get in touch with Finaca" },
     ];
 

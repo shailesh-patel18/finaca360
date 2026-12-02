@@ -21,6 +21,7 @@ interface StoredRow {
   referral_code: string;
   referred_by: string | null;
   utm_source: string | null;
+  primary_pain?: string | null;
 }
 
 function readWaitlistRows(): StoredRow[] {
@@ -64,13 +65,13 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     await page.waitForTimeout(2100);
 
     // Open Hero waitlist modal
-    await page.locator("section#hero").getByRole("button", { name: "Join the waitlist" }).click();
+    await page.locator("section#hero").getByRole("button", { name: "Join early access" }).click();
     const modal = page.getByTestId("desktop-waitlist-modal");
     await expect(modal).toBeVisible();
 
     // (c) Invalid email shows inline error
     await page.locator("#modal-waitlist-email").fill("not-an-email");
-    await modal.getByRole("button", { name: "Join the waitlist" }).click();
+    await modal.getByRole("button", { name: "Join early access" }).click();
     await expect(modal.getByRole("alert")).toContainText("valid email");
 
     // (a) Valid email submits and opens SuccessModal
@@ -80,13 +81,22 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
 
     const successModal = page.getByTestId("waitlist-success-modal");
     await expect(successModal).toBeVisible({ timeout: 45_000 });
-    await expect(successModal.getByRole("heading", { name: "You're on the list!" })).toBeVisible();
+    await expect(
+      successModal.getByRole("heading", { name: "You're on the early-access list!" })
+    ).toBeVisible();
 
-    // Screenshot Success Modal (Image 1 comparison)
+    // Screenshot Success Modal
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "phase5-success-modal-1280.png") });
 
-    // Confirm data saved in storage (normalized lowercase)
+    // Confirm discovery poll vote persists
+    await successModal.getByRole("button", { name: "Chasing late clients" }).click();
+    await expect(successModal.getByText("Vote saved — this helps shape V1!")).toBeVisible();
+
+    // Confirm data saved in storage (normalized lowercase + primary_pain)
+    await expect
+      .poll(() => readWaitlistRows()[0]?.primary_pain)
+      .toBe("late-invoices");
     const rowsAfterFirst = readWaitlistRows();
     expect(rowsAfterFirst).toHaveLength(1);
     expect(rowsAfterFirst[0]?.email).toBe("alice@example.com");
@@ -94,7 +104,7 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     expect(aliceReferralCode).toMatch(/^[A-Z0-9]{8}$/);
 
     // (i) Share panel + Copy link works
-    await successModal.getByRole("button", { name: "Share with a friend" }).click();
+    await successModal.getByRole("button", { name: "Share referral link" }).click();
     const sharePanel = successModal.getByTestId("share-fallback-panel");
     await expect(sharePanel).toBeVisible();
     await expect(sharePanel.getByLabel("Your referral link")).toHaveValue(
@@ -105,18 +115,18 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboardText).toContain(`/?ref=${aliceReferralCode}`);
 
-    // Close success modal via Close button
-    await successModal.getByRole("button", { name: "Close" }).click();
+    // Close success modal via Done button
+    await successModal.getByRole("button", { name: "Done" }).click();
     await expect(successModal).toBeHidden();
 
     // (b) Same email submitted again in Final CTA -> still succeeds, no duplicate row
     await joinSection.scrollIntoViewIfNeeded();
     await page.locator("#waitlist-email").fill("alice@example.com");
-    await joinSection.getByRole("button", { name: "Join the waitlist" }).click();
+    await joinSection.getByRole("button", { name: "Join early access" }).click();
     await expect(successModal).toBeVisible({ timeout: 45_000 });
     expect(readWaitlistRows()).toHaveLength(1);
 
-    await successModal.getByRole("button", { name: "Close" }).click();
+    await successModal.getByRole("button", { name: "Done" }).click();
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });
@@ -184,9 +194,9 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     await page.goto("/?ref=ABC123&utm_source=test", { waitUntil: "networkidle" });
     await page.waitForTimeout(2100);
 
-    await page.locator("section#hero").getByRole("button", { name: "Join the waitlist" }).click();
+    await page.locator("section#hero").getByRole("button", { name: "Join early access" }).click();
     await page.locator("#modal-waitlist-email").fill("referred@example.com");
-    await page.getByTestId("desktop-waitlist-modal").getByRole("button", { name: "Join the waitlist" }).click();
+    await page.getByTestId("desktop-waitlist-modal").getByRole("button", { name: "Join early access" }).click();
 
     await expect(page.getByTestId("waitlist-success-modal")).toBeVisible({ timeout: 45_000 });
 
@@ -211,16 +221,16 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(2100);
 
-    await page.locator("section#hero").getByRole("button", { name: "Join the waitlist" }).click();
+    await page.locator("section#hero").getByRole("button", { name: "Join early access" }).click();
     const sheet = page.getByTestId("mobile-waitlist-sheet");
     await expect(sheet).toBeVisible();
-    await expect(sheet.getByText("Join the Finaca Waitlist.")).toBeVisible();
+    await expect(sheet.getByText("Get 3 months of Finaca Pro free.")).toBeVisible();
 
     await page.waitForTimeout(350);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "phase5-mobile-sheet-390.png") });
 
     await page.locator("#modal-waitlist-email").fill("mobile@example.com");
-    await sheet.getByRole("button", { name: "Join Waitlist" }).click();
+    await sheet.getByRole("button", { name: "Join early access" }).click();
 
     const successModal = page.getByTestId("waitlist-success-modal");
     await expect(successModal).toBeVisible({ timeout: 45_000 });

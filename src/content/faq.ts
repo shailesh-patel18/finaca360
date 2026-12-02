@@ -13,6 +13,18 @@ export const FAQ_CONTENT: FaqContent = {
   heading: "Questions, answered.",
   items: [
     {
+      id: "switch-bank",
+      question: "Do I have to switch banks to use Finaca?",
+      answer:
+        "No. Keep your existing business or personal accounts at Chase, Mercury, Wise, PayPal, Stripe, or any local bank. Connect read-only or upload CSV/PDF statements in seconds.",
+    },
+    {
+      id: "rude-reminders",
+      question: "Will automated late-invoice reminders sound rude to clients?",
+      answer:
+        "Never. You review the tone upfront (Day 3 gentle nudge, Day 14 polite follow-up, Day 30 clear notice) and can pause or customize any client in one click so good relationships stay protected.",
+    },
+    {
       id: "is-my-data-safe",
       question: "Is my business data safe?",
       answer:
@@ -46,7 +58,7 @@ export const FAQ_CONTENT: FaqContent = {
       id: "opt-out-meaning",
       question: "What does 'You can opt out anytime' mean?",
       answer:
-        "Every email we send has a one-click unsubscribe link, and you can ask us to delete your waitlist record at any time.",
+        "Every email we send has a one-click unsubscribe link, and you can email finaca702@gmail.com to export or delete your waitlist record anytime.",
     },
   ],
 };

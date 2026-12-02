@@ -16,14 +16,17 @@ const SCREENSHOT_DIR = process.env.CI
     );
 
 const EXPECTED_HEADINGS = [
-  "Get paid faster. Know what's safe to keep.",
-  "Working hard shouldn't leave your bank empty.",
-  "Clarity in 2 minutes.",
-  "Everything that protects your profit.",
+  "Get paid on time. Know what's safe to keep.",
+  "Full bank balances lie. Manual chasing steals your week.",
+  "See how Finaca pays for itself before you join.",
+  "Connect once. Clear numbers every morning.",
+  "Automated invoice reminders & real profit tracking.",
+  "Skip spreadsheet math and accountant bloat.",
   "Read-only. Your money never moves.",
+  "Built for independent earners tired of guessing their true profit.",
   "Start free. Upgrade when it pays for itself.",
   "Questions, answered.",
-  "Be first to try Finaca.",
+  "Stop guessing. Get paid faster.",
 ] as const;
 
 const FORBIDDEN_PATTERNS = [
@@ -123,7 +126,7 @@ test.describe("Phase 7 Cross-Device Ruthless QA Suite (1440 / 820 / 390 / 360)",
 
     // 7. Waitlist Modal / Sheet opens from Hero, validates invalid email, traps Tab, closes on Escape
     await page.locator("section#hero").scrollIntoViewIfNeeded();
-    await page.locator("section#hero").getByRole("button", { name: "Join the waitlist" }).click();
+    await page.locator("section#hero").getByRole("button", { name: "Join early access" }).click();
     const dialogTestId = width < 768 ? "mobile-waitlist-sheet" : "desktop-waitlist-modal";
     const dialog = page.getByTestId(dialogTestId);
     await expect(dialog).toBeVisible();

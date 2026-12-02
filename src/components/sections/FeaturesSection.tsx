@@ -12,6 +12,9 @@ export function FeaturesSection() {
           <Heading as="h2" tone="light" className="mt-3 tracking-[-0.025em]">
             {COPY.features.heading}
           </Heading>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-navy-muted">
+            {COPY.features.subheading}
+          </p>
         </Reveal>
 
         <Reveal delay={0.08} className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">

@@ -45,9 +45,10 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
 
     // Nav links scroll to their target sections
     const navLinks = [
+      { label: "Live demo", id: "demo" },
       { label: "How it works", id: "how-it-works" },
       { label: "Features", id: "features" },
-      { label: "Privacy", id: "privacy" },
+      { label: "About", id: "about" },
       { label: "Pricing", id: "pricing" },
       { label: "FAQ", id: "faq" },
     ];
@@ -74,7 +75,7 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     expect(scrolledBg).not.toBe("rgba(0, 0, 0, 0)");
 
     // Header CTA opens desktop waitlist modal and focuses #modal-waitlist-email
-    await header.getByRole("button", { name: "Join the waitlist" }).click();
+    await header.getByRole("button", { name: "Join early access" }).click();
     const waitlistDialog = page.getByTestId("desktop-waitlist-modal");
     await expect(waitlistDialog).toBeVisible();
     await expect(page.locator("#modal-waitlist-email")).toBeFocused({ timeout: 3000 });
@@ -84,7 +85,7 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     // Footer landmarks, columns, social icons, copyright
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByText("Get paid faster. Know what's safe to keep.")).toBeVisible();
+    await expect(footer.getByText("Get paid on time. Know what's safe to keep.")).toBeVisible();
     await expect(footer.getByText("© 2026 Finaca. All rights reserved.")).toBeVisible();
     await expect(footer.getByRole("link", { name: "Finaca on YouTube" })).toHaveAttribute(
       "href",

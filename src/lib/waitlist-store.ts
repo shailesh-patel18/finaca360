@@ -15,6 +15,7 @@ export interface WaitlistRecord {
   referrer: string | null;
   device: string | null;
   locale: string | null;
+  primary_pain?: string | null;
   created_at: string;
   unsubscribed: boolean;
 }
@@ -25,6 +26,7 @@ export interface WaitlistStore {
   findByEmail(email: string): Promise<WaitlistRecord | null>;
   referralCodeExists(code: string): Promise<boolean>;
   insert(input: NewWaitlistRecord): Promise<{ record: WaitlistRecord; position: number }>;
+  updatePrimaryPain(referralCode: string, primaryPain: string): Promise<boolean>;
   getPosition(record: WaitlistRecord): Promise<number>;
   listAll(): Promise<WaitlistRecord[]>;
 }
@@ -101,6 +103,17 @@ class LocalJsonWaitlistStore implements WaitlistStore {
     const records = await readLocalRecords();
     const index = records.findIndex((r) => r.id === record.id);
     return index >= 0 ? index + 1 : records.length;
+  }
+
+  async updatePrimaryPain(referralCode: string, primaryPain: string): Promise<boolean> {
+    return withLocalLock(async () => {
+      const records = await readLocalRecords();
+      const idx = records.findIndex((r) => r.referral_code === referralCode);
+      if (idx < 0) return false;
+      records[idx] = { ...records[idx]!, primary_pain: primaryPain };
+      await writeLocalRecords(records);
+      return true;
+    });
   }
 
   async listAll(): Promise<WaitlistRecord[]> {
@@ -180,6 +193,22 @@ class SupabaseWaitlistStore implements WaitlistStore {
     const record = data as WaitlistRecord;
     const position = await this.getPosition(record);
     return { record, position };
+  }
+
+  async updatePrimaryPain(referralCode: string, primaryPain: string): Promise<boolean> {
+    const { error } = await this.client
+      .from("waitlist")
+      .update({ primary_pain: primaryPain })
+      .eq("referral_code", referralCode);
+
+    if (error) {
+      // Fail gracefully if user hasn't re-run schema.sql to add primary_pain yet
+      if (error.code === "42703" || error.code === "PGRST204") {
+        return false;
+      }
+      throw new Error(`Supabase update error: ${error.message}`);
+    }
+    return true;
   }
 
   async getPosition(record: WaitlistRecord): Promise<number> {

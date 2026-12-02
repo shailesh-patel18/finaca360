@@ -16,9 +16,12 @@ const SCREENSHOT_DIR = process.env.CI
 
 const SECTION_SHOTS = [
   { id: "problem", name: "phase4-problem" },
+  { id: "demo", name: "phase4-demo" },
   { id: "how-it-works", name: "phase4-how-it-works" },
   { id: "features", name: "phase4-features" },
+  { id: "comparison", name: "phase4-comparison" },
   { id: "privacy", name: "phase4-privacy" },
+  { id: "about", name: "phase4-about" },
   { id: "pricing", name: "phase4-pricing" },
   { id: "faq", name: "phase4-faq" },
 ] as const;
@@ -42,18 +45,34 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Verify all section headings
     const expectedHeadings = [
-      "Get paid faster. Know what's safe to keep.",
-      "Working hard shouldn't leave your bank empty.",
-      "Clarity in 2 minutes.",
-      "Everything that protects your profit.",
+      "Get paid on time. Know what's safe to keep.",
+      "Full bank balances lie. Manual chasing steals your week.",
+      "See how Finaca pays for itself before you join.",
+      "Connect once. Clear numbers every morning.",
+      "Automated invoice reminders & real profit tracking.",
+      "Skip spreadsheet math and accountant bloat.",
       "Read-only. Your money never moves.",
+      "Built for independent earners tired of guessing their true profit.",
       "Start free. Upgrade when it pays for itself.",
       "Questions, answered.",
-      "Be first to try Finaca.",
+      "Stop guessing. Get paid faster.",
     ];
     for (const text of expectedHeadings) {
       await expect(page.getByRole("heading", { name: text })).toBeVisible();
     }
+
+    // Verify Interactive Demo tabs (Calculator -> Chaser -> Work vs Personal Splitter)
+    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$3,480");
+    await page.getByRole("button", { name: "30% Tax Reserve" }).click();
+    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$3,140");
+    await page.getByRole("tab", { name: "Late-Invoice Chaser Preview" }).click();
+    await expect(page.getByText("Follow-up: Invoice")).toBeVisible().catch(async () => {
+      await page.getByRole("button", { name: /Day 14/i }).click();
+    });
+    await expect(page.getByText(/Follow-up: Invoice #104 now 14 days past due/)).toBeVisible();
+    await page.getByRole("tab", { name: "1-Tap Work vs. Personal" }).click();
+    await expect(page.getByText("Work & tax-deductible total")).toBeVisible();
+    await page.getByRole("tab", { name: "Safe-to-Keep Calculator" }).click();
 
     // Verify forbidden copy/typos are absent everywhere
     const bodyText = await page.locator("body").innerText();
@@ -91,7 +110,7 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Check FAQ accordion: first open by default, one open at a time, mouse + keyboard
     const faqButtons = page.locator("section#faq button[aria-expanded]");
-    await expect(faqButtons).toHaveCount(6);
+    await expect(faqButtons).toHaveCount(8);
     await expect(faqButtons.nth(0)).toHaveAttribute("aria-expanded", "true");
     await expect(faqButtons.nth(1)).toHaveAttribute("aria-expanded", "false");
 
@@ -120,7 +139,7 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
       mainEntity?: unknown[];
     };
     expect(parsedLd["@type"]).toBe("FAQPage");
-    expect(parsedLd.mainEntity).toHaveLength(6);
+    expect(parsedLd.mainEntity).toHaveLength(8);
 
     // Check responsive horizontal overflow across 360, 390, 768, 1280
     for (const width of [1280, 768, 390, 360]) {

@@ -37,31 +37,33 @@ export interface SiteConfig {
   };
 }
 
-const CONTACT_EMAIL = "hello@finaca.app";
+const CONTACT_EMAIL = "finaca702@gmail.com";
 
 export const SITE_CONFIG: SiteConfig = {
   name: "Finaca",
-  title: "Finaca: Get paid faster and know your true profit",
-  tagline: "Get paid faster. Know what's safe to keep.",
+  title: "Finaca: Late Invoice Reminders & Freelance Cashflow",
+  tagline: "Get paid on time. Know what's safe to keep.",
   description:
-    "Finaca helps freelancers and small businesses chase late invoices, separate work from personal money, and spot fee leaks. Join the waitlist.",
+    "Automated late-invoice reminders, 1-tap work vs. personal split, and true safe-to-keep cashflow for freelancers & small teams. Join the waitlist.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://finaca.app",
   locale: "en-US",
   contactEmail: CONTACT_EMAIL,
   contactMailto: `mailto:${CONTACT_EMAIL}`,
   navLinks: [
+    { label: "Live demo", href: "/#demo" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Features", href: "/#features" },
-    { label: "Privacy", href: "/#privacy" },
+    { label: "About", href: "/#about" },
     { label: "Pricing", href: "/#pricing" },
     { label: "FAQ", href: "/#faq" },
   ],
-  headerCta: "Join the waitlist",
+  headerCta: "Join early access",
   footer: {
     columns: [
       {
         heading: "Product",
         links: [
+          { label: "Live Demo", href: "/#demo" },
           { label: "Features", href: "/#features" },
           { label: "Pricing", href: "/#pricing" },
           { label: "FAQ", href: "/#faq" },
@@ -71,6 +73,7 @@ export const SITE_CONFIG: SiteConfig = {
         heading: "Company",
         links: [
           { label: "About", href: "/about" },
+          { label: "Who We Are", href: "/#about" },
           { label: "Contact", href: `mailto:${CONTACT_EMAIL}` },
         ],
       },

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { waitlistSignupSchema } from "@/lib/validation";
+import { waitlistPainPatchSchema, waitlistSignupSchema } from "@/lib/validation";
 import { generateReferralCode, getWaitlistStore } from "@/lib/waitlist-store";
 
 export const runtime = "nodejs";
@@ -107,5 +107,28 @@ export async function POST(request: Request): Promise<NextResponse> {
       { ok: false, error: "Unable to join the waitlist right now. Please try again." },
       { status: 500 }
     );
+  }
+}
+
+export async function PATCH(request: Request): Promise<NextResponse> {
+  let rawBody: unknown;
+  try {
+    rawBody = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid request payload." }, { status: 400 });
+  }
+
+  const parsed = waitlistPainPatchSchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return NextResponse.json({ ok: false, error: "Invalid vote option." }, { status: 400 });
+  }
+
+  try {
+    const store = getWaitlistStore();
+    await store.updatePrimaryPain(parsed.data.referralCode, parsed.data.primaryPain);
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Waitlist poll update error:", error instanceof Error ? error.message : "unknown");
+    return NextResponse.json({ ok: false, error: "Unable to save vote right now." }, { status: 500 });
   }
 }

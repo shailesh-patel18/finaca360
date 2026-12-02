@@ -20,6 +20,8 @@ export function SuccessModal({ isOpen, referralCode, onClose }: SuccessModalProp
   const shareButtonRef = React.useRef<HTMLButtonElement | null>(null);
   const [showSharePanel, setShowSharePanel] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const [selectedPain, setSelectedPain] = React.useState<string | null>(null);
+  const [painSaved, setPainSaved] = React.useState(false);
 
   const shareUrl = React.useMemo(() => {
     const base =
@@ -32,6 +34,8 @@ export function SuccessModal({ isOpen, referralCode, onClose }: SuccessModalProp
     if (!isOpen) {
       setShowSharePanel(false);
       setCopied(false);
+      setSelectedPain(null);
+      setPainSaved(false);
       return;
     }
 
@@ -155,6 +159,23 @@ export function SuccessModal({ isOpen, referralCode, onClose }: SuccessModalProp
     },
   ] as const;
 
+  const handlePainVote = async (painId: string) => {
+    setSelectedPain(painId);
+    setPainSaved(true);
+    track("waitlist_pain_vote", { pain: painId });
+    if (!referralCode) return;
+
+    try {
+      await fetch("/api/waitlist", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ referralCode, primaryPain: painId }),
+      });
+    } catch {
+      // Optional discovery vote; fail silently without interrupting signup confirmation.
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -212,11 +233,40 @@ export function SuccessModal({ isOpen, referralCode, onClose }: SuccessModalProp
               {successModal.title}
             </h2>
 
-            <p className="mt-2.5 text-base leading-relaxed text-navy-muted">
+            <p className="mt-2.5 text-sm leading-relaxed text-navy-muted sm:text-base">
               {successModal.body}
             </p>
 
-            <div className="mt-7 space-y-3">
+            {/* Optional 1-Tap Discovery Question */}
+            <div className="mt-5 rounded-2xl border border-navy/10 bg-white p-3.5 text-left shadow-2xs">
+              <p className="text-xs font-bold text-navy">{successModal.painQuestion}</p>
+              <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                {successModal.painOptions.map((option) => {
+                  const chosen = selectedPain === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handlePainVote(option.id)}
+                      className={`rounded-xl border px-2.5 py-2 text-left text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ${
+                        chosen
+                          ? "border-cobalt bg-cobalt text-white"
+                          : "border-navy/12 bg-ice text-navy hover:border-cobalt/40"
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              {painSaved && (
+                <p className="mt-2 text-[11px] font-semibold text-cobalt">
+                  {successModal.painSavedText}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-5 space-y-3">
               <Button
                 ref={shareButtonRef}
                 variant="primary"

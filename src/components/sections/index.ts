@@ -1,8 +1,11 @@
+export { AboutSection } from "./AboutSection";
+export { ComparisonSection } from "./ComparisonSection";
 export { FaqSection } from "./FaqSection";
 export { FeaturesSection } from "./FeaturesSection";
 export { FinalCtaSection } from "./FinalCtaSection";
 export { HeroSection } from "./HeroSection";
 export { HowItWorksSection } from "./HowItWorksSection";
+export { InteractiveDemoSection } from "./InteractiveDemoSection";
 export { PricingSection } from "./PricingSection";
 export { PrivacySection } from "./PrivacySection";
 export { ProblemSection } from "./ProblemSection";

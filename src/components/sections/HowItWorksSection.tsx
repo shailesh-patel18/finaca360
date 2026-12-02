@@ -180,6 +180,9 @@ export function HowItWorksSection() {
                   <Heading as="h3" size="h4" tone="light" className="mt-5 text-xl font-bold">
                     {step.title}
                   </Heading>
+                  <p className="mt-2 max-w-[26ch] text-sm leading-relaxed text-navy-muted">
+                    {step.caption}
+                  </p>
                 </Card>
               </Reveal>
             </div>

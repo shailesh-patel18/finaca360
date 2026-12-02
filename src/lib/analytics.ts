@@ -4,6 +4,7 @@ export type AnalyticsEventName =
   | "waitlist_submit"
   | "waitlist_success"
   | "waitlist_error"
+  | "waitlist_pain_vote"
   | "share_click"
   | "faq_open"
   | "pricing_toggle"

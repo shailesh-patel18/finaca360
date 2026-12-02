@@ -90,6 +90,10 @@ export default async function AdminStatsPage({
   );
   const topPageReferrers = countBy(records, (r) => r.referrer || "Direct");
   const deviceSplit = countBy(records, (r) => r.device || "unknown");
+  const painVotes = countBy(
+    records.filter((r) => Boolean(r.primary_pain)),
+    (r) => r.primary_pain || "None"
+  );
 
   const storageBackend =
     process.env.SUPABASE_URL?.trim() && process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
@@ -297,6 +301,26 @@ export default async function AdminStatsPage({
                   <li key={item.label} className="flex items-center justify-between">
                     <span className="truncate pr-4 font-medium text-navy">{item.label}</span>
                     <span className="rounded-pill bg-ice px-3 py-0.5 font-semibold text-navy">
+                      {item.count}
+                    </span>
+                  </li>
+                ))
+              )}
+            </ul>
+          </Card>
+
+          <Card variant="light" padding="md" className="space-y-4 md:col-span-2">
+            <Heading as="h2" size="h4" tone="light">
+              #1 Prospect Pain Votes (Discovery Poll)
+            </Heading>
+            <ul className="space-y-2.5 text-sm">
+              {painVotes.length === 0 ? (
+                <li className="text-navy-muted">No discovery poll votes recorded yet.</li>
+              ) : (
+                painVotes.map((item) => (
+                  <li key={item.label} className="flex items-center justify-between">
+                    <span className="font-medium text-navy">{item.label}</span>
+                    <span className="rounded-pill bg-cobalt-soft px-3 py-0.5 font-semibold text-cobalt">
                       {item.count}
                     </span>
                   </li>
