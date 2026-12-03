@@ -38,9 +38,9 @@ export default function AboutPage() {
             <p key={para}>{para}</p>
           ))}
           <p>
-            Unlike bloated desktop CRMs costing $25 to $49/month with heavy tax and pipeline configuration,
+            Unlike bloated desktop CRMs costing $50 to $99/month with heavy tax and pipeline configuration,
             Finaca360 runs cleanly on a simple subscription (<strong className="text-navy">$0 Starter</strong>{" "}
-            and <strong className="text-navy">$19/month Pro</strong>), funded strictly by happy freelancers.
+            and <strong className="text-navy">$29.99 USD/month Pro</strong>), funded strictly by happy freelancers.
           </p>
         </div>
 

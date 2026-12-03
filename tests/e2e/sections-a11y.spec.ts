@@ -116,12 +116,12 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Check Pricing Monthly / Yearly toggle
     const plusAmount = page.getByTestId("pricing-amount-plus");
-    await expect(plusAmount).toHaveText("$19");
+    await expect(plusAmount).toHaveText("$29.99");
     await page.getByRole("button", { name: /Yearly/i }).click();
-    await expect(plusAmount).toHaveText("$149");
+    await expect(plusAmount).toHaveText("$234");
     await expect(page.getByTestId("pricing-amount-free")).toHaveText("$0");
     await page.getByRole("button", { name: "Monthly" }).click();
-    await expect(plusAmount).toHaveText("$19");
+    await expect(plusAmount).toHaveText("$29.99");
 
     // Check FAQ accordion: first open by default, one open at a time, mouse + keyboard
     const faqButtons = page.locator("section#faq button[aria-expanded]");

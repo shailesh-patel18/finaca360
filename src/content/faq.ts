@@ -44,7 +44,7 @@ export const FAQ_CONTENT: FaqContent = {
     },
     {
       id: "why-pay-pro",
-      question: "Why pay $19/month when WhatsApp, PDFs, and Google Drive are free?",
+      question: "Why pay $29.99 USD/month when WhatsApp, PDFs, and Google Drive are free?",
       answer:
         "Free tools lose proposals in chats, create endless 'any update?' messages mid-project, leave final files exposed, and let past clients forget you after closing. Closing just one extra project or keeping one $1,000 retainer client covers years of Pro.",
     },

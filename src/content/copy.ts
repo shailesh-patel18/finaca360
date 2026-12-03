@@ -37,7 +37,7 @@ export const COPY = {
       "Pick a ready-made template in the Finaca360 Android app, send one live link your client opens without logging in, and track every stage together from proposal and kickoff to final handoff and ongoing maintenance.",
     primaryCta: "Join early access",
     secondaryCta: "Try live client link",
-    microcopy: "Free to start. Founding members get 3 months of Pro free ($57 value) at Android launch.",
+    microcopy: "Free to start. Founding members get 3 months of Pro free ($89.97 USD value) at Android launch.",
     platformNote:
       "30-second setup · Client needs zero login · Works in any industry (Zero bank logins or tax setup).",
     orbControls: {
@@ -494,8 +494,8 @@ export const COPY = {
       {
         feature: "Monthly cost",
         spreadsheets: "Free + lost deals & repeat clients",
-        accounting: "$25 to $49 / month",
-        finaca: "$0 Starter · $19 / month Pro",
+        accounting: "$50 to $99 / month",
+        finaca: "$0 Starter · $29.99 USD / month Pro",
       },
     ] as const,
   },
@@ -561,7 +561,7 @@ export const COPY = {
   finalCta: {
     heading: "One link from 'Yes' to 'Repeat Buyer'.",
     subheading:
-      "Request Android early access today and lock in 3 months of Pro free ($57 value) in our 1,000-signup launch wave.",
+      "Request Android early access today and lock in 3 months of Pro free ($89.97 USD value) in our 1,000-signup launch wave.",
     inputPlaceholder: "Enter your email for Android early access",
     inputLabel: "Email address",
     buttonLabel: "Join early access",

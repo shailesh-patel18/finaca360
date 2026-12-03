@@ -84,6 +84,9 @@ test.describe("Design system verification", () => {
     const viewportWidth = page.viewportSize()?.width ?? 1280;
     const filename =
       viewportWidth <= 400 ? "design-system-390.png" : `design-system-${viewportWidth}.png`;
+    await page.evaluate(
+      () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    );
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, filename),
       fullPage: true,

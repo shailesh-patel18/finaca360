@@ -48,7 +48,7 @@ export function buildWaitlistWelcomeEmail({
     `Finaca360 · One link from first proposal to repeat retainer.`,
     ``,
     `Welcome aboard! Your Android early-access spot (#${position}) is confirmed.`,
-    `Founding reward: 3 months of Finaca360 Pro free ($57 value) is reserved for ${email} when our Android release ships.`,
+    `Founding reward: 3 months of Finaca360 Pro free ($89.97 USD value) is reserved for ${email} when our Android release ships.`,
     ``,
     `What Finaca360 for Android lets you track cleanly on both sides:`,
     `* Ready-made templates for Web/App, Consulting, Events, Coaching & service businesses`,
@@ -103,7 +103,7 @@ export function buildWaitlistWelcomeEmail({
                 You're on the Android early-access list.
               </h1>
               <p style="margin:0;font-size:15px;line-height:1.55;color:#CBD7EE;">
-                Your founding spot for <strong style="color:#FFFFFF;">3 months of Finaca360 Pro free ($57 value)</strong> is reserved for <span style="color:#FFFFFF;">${safeEmail}</span>.
+                Your founding spot for <strong style="color:#FFFFFF;">3 months of Finaca360 Pro free ($89.97 USD value)</strong> is reserved for <span style="color:#FFFFFF;">${safeEmail}</span>.
               </p>
             </td>
           </tr>

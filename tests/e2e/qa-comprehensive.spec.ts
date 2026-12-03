@@ -112,11 +112,11 @@ test.describe("Phase 7 Cross-Device Ruthless QA Suite (1440 / 820 / 390 / 360)",
     // 5. Pricing toggle works on every device
     const plusPrice = page.getByTestId("pricing-amount-plus");
     await plusPrice.scrollIntoViewIfNeeded();
-    await expect(plusPrice).toHaveText("$19");
+    await expect(plusPrice).toHaveText("$29.99");
     await page.getByRole("button", { name: /Yearly/i }).click();
-    await expect(plusPrice).toHaveText("$149");
+    await expect(plusPrice).toHaveText("$234");
     await page.getByRole("button", { name: "Monthly" }).click();
-    await expect(plusPrice).toHaveText("$19");
+    await expect(plusPrice).toHaveText("$29.99");
 
     // 6. FAQ accordion works on every device
     const faqButtons = page.locator("section#faq button[aria-expanded]");

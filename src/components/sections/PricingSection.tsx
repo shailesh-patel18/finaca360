@@ -118,7 +118,7 @@ export function PricingSection() {
                       {plan.name}
                     </p>
 
-                    <div className="mt-3 flex items-baseline gap-1.5">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-1.5">
                       <span
                         data-testid={`pricing-amount-${plan.id}`}
                         className={cn(
@@ -216,17 +216,17 @@ export function PricingSection() {
           </p>
         </Reveal>
 
-        {/* Why pay $19/mo when WhatsApp & Drive are free */}
+        {/* Why pay $29.99 USD/mo when WhatsApp & Drive are free */}
         <Reveal delay={0.24} className="mx-auto mt-10 max-w-4xl">
           <div className="rounded-card border border-navy/10 bg-white p-6 shadow-xs sm:p-7">
             <p className="text-center text-sm font-bold text-navy sm:text-base">
-              Why pay $19/month when WhatsApp, Gmail, and Google Drive are free?
+              Why pay $29.99 USD/month when WhatsApp, Gmail, and Google Drive are free?
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-navy/10 bg-ice p-4">
-                <p className="text-xs font-extrabold text-cobalt">78x payback</p>
+                <p className="text-xs font-extrabold text-cobalt">50x payback</p>
                 <p className="mt-1 text-xs leading-relaxed text-navy-muted">
-                  Protecting just one $1,500 final project from going unpaid covers over 6 years of Pro.
+                  Protecting just one $1,500 final project from going unpaid covers over 4 years of Pro.
                 </p>
               </div>
               <div className="rounded-xl border border-navy/10 bg-ice p-4">
@@ -238,7 +238,7 @@ export function PricingSection() {
               <div className="rounded-xl border border-navy/10 bg-ice p-4">
                 <p className="text-xs font-extrabold text-cobalt">30-sec mobile speed</p>
                 <p className="mt-1 text-xs leading-relaxed text-navy-muted">
-                  Save $25 to $49/mo vs. bloated desktop CRMs without configuring tax rules or bank portals.
+                  Skip bloated $50 to $99/mo enterprise CRMs without configuring tax rules or bank portals.
                 </p>
               </div>
             </div>
