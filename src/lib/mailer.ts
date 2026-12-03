@@ -70,7 +70,7 @@ export async function sendWaitlistWelcomeEmail(
 
   // Transport 2: Gmail SMTP via App Password (for finaca702@gmail.com)
   const gmailUser = process.env.GMAIL_USER?.trim() || SITE_CONFIG.contactEmail;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD?.trim();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
   if (gmailUser && gmailPass) {
     try {
       const transporter = nodemailer.createTransport({
