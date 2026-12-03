@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/content/site";
 
-export const alt = `${SITE_CONFIG.name} — ${COPY.hero.heading}`;
+export const alt = `${SITE_CONFIG.name}: ${COPY.hero.heading}`;
 export const size = {
   width: 1200,
   height: 630,

@@ -91,7 +91,7 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
 
     // Confirm discovery poll vote persists
     await successModal.getByRole("button", { name: "Chasing late clients" }).click();
-    await expect(successModal.getByText("Vote saved — this helps shape V1!")).toBeVisible();
+    await expect(successModal.getByText("Vote saved. This helps prioritize V1!")).toBeVisible();
 
     // Confirm data saved in storage (normalized lowercase + primary_pain)
     await expect

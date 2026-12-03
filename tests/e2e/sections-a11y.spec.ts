@@ -48,8 +48,8 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
       "Get paid on time. Know what's safe to keep.",
       "Full bank balances lie. Manual chasing steals your week.",
       "See how Finaca360 pays for itself before you join.",
-      "Connect once. Clear numbers every morning.",
-      "Automated invoice reminders & real profit tracking.",
+      "4 simple ways to add data. Zero manual typing.",
+      "Built for business cashflow, not personal grocery budgets.",
       "Skip spreadsheet math and accountant bloat.",
       "Read-only. Your money never moves.",
       "Built for independent earners tired of guessing their true profit.",
@@ -63,18 +63,18 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Verify Interactive Demo tabs (Calculator -> Chaser -> Work vs Personal Splitter)
     await expect(page.getByTestId("calculator-safe-result")).toHaveText("$3,480");
-    await page.getByRole("button", { name: "30% Tax Reserve" }).click();
+    await page.getByRole("button", { name: "30% Tax" }).click();
     await expect(page.getByTestId("calculator-safe-result")).toHaveText("$3,140");
     await page.getByRole("tab", { name: "Late-Invoice Chaser Preview" }).click();
-    await expect(page.getByText("Follow-up: Invoice")).toBeVisible().catch(async () => {
-      await page.getByRole("button", { name: /Day 14/i }).click();
-    });
-    await expect(page.getByText(/Follow-up: Invoice #104 now 14 days past due/)).toBeVisible();
+    await page.getByRole("button", { name: /Day 14/i }).click();
+    await expect(
+      page.getByText(/Checking payment date for Q4 Brand & Webflow Sprint \(Invoice #104\)/)
+    ).toBeVisible();
     await page.getByRole("tab", { name: "1-Tap Work vs. Personal" }).click();
     await expect(page.getByText("Work & tax-deductible total")).toBeVisible();
     await page.getByRole("tab", { name: "Safe-to-Keep Calculator" }).click();
 
-    // Verify forbidden copy/typos are absent everywhere
+    // Verify forbidden copy/typos and em/en dashes are absent everywhere
     const bodyText = await page.locator("body").innerText();
     for (const forbidden of [
       "₹",
@@ -87,6 +87,8 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
       "100% secure",
       "Log in",
       "Sign in",
+      "—",
+      "–",
     ]) {
       expect(bodyText).not.toContain(forbidden);
     }

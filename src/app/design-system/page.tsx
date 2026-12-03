@@ -109,7 +109,7 @@ export default function DesignSystemPage() {
                 <Heading as="h2">H2 Section Heading 700</Heading>
                 <Heading as="h3">H3 Card Heading 700</Heading>
                 <p className="text-base text-navy-muted">
-                  Body text (Inter 400/500) — calm, supportive, simple, and high contrast on ice
+                  Body text (Inter 400/500): calm, supportive, simple, and high contrast on ice
                   and white surfaces.
                 </p>
               </Card>

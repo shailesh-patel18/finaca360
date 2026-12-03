@@ -6,6 +6,7 @@ export { Container, type ContainerProps } from "./Container";
 export { Eyebrow, type EyebrowProps } from "./Eyebrow";
 export { Heading, type HeadingProps } from "./Heading";
 export { Input, type InputProps } from "./Input";
+export { LiveWaitlistCounter, type LiveWaitlistCounterProps } from "./LiveWaitlistCounter";
 export { Logo, type LogoProps } from "./Logo";
 export { Reveal, type RevealProps } from "./Reveal";
 export { Section, type SectionProps } from "./Section";

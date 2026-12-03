@@ -331,6 +331,44 @@ export function FeaturesSection() {
             </div>
           </div>
         </Reveal>
+
+        {/* Complete V1 Feature Checklist */}
+        <Reveal delay={0.14} className="mt-8">
+          <div className="rounded-card border border-navy/10 bg-white p-6 shadow-xs sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy/10 pb-4">
+              <p className="text-sm font-bold text-navy sm:text-base">
+                {COPY.features.checklistTitle}
+              </p>
+              <span className="rounded-pill bg-cobalt-soft px-3 py-1 text-xs font-semibold text-cobalt">
+                Business cashflow + owner pay
+              </span>
+            </div>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {COPY.features.checklistItems.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-navy-muted sm:text-sm">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-mint-light text-navy"
+                  >
+                    <svg
+                      width="10"
+                      height="10"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m5 12 5 5L20 7" />
+                    </svg>
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </Container>
     </Section>
   );

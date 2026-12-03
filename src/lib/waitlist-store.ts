@@ -28,6 +28,7 @@ export interface WaitlistStore {
   insert(input: NewWaitlistRecord): Promise<{ record: WaitlistRecord; position: number }>;
   updatePrimaryPain(referralCode: string, primaryPain: string): Promise<boolean>;
   getPosition(record: WaitlistRecord): Promise<number>;
+  getCount(): Promise<number>;
   listAll(): Promise<WaitlistRecord[]>;
 }
 
@@ -122,6 +123,11 @@ class LocalJsonWaitlistStore implements WaitlistStore {
       await writeLocalRecords(records);
       return true;
     });
+  }
+
+  async getCount(): Promise<number> {
+    const records = await readLocalRecords();
+    return records.length;
   }
 
   async listAll(): Promise<WaitlistRecord[]> {
@@ -230,6 +236,15 @@ class SupabaseWaitlistStore implements WaitlistStore {
     return Math.max(1, count ?? 1);
   }
 
+  async getCount(): Promise<number> {
+    const { count, error } = await this.client
+      .from("waitlist")
+      .select("id", { count: "exact", head: true });
+
+    this.assertNoSchemaError(error, "count error");
+    return Math.max(0, count ?? 0);
+  }
+
   async listAll(): Promise<WaitlistRecord[]> {
     const { data, error } = await this.client
       .from("waitlist")
@@ -284,6 +299,10 @@ class ResilientWaitlistStore implements WaitlistStore {
 
   getPosition(record: WaitlistRecord) {
     return this.runWithFallback((s) => s.getPosition(record));
+  }
+
+  getCount() {
+    return this.runWithFallback((s) => s.getCount());
   }
 
   listAll() {

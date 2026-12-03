@@ -4,6 +4,7 @@ import {
   Badge,
   Container,
   Heading,
+  LiveWaitlistCounter,
   Section,
   buttonStyles,
 } from "@/components/ui";
@@ -65,8 +66,9 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div className="mt-5 flex flex-col items-center gap-1.5 md:items-start">
-              <p className="text-sm font-semibold text-navy">
+            <div className="mt-5 flex flex-col items-center gap-2 md:items-start">
+              <LiveWaitlistCounter />
+              <p className="mt-1 text-sm font-semibold text-navy">
                 {COPY.hero.microcopy}
               </p>
               <p className="text-xs leading-relaxed text-navy-muted">

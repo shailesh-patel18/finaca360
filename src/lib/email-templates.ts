@@ -42,19 +42,19 @@ export function buildWaitlistWelcomeEmail({
   const safeContact = escapeHtml(SITE_CONFIG.contactEmail);
   const safeUnsubMailto = escapeHtml(unsubMailto);
 
-  const subject = `You're on the Finaca360 waitlist (#${position}) — 3 months of Pro reserved`;
+  const subject = `You're on the Finaca360 waitlist (#${position}) · 3 months of Pro reserved`;
 
   const text = [
-    `Finaca360 — Get paid on time. Know what's safe to keep.`,
+    `Finaca360 · Get paid on time. Know what's safe to keep.`,
     ``,
     `Welcome aboard! Your spot (${`#${position}`}) is confirmed.`,
     `Early-access reward: 3 months of Finaca360 Pro free ($87 value) will be applied to ${email} at launch.`,
     ``,
-    `What Finaca360 will automate for you:`,
-    `- Polite automated late-invoice reminders (Day 3 / Day 14 / Day 30)`,
-    `- Daily Safe-to-Keep number after holding taxes and upcoming bills`,
-    `- 1-tap Work vs. Personal split without changing your bank`,
-    `- Hidden card, FX, and forgotten SaaS fee alerts`,
+    `What Finaca360 automates for you:`,
+    `* Polite automated late-invoice reminders (Day 3 / Day 14 / Day 30)`,
+    `* Daily Safe-to-Keep balance after your chosen tax % reserve and upcoming bills`,
+    `* 1-tap Work vs. Personal split without changing your bank`,
+    `* Hidden card, FX, and forgotten SaaS fee alerts`,
     ``,
     `Try the interactive Safe-to-Keep calculator now:`,
     demoUrl,
@@ -62,9 +62,9 @@ export function buildWaitlistWelcomeEmail({
     `Share your priority referral link with fellow freelancers:`,
     referralUrl,
     ``,
-    `Reply directly to this email (${SITE_CONFIG.contactEmail}) anytime with what hurts most in your workflow—we read every note personally.`,
+    `Reply directly to this email (${SITE_CONFIG.contactEmail}) anytime with what hurts most in your workflow. We read every note personally.`,
     ``,
-    `— Shailesh Patel`,
+    `Shailesh Patel`,
     `Founder, Finaca360`,
     ``,
     `No spam. Unsubscribe anytime: ${SITE_CONFIG.contactEmail}`,
@@ -113,7 +113,7 @@ export function buildWaitlistWelcomeEmail({
           <tr>
             <td style="padding:28px 32px;">
               <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#33415C;">
-                Thanks for joining <strong style="color:#061333;">Finaca360</strong>. We're opening early access in waves on web, iOS, and Android—built strictly read-only for freelancers, consultants, and small agencies.
+                Thanks for joining <strong style="color:#061333;">Finaca360</strong>. We are opening early access in waves on web, iOS, and Android, built strictly read-only for freelancers, consultants, and small agencies.
               </p>
 
               <!-- What Ships in V1 Card -->
@@ -161,7 +161,7 @@ export function buildWaitlistWelcomeEmail({
 
               <!-- Founder Sign-off -->
               <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#33415C;">
-                Want a feature prioritized first? Just hit reply to <a href="mailto:${safeContact}" style="color:#0629B6;font-weight:600;">${safeContact}</a>—we read every response personally.
+                Want a feature prioritized first? Just hit reply to <a href="mailto:${safeContact}" style="color:#0629B6;font-weight:600;">${safeContact}</a>. We read every response personally.
               </p>
               <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:#061333;">
                 Shailesh Patel

@@ -38,11 +38,15 @@ test.describe("Hero Workspace, Scenario Switcher, and Trust Strip", () => {
 
     const trustStrip = page.getByLabel("Key privacy and product guarantees");
     await expect(trustStrip.getByText("No switching banks", { exact: true })).toBeVisible();
-    await expect(trustStrip.getByText("Read-only bank & CSV sync", { exact: true })).toBeVisible();
+    await expect(
+      trustStrip.getByText("Read-only sync, CSV, or PDF", { exact: true })
+    ).toBeVisible();
     await expect(trustStrip.getByText("Zero ads or loan spam", { exact: true })).toBeVisible();
     await expect(
-      trustStrip.getByText("Works with Stripe, Wise & PayPal", { exact: true })
+      trustStrip.getByText("Global · US, UK, AU, India & EU", { exact: true })
     ).toBeVisible();
+
+    await expect(page.locator("section#hero").getByTestId("live-waitlist-counter")).toBeVisible();
 
     await page.evaluate(() => document.fonts.ready);
 

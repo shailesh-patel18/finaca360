@@ -215,6 +215,35 @@ export function PricingSection() {
             {pricing.waitlistPerk}
           </p>
         </Reveal>
+
+        {/* Why pay $29/mo vs free spreadsheets / manual emails */}
+        <Reveal delay={0.24} className="mx-auto mt-10 max-w-4xl">
+          <div className="rounded-card border border-navy/10 bg-white p-6 shadow-xs sm:p-7">
+            <p className="text-center text-sm font-bold text-navy sm:text-base">
+              Why pay $29/month when spreadsheets and Gmail are free?
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-navy/10 bg-ice p-4">
+                <p className="text-xs font-extrabold text-cobalt">51x payback</p>
+                <p className="mt-1 text-xs leading-relaxed text-navy-muted">
+                  Collecting one late $1,500 invoice 2 weeks earlier beats an entire year of Pro.
+                </p>
+              </div>
+              <div className="rounded-xl border border-navy/10 bg-ice p-4">
+                <p className="text-xs font-extrabold text-cobalt">$142/mo avg leak spotted</p>
+                <p className="mt-1 text-xs leading-relaxed text-navy-muted">
+                  Catching hidden 3% card FX fees and unused SaaS tools pays for Pro 4x over.
+                </p>
+              </div>
+              <div className="rounded-xl border border-navy/10 bg-ice p-4">
+                <p className="text-xs font-extrabold text-cobalt">Save 4+ hrs + CPA fees</p>
+                <p className="mt-1 text-xs leading-relaxed text-navy-muted">
+                  1-tap work vs. personal splits save $300 to $800 in year-end accountant sorting.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </Container>
     </Section>
   );

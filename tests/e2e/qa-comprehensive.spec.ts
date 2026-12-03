@@ -19,8 +19,8 @@ const EXPECTED_HEADINGS = [
   "Get paid on time. Know what's safe to keep.",
   "Full bank balances lie. Manual chasing steals your week.",
   "See how Finaca360 pays for itself before you join.",
-  "Connect once. Clear numbers every morning.",
-  "Automated invoice reminders & real profit tracking.",
+  "4 simple ways to add data. Zero manual typing.",
+  "Built for business cashflow, not personal grocery budgets.",
   "Skip spreadsheet math and accountant bloat.",
   "Read-only. Your money never moves.",
   "Built for independent earners tired of guessing their true profit.",
@@ -43,6 +43,8 @@ const FORBIDDEN_PATTERNS = [
   /100% secure/i,
   /\bLog in\b/i,
   /\bSign in\b/i,
+  /—/,
+  /–/,
 ] as const;
 
 test.describe("Phase 7 Cross-Device Ruthless QA Suite (1440 / 820 / 390 / 360)", () => {

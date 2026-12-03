@@ -40,11 +40,15 @@ export function InteractiveDemoSection() {
     COPY.liveDemo.chaserStages[0];
 
   const resolvedSubject = activeStage.subject
+    .replaceAll("{{project}}", activeInvoice.projectTitle)
     .replaceAll("{{inv}}", activeInvoice.invoiceNo)
     .replaceAll("{{amount}}", formatCurrency(activeInvoice.amount));
 
   const resolvedBody = activeStage.body
+    .replaceAll("{{contact}}", activeInvoice.contactName)
     .replaceAll("{{client}}", activeInvoice.client)
+    .replaceAll("{{project}}", activeInvoice.projectTitle)
+    .replaceAll("{{dueDate}}", activeInvoice.dueDate)
     .replaceAll("{{inv}}", activeInvoice.invoiceNo)
     .replaceAll("{{amount}}", formatCurrency(activeInvoice.amount));
 
@@ -196,11 +200,16 @@ export function InteractiveDemoSection() {
 
                 {/* Tax Reserve Selector */}
                 <div>
-                  <span className="block text-sm font-semibold text-navy">
-                    Estimated tax set-aside
-                  </span>
-                  <div className="mt-2 grid grid-cols-3 gap-2">
-                    {[15, 25, 30].map((rate) => (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="block text-sm font-semibold text-navy">
+                      Your tax reserve % (US, UK, AU, India, EU)
+                    </span>
+                    <span className="text-[11px] font-medium text-navy-muted">
+                      Set any % your CPA recommends
+                    </span>
+                  </div>
+                  <div className="mt-2 grid grid-cols-4 gap-2">
+                    {[10, 20, 25, 30].map((rate) => (
                       <button
                         key={rate}
                         type="button"
@@ -212,7 +221,7 @@ export function InteractiveDemoSection() {
                             : "border-navy/15 bg-ice text-navy hover:border-cobalt"
                         )}
                       >
-                        {rate}% Tax Reserve
+                        {rate}% Tax
                       </button>
                     ))}
                   </div>
@@ -263,7 +272,7 @@ export function InteractiveDemoSection() {
 
                   <dl className="mt-6 space-y-2.5 border-t border-white/10 pt-4 text-sm">
                     <div className="flex items-center justify-between">
-                      <dt className="text-slate-300">Held for taxes ({taxRate}%)</dt>
+                      <dt className="text-slate-300">Your chosen tax reserve ({taxRate}%)</dt>
                       <dd className="font-bold text-white tabular-nums">
                         {formatCurrency(taxHold)}
                       </dd>
@@ -410,6 +419,15 @@ export function InteractiveDemoSection() {
                   <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-navy">
                     {resolvedBody}
                   </pre>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/10 bg-white px-4 py-2.5 text-xs">
+                    <span className="font-semibold text-navy">
+                      Attached: Invoice {activeInvoice.invoiceNo}.pdf · {activeInvoice.dueDate}
+                    </span>
+                    <span className="rounded-pill bg-cobalt px-3 py-1 font-bold text-white">
+                      Pay {formatCurrency(activeInvoice.amount)} now
+                    </span>
+                  </div>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-4">

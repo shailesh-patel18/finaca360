@@ -133,6 +133,25 @@ export function HowItWorksSection() {
           <Heading as="h2" tone="light" className="mt-3 tracking-[-0.025em]">
             {COPY.howItWorks.heading}
           </Heading>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-navy-muted">
+            {COPY.howItWorks.subheading}
+          </p>
+        </Reveal>
+
+        {/* 4 Ways Data Enters Finaca360 */}
+        <Reveal delay={0.05} className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {COPY.howItWorks.dataMethods.map((method, idx) => (
+            <div
+              key={method.title}
+              className="rounded-2xl border border-navy/10 bg-white p-4 text-left shadow-xs"
+            >
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cobalt-soft text-[11px] font-bold text-cobalt tabular-nums">
+                {idx + 1}
+              </span>
+              <p className="mt-2.5 text-sm font-bold text-navy">{method.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-navy-muted">{method.detail}</p>
+            </div>
+          ))}
         </Reveal>
 
         {/* Desktop horizontal Playfair numerals & animated dotted cobalt line */}

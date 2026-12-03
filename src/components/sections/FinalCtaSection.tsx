@@ -1,5 +1,5 @@
 import { COPY } from "@/content/copy";
-import { Container, Heading, Logo, Reveal, Section, StatusOrb } from "@/components/ui";
+import { Container, Heading, LiveWaitlistCounter, Logo, Reveal, Section, StatusOrb } from "@/components/ui";
 import { FinalCtaForm } from "./FinalCtaForm";
 
 export function FinalCtaSection() {
@@ -45,7 +45,8 @@ export function FinalCtaSection() {
             <FinalCtaForm />
           </div>
 
-          <p className="mt-4 text-xs text-slate-300">{finalCta.microcopy}</p>
+          <LiveWaitlistCounter tone="dark" className="mt-5" />
+          <p className="mt-3 text-xs text-slate-300">{finalCta.microcopy}</p>
         </Reveal>
 
         {/* Peeking 2026 brushed-titanium phone at bottom center */}

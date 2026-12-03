@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import dynamic from "next/dynamic";
+import { WAITLIST_UPDATED_EVENT } from "@/components/ui/LiveWaitlistCounter";
 import { track } from "@/lib/analytics";
 import { captureAttributionOnLoad } from "@/lib/attribution";
 import type { WaitlistSuccessPayload } from "./WaitlistForm";
@@ -106,6 +107,9 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
     setHasMountedModals(true);
     setIsWaitlistOpen(false);
     setSuccessResult(result);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(WAITLIST_UPDATED_EVENT));
+    }
   }, []);
 
   const closeSuccess = React.useCallback(() => {

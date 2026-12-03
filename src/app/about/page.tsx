@@ -6,7 +6,7 @@ import { COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Finaca360 — Who We Are & What We Solve",
+  title: "About Finaca360: Who We Are & What We Solve",
   description:
     "Meet the builder behind Finaca360 and see how we help freelancers and small businesses chase overdue invoices, separate work from personal money, and protect profit.",
   alternates: {
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <p>
             Unlike traditional finance apps funded by high-interest credit offers or lending ads,
             Finaca360 runs on a clean subscription model (<strong className="text-navy">$0 Starter</strong>{" "}
-            and <strong className="text-navy">$29/month Pro</strong>)—meaning our only job is helping
+            and <strong className="text-navy">$29/month Pro</strong>), meaning our only job is helping
             you collect what you earned and avoid costly surprises.
           </p>
         </div>
