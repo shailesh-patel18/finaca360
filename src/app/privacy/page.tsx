@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Pre-launch privacy policy for the Finaca waitlist and read-only freelancer cashflow platform.",
+    "Pre-launch privacy policy for the Finaca360 waitlist and read-only freelancer cashflow platform.",
   alternates: {
     canonical: "/privacy",
   },
@@ -30,9 +30,9 @@ export default function PrivacyPage() {
             Effective date: December 1, 2026
           </p>
           <p className="text-base leading-relaxed text-navy-muted sm:text-lg">
-            Finaca is built around a simple rule: your business cashflow belongs to
+            Finaca360 is built around a simple rule: your business cashflow belongs to
             you, never to lenders or advertisers. This policy explains how we handle
-            information for our pre-launch waitlist website and how Finaca handles
+            information for our pre-launch waitlist website and how Finaca360 handles
             connected accounts when it launches.
           </p>
         </div>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
               1. What we collect on this waitlist website
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              When you join the Finaca waitlist, we collect only the{" "}
+              When you join the Finaca360 waitlist, we collect only the{" "}
               <strong className="font-semibold text-navy">email address</strong>{" "}
               you enter, along with optional referral and campaign parameters (such
               as referral codes or UTM tags), browser language, and basic device
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
               2. How we use your waitlist email
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              We use your email address solely to notify you about Finaca&apos;s
+              We use your email address solely to notify you about Finaca360&apos;s
               launch, early-access invitations, and your early-member offer (3
               months of Pro free at launch).
             </p>
@@ -73,16 +73,16 @@ export default function PrivacyPage() {
 
           <Card variant="light" padding="lg" className="space-y-3">
             <h2 className="text-xl font-bold text-navy">
-              3. How Finaca handles your business records
+              3. How Finaca360 handles your business records
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              When Finaca launches on web, iOS, and Android, all bank and card
+              When Finaca360 launches on web, iOS, and Android, all bank and card
               connections are designed to be strictly{" "}
               <strong className="font-semibold text-navy">read-only</strong>.
             </p>
             <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-navy-muted">
               <li>
-                Finaca never stores your bank passwords and cannot transfer funds,
+                Finaca360 never stores your bank passwords and cannot transfer funds,
                 issue payments, or alter your accounts.
               </li>
               <li>
@@ -120,7 +120,7 @@ export default function PrivacyPage() {
             href="/"
             className="font-semibold text-navy underline decoration-cobalt underline-offset-4 hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
           >
-            ← Back to Finaca home
+            ← Back to Finaca360 home
           </Link>
           <div className="flex items-center gap-6">
             <Link
@@ -133,7 +133,7 @@ export default function PrivacyPage() {
               href="/about"
               className="font-medium text-navy hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
             >
-              About Finaca
+              About Finaca360
             </Link>
           </div>
         </div>

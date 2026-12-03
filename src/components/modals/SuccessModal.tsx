@@ -9,13 +9,21 @@ import { track } from "@/lib/analytics";
 export interface SuccessModalProps {
   isOpen: boolean;
   referralCode: string | null;
+  position?: number | null;
+  welcomeEmailSent?: boolean;
   onClose: () => void;
 }
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function SuccessModal({ isOpen, referralCode, onClose }: SuccessModalProps) {
+export function SuccessModal({
+  isOpen,
+  referralCode,
+  position,
+  welcomeEmailSent,
+  onClose,
+}: SuccessModalProps) {
   const dialogRef = React.useRef<HTMLDivElement | null>(null);
   const shareButtonRef = React.useRef<HTMLButtonElement | null>(null);
   const [showSharePanel, setShowSharePanel] = React.useState(false);
@@ -236,6 +244,13 @@ export function SuccessModal({ isOpen, referralCode, onClose }: SuccessModalProp
             <p className="mt-2.5 text-sm leading-relaxed text-navy-muted sm:text-base">
               {successModal.body}
             </p>
+            {(typeof position === "number" || welcomeEmailSent) && (
+              <p className="mt-2 text-xs font-semibold text-cobalt">
+                {typeof position === "number" ? `Early-access spot #${position} reserved` : ""}
+                {typeof position === "number" && welcomeEmailSent ? " · " : ""}
+                {welcomeEmailSent ? "Welcome email sent to your inbox!" : ""}
+              </p>
+            )}
 
             {/* Optional 1-Tap Discovery Question */}
             <div className="mt-5 rounded-2xl border border-navy/10 bg-white p-3.5 text-left shadow-2xs">

@@ -224,7 +224,7 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     await page.locator("section#hero").getByRole("button", { name: "Join early access" }).click();
     const sheet = page.getByTestId("mobile-waitlist-sheet");
     await expect(sheet).toBeVisible();
-    await expect(sheet.getByText("Get 3 months of Finaca Pro free.")).toBeVisible();
+    await expect(sheet.getByText("Get 3 months of Finaca360 Pro free.")).toBeVisible();
 
     await page.waitForTimeout(350);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "phase5-mobile-sheet-390.png") });

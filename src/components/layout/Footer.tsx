@@ -66,7 +66,7 @@ export function Footer() {
           <div className="space-y-4 lg:col-span-5">
             <Link
               href="/"
-              aria-label="Finaca home"
+              aria-label="Finaca360 home"
               className="inline-block rounded-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               <Logo size="lg" tone="dark" />

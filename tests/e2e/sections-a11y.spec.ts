@@ -47,7 +47,7 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
     const expectedHeadings = [
       "Get paid on time. Know what's safe to keep.",
       "Full bank balances lie. Manual chasing steals your week.",
-      "See how Finaca pays for itself before you join.",
+      "See how Finaca360 pays for itself before you join.",
       "Connect once. Clear numbers every morning.",
       "Automated invoice reminders & real profit tracking.",
       "Skip spreadsheet math and accountant bloat.",

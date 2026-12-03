@@ -6,9 +6,9 @@ import { COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Finaca — Who We Are & What We Solve",
+  title: "About Finaca360 — Who We Are & What We Solve",
   description:
-    "Meet the builder behind Finaca and see how we help freelancers and small businesses chase overdue invoices, separate work from personal money, and protect profit.",
+    "Meet the builder behind Finaca360 and see how we help freelancers and small businesses chase overdue invoices, separate work from personal money, and protect profit.",
   alternates: {
     canonical: "/about",
   },
@@ -39,7 +39,7 @@ export default function AboutPage() {
           ))}
           <p>
             Unlike traditional finance apps funded by high-interest credit offers or lending ads,
-            Finaca runs on a clean subscription model (<strong className="text-navy">$0 Starter</strong>{" "}
+            Finaca360 runs on a clean subscription model (<strong className="text-navy">$0 Starter</strong>{" "}
             and <strong className="text-navy">$29/month Pro</strong>)—meaning our only job is helping
             you collect what you earned and avoid costly surprises.
           </p>
@@ -122,7 +122,7 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="rounded-xl border border-mint-dark/30 bg-mint-light/30 p-4 text-xs leading-relaxed text-navy">
-              <strong>Read-only promise:</strong> Finaca never holds your funds, stores bank
+              <strong>Read-only promise:</strong> Finaca360 never holds your funds, stores bank
               passwords, or sells your business records. Export or delete everything anytime.
             </div>
           </Card>
@@ -166,7 +166,7 @@ export default function AboutPage() {
             href="/"
             className="font-semibold text-navy underline decoration-cobalt underline-offset-4 hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
           >
-            ← Back to Finaca home
+            ← Back to Finaca360 home
           </Link>
         </div>
       </Container>

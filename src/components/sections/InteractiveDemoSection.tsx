@@ -246,7 +246,7 @@ export function InteractiveDemoSection() {
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold text-mint">
                     <span className="h-1.5 w-1.5 rounded-full bg-mint-dark" />
-                    Finaca Safe-to-Keep Engine
+                    Finaca360 Safe-to-Keep Engine
                   </span>
                   <p className="mt-5 text-sm font-medium text-slate-300">
                     Safe to pay yourself today

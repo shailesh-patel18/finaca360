@@ -120,7 +120,7 @@ export function MobileMenu({
                 suppressReturnFocusRef.current = true;
                 onClose();
               }}
-              aria-label="Finaca home"
+              aria-label="Finaca360 home"
               className="rounded-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               <Logo size="md" tone="dark" />

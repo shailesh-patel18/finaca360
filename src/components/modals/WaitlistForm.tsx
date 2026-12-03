@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 export interface WaitlistSuccessPayload {
   referralCode: string;
   position: number;
+  welcomeEmailSent?: boolean;
 }
 
 export interface WaitlistFormProps {
@@ -91,6 +92,7 @@ export function WaitlistForm({
         ok?: boolean;
         referralCode?: string;
         position?: number;
+        welcomeEmailSent?: boolean;
         error?: string;
       };
 
@@ -109,6 +111,7 @@ export function WaitlistForm({
       onSuccess({
         referralCode: payload.referralCode,
         position: payload.position ?? 1,
+        welcomeEmailSent: Boolean(payload.welcomeEmailSent),
       });
     } catch {
       setStatus("error");

@@ -14,7 +14,7 @@ export const FAQ_CONTENT: FaqContent = {
   items: [
     {
       id: "switch-bank",
-      question: "Do I have to switch banks to use Finaca?",
+      question: "Do I have to switch banks to use Finaca360?",
       answer:
         "No. Keep your existing business or personal accounts at Chase, Mercury, Wise, PayPal, Stripe, or any local bank. Connect read-only or upload CSV/PDF statements in seconds.",
     },
@@ -28,17 +28,17 @@ export const FAQ_CONTENT: FaqContent = {
       id: "is-my-data-safe",
       question: "Is my business data safe?",
       answer:
-        "Yes. Finaca uses read-only connections and never stores bank passwords or moves money. Your records are never sold or used for ads, and you can export or delete everything anytime.",
+        "Yes. Finaca360 uses read-only connections and never stores bank passwords or moves money. Your records are never sold or used for ads, and you can export or delete everything anytime.",
     },
     {
       id: "which-countries",
       question: "Which countries and currencies work?",
       answer:
-        "Finaca works worldwide across USD, GBP, EUR, CAD, AUD, and more—built for freelancers and small teams billing clients across borders.",
+        "Finaca360 works worldwide across USD, GBP, EUR, CAD, AUD, and more—built for freelancers and small teams billing clients across borders.",
     },
     {
       id: "who-is-it-for",
-      question: "Who is Finaca built for?",
+      question: "Who is Finaca360 built for?",
       answer:
         "Solo freelancers, consultants, creators, agencies, and small business owners who want faster client payments and clear profit without complicated accounting software.",
     },
@@ -46,7 +46,7 @@ export const FAQ_CONTENT: FaqContent = {
       id: "do-i-need-accounting",
       question: "Do I need to know accounting?",
       answer:
-        "No. Finaca speaks plain English—not accounting jargon. Connect your account or upload a statement and see what is safe to pay yourself right away.",
+        "No. Finaca360 speaks plain English—not accounting jargon. Connect your account or upload a statement and see what is safe to pay yourself right away.",
     },
     {
       id: "when-does-it-launch",

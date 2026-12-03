@@ -34,7 +34,7 @@ export const COPY = {
     badge: "For solo founders, agencies & 1099 freelancers",
     heading: "Get paid on time. Know what's safe to keep.",
     subheading:
-      "Connect read-only or upload a CSV—Finaca chases overdue client invoices automatically, separates work from personal spending in 1 tap, and holds taxes before showing your true take-home pay.",
+      "Connect read-only or upload a CSV—Finaca360 chases overdue client invoices automatically, separates work from personal spending in 1 tap, and holds taxes before showing your true take-home pay.",
     primaryCta: "Join early access",
     secondaryCta: "Try live demo",
     microcopy: "Free to start · Early members get 3 months of Pro free ($87 value).",
@@ -54,7 +54,7 @@ export const COPY = {
       safeToSpendValue: "$2,480",
     },
     workspace: {
-      brandTitle: "Finaca Workspace",
+      brandTitle: "Finaca360 Workspace",
       sources: ["Stripe", "Wise", "Mercury CSV"] as const,
       floatingBadgeTitle: "Invoice #104 Paid · +$1,850",
       floatingBadgeSub: "Collected automatically after Day-7 polite nudge",
@@ -89,7 +89,7 @@ export const COPY = {
       ] as const,
     },
     phoneMockup: {
-      appTitle: "Finaca",
+      appTitle: "Finaca360",
       monthLabel: "True cashflow",
       safeToSpendLabel: "Safe to pay yourself",
       safeToSpendValue: "$2,480",
@@ -178,13 +178,13 @@ export const COPY = {
           "QuickBooks and Xero bury owners in debits, reconciliations, and menus when you just want one clear answer.",
       },
     ] satisfies readonly ProblemCardCopy[],
-    closingLine: "Finaca solves all three in under 2 minutes.",
+    closingLine: "Finaca360 solves all three in under 2 minutes.",
   },
   liveDemo: {
     eyebrow: "TRY IT LIVE",
-    heading: "See how Finaca pays for itself before you join.",
+    heading: "See how Finaca360 pays for itself before you join.",
     subheading:
-      "Test your real numbers, preview the exact polite emails Finaca sends to late clients, and try 1-tap expense splitting right here.",
+      "Test your real numbers, preview the exact polite emails Finaca360 sends to late clients, and try 1-tap expense splitting right here.",
     tabs: [
       { id: "calculator", label: "Safe-to-Keep Calculator" },
       { id: "chaser", label: "Late-Invoice Chaser Preview" },
@@ -234,7 +234,7 @@ export const COPY = {
         caption: "Sync Stripe, Wise, PayPal, or drop any bank CSV. Zero passwords stored.",
         phonePreview: {
           permissionText:
-            "Read-only link or instant CSV import. Finaca can read balances—never move a cent.",
+            "Read-only link or instant CSV import. Finaca360 can read balances—never move a cent.",
         },
       },
       {
@@ -309,7 +309,7 @@ export const COPY = {
     },
   },
   comparison: {
-    eyebrow: "FINACA VS. THE OLD WAY",
+    eyebrow: "FINACA360 VS. THE OLD WAY",
     heading: "Skip spreadsheet math and accountant bloat.",
     subheading:
       "Keep your current bank. Replace messy tabs and uncomfortable follow-up emails with one fast workspace.",
@@ -355,18 +355,18 @@ export const COPY = {
   aboutSection: {
     eyebrow: "WHO WE ARE & WHAT WE SOLVE",
     heading: "Built for independent earners tired of guessing their true profit.",
-    lead: "Finaca started after watching skilled freelancers, designers, developers, and tiny agencies earn healthy monthly revenue—yet still feel broke on tax week or awkward chasing late client bills.",
+    lead: "Finaca360 started after watching skilled freelancers, designers, developers, and tiny agencies earn healthy monthly revenue—yet still feel broke on tax week or awkward chasing late client bills.",
     storyParagraphs: [
       "Every tool on the market fell into two broken camps: heavy accounting platforms built for certified bookkeepers, or consumer budgeting apps that can't handle irregular client payouts and mixed expenses.",
-      "We are building Finaca from the ground up with one rule: show every solo founder and small team what money is truly theirs to keep today, and automate the uncomfortable job of collecting overdue invoices.",
+      "We are building Finaca360 from the ground up with one rule: show every solo founder and small team what money is truly theirs to keep today, and automate the uncomfortable job of collecting overdue invoices.",
     ],
     founderCard: {
       name: "Shailesh Patel",
-      role: "Founder & Product Builder · Finaca",
+      role: "Founder & Product Builder · Finaca360",
       avatarSrc: "/images/shailesh-patel.jpg",
-      avatarAlt: "Portrait of Shailesh Patel, Founder of Finaca",
+      avatarAlt: "Portrait of Shailesh Patel, Founder of Finaca360",
       linkedinUrl: "https://www.linkedin.com/in/shailesh-patel-3102bb277",
-      note: "\"We didn't build another bank or another spreadsheet. If Finaca saves you from chasing just one overdue client or catching one forgotten fee, it pays for an entire year of Pro.\"",
+      note: "\"We didn't build another bank or another spreadsheet. If Finaca360 saves you from chasing just one overdue client or catching one forgotten fee, it pays for an entire year of Pro.\"",
     },
     whatWeSolveTitle: "What V1 solves out of the box",
     solvedItems: [
@@ -413,7 +413,7 @@ export const COPY = {
   },
   finalCta: {
     heading: "Stop guessing. Get paid faster.",
-    subheading: "Join early access today and lock in 3 months of Finaca Pro free at launch.",
+    subheading: "Join early access today and lock in 3 months of Finaca360 Pro free at launch.",
     inputPlaceholder: "Enter your work or personal email",
     inputLabel: "Email address",
     buttonLabel: "Join early access",
@@ -440,8 +440,8 @@ export const COPY = {
     ] as const,
     painSavedText: "Vote saved — this helps shape V1!",
     shareText:
-      "I just joined the Finaca waitlist — it chases overdue client invoices automatically and shows what's safe to keep after taxes. Get 3 months Pro free:",
-    shareTitle: "Join me on the Finaca waitlist",
+      "I just joined the Finaca360 waitlist — it chases overdue client invoices automatically and shows what's safe to keep after taxes. Get 3 months Pro free:",
+    shareTitle: "Join me on the Finaca360 waitlist",
     copyButtonLabel: "Copy link",
     channels: {
       whatsapp: "WhatsApp",
@@ -451,7 +451,7 @@ export const COPY = {
     },
   },
   mobileWaitlistSheet: {
-    title: "Get 3 months of Finaca Pro free.",
+    title: "Get 3 months of Finaca360 Pro free.",
     body: "Reserve your early-access spot. Automate late-invoice chasers, split work vs. personal money, and protect your profit.",
     inputPlaceholder: "Enter your email",
     inputLabel: "Email address",
@@ -459,19 +459,19 @@ export const COPY = {
     microcopy: "Read-only by design · Zero spam · Unsubscribe anytime.",
   },
   legal: {
-    backHomeLabel: "Back to Finaca",
+    backHomeLabel: "Back to Finaca360",
     lastUpdated: "Updated December 2026",
     privacy: {
       title: "Privacy Promise & Policy",
-      subtitle: "How Finaca handles your business records and your waitlist email.",
+      subtitle: "How Finaca360 handles your business records and your waitlist email.",
       sections: [
         {
           heading: "Read-only access and strict data control",
-          body: "Finaca uses read-only connections and uploaded statements strictly to separate work vs. personal spending, surface overdue invoices, spot fee leaks, and calculate what is safe to pay yourself. We never store your banking passwords, we cannot initiate transfers, and we never sell or rent your business data to lenders or advertisers.",
+          body: "Finaca360 uses read-only connections and uploaded statements strictly to separate work vs. personal spending, surface overdue invoices, spot fee leaks, and calculate what is safe to pay yourself. We never store your banking passwords, we cannot initiate transfers, and we never sell or rent your business data to lenders or advertisers.",
         },
         {
           heading: "Waitlist email collection",
-          body: "When you join our pre-launch waitlist, we collect only your email address (plus optional referral/UTM context and your optional 1-tap pain vote) so we can invite you to early access and grant your 3 months of Finaca Pro free at launch. We do not show ads and we never sell or share your email address.",
+          body: "When you join our pre-launch waitlist, we collect only your email address (plus optional referral/UTM context and your optional 1-tap pain vote) so we can invite you to early access and grant your 3 months of Finaca360 Pro free at launch. We do not show ads and we never sell or share your email address.",
         },
         {
           heading: "Your rights: export, opt out, or delete anytime",
@@ -481,19 +481,19 @@ export const COPY = {
     },
     terms: {
       title: "Terms of Use",
-      subtitle: "Simple terms for the Finaca pre-launch waitlist website.",
+      subtitle: "Simple terms for the Finaca360 pre-launch waitlist website.",
       sections: [
         {
           heading: "Pre-launch waitlist access",
-          body: "Finaca is currently in pre-launch development across web, iOS, and Android. Joining the waitlist reserves a place in our early-access waves and qualifies early members for 3 months of Finaca Pro free at launch.",
+          body: "Finaca360 is currently in pre-launch development across web, iOS, and Android. Joining the waitlist reserves a place in our early-access waves and qualifies early members for 3 months of Finaca360 Pro free at launch.",
         },
         {
           heading: "Product scope",
-          body: "Finaca provides cashflow visibility, automated client invoice reminders, expense tagging, and fee alerts based on the accounts or statements you connect.",
+          body: "Finaca360 provides cashflow visibility, automated client invoice reminders, expense tagging, and fee alerts based on the accounts or statements you connect.",
         },
         {
           heading: "Not accounting, tax, or investment advice",
-          body: "Finaca's tax reserve and cashflow estimates are informational tools to help business owners stay organized. Finaca does not provide regulated financial, legal, tax filing, or investment advice.",
+          body: "Finaca360's tax reserve and cashflow estimates are informational tools to help business owners stay organized. Finaca360 does not provide regulated financial, legal, tax filing, or investment advice.",
         },
       ],
     },

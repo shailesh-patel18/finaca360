@@ -40,11 +40,11 @@ export interface SiteConfig {
 const CONTACT_EMAIL = "finaca702@gmail.com";
 
 export const SITE_CONFIG: SiteConfig = {
-  name: "Finaca",
-  title: "Finaca: Late Invoice Reminders & Freelance Cashflow",
+  name: "Finaca360",
+  title: "Finaca360: Late Invoice Reminders & Freelance Cashflow",
   tagline: "Get paid on time. Know what's safe to keep.",
   description:
-    "Automated late-invoice reminders, 1-tap work vs. personal split, and true safe-to-keep cashflow for freelancers & small teams. Join the waitlist.",
+    "Finaca360 automates late-invoice reminders, 1-tap work vs. personal splits, and true safe-to-keep cashflow for freelancers. Join the waitlist.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://finaca.app",
   locale: "en-US",
   contactEmail: CONTACT_EMAIL,
@@ -88,20 +88,20 @@ export const SITE_CONFIG: SiteConfig = {
     socialLinks: [
       {
         id: "youtube",
-        label: "Finaca on YouTube",
+        label: "Finaca360 on YouTube",
         href: "https://www.youtube.com/@Finaca-b9i",
       },
       {
         id: "facebook",
-        label: "Finaca on Facebook",
+        label: "Finaca360 on Facebook",
         href: "https://www.facebook.com/profile.php?id=61597214665933",
       },
       {
         id: "instagram",
-        label: "Finaca on Instagram",
+        label: "Finaca360 on Instagram",
         href: "https://www.instagram.com/finaca.official/",
       },
     ],
-    copyright: "© 2026 Finaca. All rights reserved.",
+    copyright: "© 2026 Finaca360. All rights reserved.",
   },
 };

@@ -32,7 +32,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect(htmlLang).toBe("en-US");
 
     const title = await page.title();
-    expect(title).toBe("Finaca: Late Invoice Reminders & Freelance Cashflow");
+    expect(title).toBe("Finaca360: Late Invoice Reminders & Freelance Cashflow");
     expect(title.length).toBeLessThanOrEqual(60);
 
     const description = await page
@@ -117,7 +117,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     const manifestRes = await request.get("/manifest.webmanifest");
     expect(manifestRes.status()).toBe(200);
     const manifestJson = (await manifestRes.json()) as { short_name?: string; lang?: string };
-    expect(manifestJson.short_name).toBe("Finaca");
+    expect(manifestJson.short_name).toBe("Finaca360");
     expect(manifestJson.lang).toBe("en-US");
 
     const ogImgRes = await request.get("/opengraph-image");
@@ -178,7 +178,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
         path: "/about",
         expectedText: "Built for independent earners tired of guessing their true profit.",
       },
-      { path: "/contact", expectedText: "Get in touch with Finaca" },
+      { path: "/contact", expectedText: "Get in touch with Finaca360" },
     ];
 
     for (const route of contentRoutes) {

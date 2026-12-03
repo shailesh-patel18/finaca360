@@ -31,8 +31,16 @@ export interface WaitlistStore {
   listAll(): Promise<WaitlistRecord[]>;
 }
 
+class SupabaseSchemaMissingError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "SupabaseSchemaMissingError";
+  }
+}
+
 const LOCAL_FILE_PATH = path.join(process.cwd(), ".data", "waitlist.json");
 let localWriteLock: Promise<void> = Promise.resolve();
+let hasLoggedFallbackWarn = false;
 
 async function withLocalLock<T>(task: () => Promise<T>): Promise<T> {
   const previous = localWriteLock;
@@ -140,6 +148,16 @@ class SupabaseWaitlistStore implements WaitlistStore {
     });
   }
 
+  private assertNoSchemaError(error: { code?: string; message?: string } | null, context: string) {
+    if (!error) return;
+    if (error.code === "PGRST205" || error.message?.includes("public.waitlist")) {
+      throw new SupabaseSchemaMissingError(
+        "Supabase table public.waitlist not found. Run supabase/schema.sql in Supabase Dashboard -> SQL Editor."
+      );
+    }
+    throw new Error(`Supabase ${context}: ${error.message ?? "unknown error"}`);
+  }
+
   async findByEmail(email: string): Promise<WaitlistRecord | null> {
     const { data, error } = await this.client
       .from("waitlist")
@@ -147,14 +165,7 @@ class SupabaseWaitlistStore implements WaitlistStore {
       .eq("email", email)
       .maybeSingle();
 
-  if (error) {
-      if (error.code === "PGRST205") {
-        throw new Error(
-          "Supabase table public.waitlist not found. Run supabase/schema.sql in Supabase Dashboard -> SQL Editor."
-        );
-      }
-      throw new Error(`Supabase query error: ${error.message}`);
-    }
+    this.assertNoSchemaError(error, "query error");
     return (data as WaitlistRecord | null) ?? null;
   }
 
@@ -165,9 +176,7 @@ class SupabaseWaitlistStore implements WaitlistStore {
       .eq("referral_code", code)
       .maybeSingle();
 
-    if (error) {
-      throw new Error(`Supabase referral check error: ${error.message}`);
-    }
+    this.assertNoSchemaError(error, "referral check error");
     return Boolean(data);
   }
 
@@ -179,7 +188,6 @@ class SupabaseWaitlistStore implements WaitlistStore {
       .single();
 
     if (error) {
-      // Unique email violation: idempotent return
       if (error.code === "23505") {
         const existing = await this.findByEmail(input.email);
         if (existing) {
@@ -187,7 +195,7 @@ class SupabaseWaitlistStore implements WaitlistStore {
           return { record: existing, position };
         }
       }
-      throw new Error(`Supabase insert error: ${error.message}`);
+      this.assertNoSchemaError(error, "insert error");
     }
 
     const record = data as WaitlistRecord;
@@ -202,11 +210,10 @@ class SupabaseWaitlistStore implements WaitlistStore {
       .eq("referral_code", referralCode);
 
     if (error) {
-      // Fail gracefully if user hasn't re-run schema.sql to add primary_pain yet
       if (error.code === "42703" || error.code === "PGRST204") {
         return false;
       }
-      throw new Error(`Supabase update error: ${error.message}`);
+      this.assertNoSchemaError(error, "update error");
     }
     return true;
   }
@@ -229,10 +236,58 @@ class SupabaseWaitlistStore implements WaitlistStore {
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (error) {
-      throw new Error(`Supabase list error: ${error.message}`);
-    }
+    this.assertNoSchemaError(error, "list error");
     return (data as WaitlistRecord[]) ?? [];
+  }
+}
+
+/**
+ * Wraps Supabase with LocalJson fallback so missing schema (PGRST205) or transient outages
+ * never cause HTTP 500 errors or dropped waitlist signups.
+ */
+class ResilientWaitlistStore implements WaitlistStore {
+  constructor(
+    private readonly primary: WaitlistStore,
+    private readonly fallback: WaitlistStore
+  ) {}
+
+  private async runWithFallback<T>(fn: (store: WaitlistStore) => Promise<T>): Promise<T> {
+    try {
+      return await fn(this.primary);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "unknown";
+      if (!hasLoggedFallbackWarn) {
+        hasLoggedFallbackWarn = true;
+        console.warn(
+          `[Finaca360 Waitlist] Using local JSON fallback (.data/waitlist.json): ${reason}`
+        );
+      }
+      return fn(this.fallback);
+    }
+  }
+
+  findByEmail(email: string) {
+    return this.runWithFallback((s) => s.findByEmail(email));
+  }
+
+  referralCodeExists(code: string) {
+    return this.runWithFallback((s) => s.referralCodeExists(code));
+  }
+
+  insert(input: NewWaitlistRecord) {
+    return this.runWithFallback((s) => s.insert(input));
+  }
+
+  updatePrimaryPain(referralCode: string, primaryPain: string) {
+    return this.runWithFallback((s) => s.updatePrimaryPain(referralCode, primaryPain));
+  }
+
+  getPosition(record: WaitlistRecord) {
+    return this.runWithFallback((s) => s.getPosition(record));
+  }
+
+  listAll() {
+    return this.runWithFallback((s) => s.listAll());
   }
 }
 
@@ -253,8 +308,9 @@ export function getWaitlistStore(): WaitlistStore {
     process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
+  const localStore = new LocalJsonWaitlistStore();
   if (url && key) {
-    return new SupabaseWaitlistStore(url, key);
+    return new ResilientWaitlistStore(new SupabaseWaitlistStore(url, key), localStore);
   }
-  return new LocalJsonWaitlistStore();
+  return localStore;
 }

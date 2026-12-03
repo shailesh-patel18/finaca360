@@ -86,16 +86,16 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
     await expect(footer.getByText("Get paid on time. Know what's safe to keep.")).toBeVisible();
-    await expect(footer.getByText("© 2026 Finaca. All rights reserved.")).toBeVisible();
-    await expect(footer.getByRole("link", { name: "Finaca on YouTube" })).toHaveAttribute(
+    await expect(footer.getByText("© 2026 Finaca360. All rights reserved.")).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Finaca360 on YouTube" })).toHaveAttribute(
       "href",
       "https://www.youtube.com/@Finaca-b9i"
     );
-    await expect(footer.getByRole("link", { name: "Finaca on Facebook" })).toHaveAttribute(
+    await expect(footer.getByRole("link", { name: "Finaca360 on Facebook" })).toHaveAttribute(
       "href",
       "https://www.facebook.com/profile.php?id=61597214665933"
     );
-    await expect(footer.getByRole("link", { name: "Finaca on Instagram" })).toHaveAttribute(
+    await expect(footer.getByRole("link", { name: "Finaca360 on Instagram" })).toHaveAttribute(
       "href",
       "https://www.instagram.com/finaca.official/"
     );

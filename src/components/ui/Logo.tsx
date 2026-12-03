@@ -103,7 +103,7 @@ export function Logo({
           tone === "dark" ? "text-white" : "text-cobalt"
         )}
       >
-        Finaca
+        Finaca360
       </span>
     </span>
   );

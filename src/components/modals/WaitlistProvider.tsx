@@ -141,6 +141,8 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
           <SuccessModal
             isOpen={Boolean(successResult)}
             referralCode={successResult?.referralCode ?? null}
+            position={successResult?.position ?? null}
+            welcomeEmailSent={Boolean(successResult?.welcomeEmailSent)}
             onClose={closeSuccess}
           />
         </>

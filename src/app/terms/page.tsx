@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Pre-launch terms of use for the Finaca waitlist website and early-access offers.",
+    "Pre-launch terms of use for the Finaca360 waitlist website and early-access offers.",
   alternates: {
     canonical: "/terms",
   },
@@ -44,7 +44,7 @@ export default function TermsPage() {
             <p className="text-base leading-relaxed text-navy-muted">
               Joining the waitlist reserves your interest in early access to{" "}
               {SITE_CONFIG.name} and qualifies you for our pre-launch offer of 3
-              months of Finaca Pro free when early access opens for your region.
+              months of Finaca360 Pro free when early access opens for your region.
             </p>
             <p className="text-base leading-relaxed text-navy-muted">
               Waitlist signup does not charge you anything or require payment
@@ -59,7 +59,7 @@ export default function TermsPage() {
             <p className="text-base leading-relaxed text-navy-muted">
               {SITE_CONFIG.name} is a cashflow and invoice-reminder tool designed to
               help freelancers and small teams get paid faster and track what is safe
-              to pay themselves. Nothing on this website or within Finaca constitutes
+              to pay themselves. Nothing on this website or within Finaca360 constitutes
               certified accounting, tax filing, investment, or legal advice.
             </p>
           </Card>
@@ -99,7 +99,7 @@ export default function TermsPage() {
             href="/"
             className="font-semibold text-navy underline decoration-cobalt underline-offset-4 hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
           >
-            ← Back to Finaca home
+            ← Back to Finaca360 home
           </Link>
           <div className="flex items-center gap-6">
             <Link
@@ -112,7 +112,7 @@ export default function TermsPage() {
               href="/about"
               className="font-medium text-navy hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
             >
-              About Finaca
+              About Finaca360
             </Link>
           </div>
         </div>

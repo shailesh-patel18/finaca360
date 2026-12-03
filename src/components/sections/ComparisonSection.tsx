@@ -29,7 +29,7 @@ export function ComparisonSection() {
                     QuickBooks / Xero
                   </th>
                   <th className="bg-cobalt px-6 py-4 font-bold text-white">
-                    Finaca (Early Access)
+                    Finaca360 (Early Access)
                   </th>
                 </tr>
               </thead>
@@ -82,7 +82,7 @@ export function ComparisonSection() {
                     <span className="text-right">{row.accounting}</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 rounded-xl bg-cobalt-soft px-3 py-2 font-bold text-cobalt">
-                    <span>Finaca:</span>
+                    <span>Finaca360:</span>
                     <span className="text-right">{row.finaca}</span>
                   </div>
                 </div>

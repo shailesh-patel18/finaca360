@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { SITE_CONFIG } from "@/content/site";
+import { sendWaitlistWelcomeEmail } from "@/lib/mailer";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { waitlistPainPatchSchema, waitlistSignupSchema } from "@/lib/validation";
 import { generateReferralCode, getWaitlistStore } from "@/lib/waitlist-store";
@@ -79,6 +81,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         ok: true,
         referralCode: existing.referral_code,
         position,
+        alreadyJoined: true,
+        welcomeEmailSent: false,
       });
     }
 
@@ -96,10 +100,24 @@ export async function POST(request: Request): Promise<NextResponse> {
       locale: data.locale || null,
     });
 
+    const originHeader = request.headers.get("origin");
+    const resolvedSiteUrl =
+      originHeader && !originHeader.includes("127.0.0.1") && !originHeader.includes("localhost")
+        ? originHeader
+        : SITE_CONFIG.url;
+
+    const emailResult = await sendWaitlistWelcomeEmail({
+      email: record.email,
+      referralCode: record.referral_code,
+      position,
+      siteUrl: resolvedSiteUrl,
+    });
+
     return NextResponse.json({
       ok: true,
       referralCode: record.referral_code,
       position,
+      welcomeEmailSent: emailResult.sent,
     });
   } catch (error) {
     console.error("Waitlist submission error:", error instanceof Error ? error.message : "unknown");

@@ -110,7 +110,7 @@ export function Header() {
         <Container className="flex h-20 items-center justify-between gap-4">
           <Link
             href="/"
-            aria-label="Finaca home"
+            aria-label="Finaca360 home"
             className="rounded-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-ice"
           >
             <Logo size="md" tone="light" />
