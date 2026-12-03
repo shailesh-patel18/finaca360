@@ -32,7 +32,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect(htmlLang).toBe("en-US");
 
     const title = await page.title();
-    expect(title).toBe("Finaca360: Late Invoice Reminders & Freelance Cashflow");
+    expect(title).toBe("Finaca360: 1-Link Client Quotes, Paid File Unlock & Alerts");
     expect(title.length).toBeLessThanOrEqual(60);
 
     const description = await page
@@ -41,8 +41,8 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect(description).toBeTruthy();
     expect((description ?? "").length).toBeLessThanOrEqual(155);
     expect(description?.toLowerCase()).toContain("freelancers");
-    expect(description?.toLowerCase()).toContain("waitlist");
-    expect(description?.toLowerCase()).toContain("late-invoice reminders");
+    expect(description?.toLowerCase()).toContain("android");
+    expect(description?.toLowerCase()).toContain("early access");
 
     const canonical = await page
       .locator('link[rel="canonical"]')
@@ -95,8 +95,8 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     expect(schemaTypes).toContain("FAQPage");
 
     const softwareApp = parsedSchemas.find((s) => s["@type"] === "SoftwareApplication");
-    expect(softwareApp?.applicationCategory).toBe("FinanceApplication");
-    expect(softwareApp?.operatingSystem).toBe("Web, Android, iOS");
+    expect(softwareApp?.applicationCategory).toBe("BusinessApplication");
+    expect(softwareApp?.operatingSystem).toBe("Android");
     expect(Array.isArray(softwareApp?.offers)).toBe(true);
     expect((softwareApp?.offers as unknown[]).length).toBeGreaterThanOrEqual(2);
 
@@ -139,6 +139,7 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
     const sitemapText = await sitemapRes.text();
+    expect(sitemapText).toContain("/c/demo");
     expect(sitemapText).toContain("/about");
     expect(sitemapText).toContain("/privacy");
     expect(sitemapText).toContain("/terms");
@@ -176,8 +177,9 @@ test.describe("Phase 6 Technical SEO, Metadata, Legal Pages, Security Headers & 
       { path: "/terms", expectedText: "This is a pre-launch policy" },
       {
         path: "/about",
-        expectedText: "Built for independent earners tired of guessing their true profit.",
+        expectedText: "Validating simple, fast tools before writing bloated code.",
       },
+      { path: "/c/demo", expectedText: "Q4 Brand & Webflow Sprint" },
       { path: "/contact", expectedText: "Get in touch with Finaca360" },
     ];
 

@@ -23,7 +23,16 @@ export const waitlistSignupSchema = z.object({
 
 export const waitlistPainPatchSchema = z.object({
   referralCode: z.string().trim().min(4).max(32),
-  primaryPain: z.enum(["late-invoices", "safe-to-keep", "work-personal", "fees-taxes"]),
+  primaryPain: z.enum([
+    "late-invoices",
+    "safe-to-keep",
+    "work-personal",
+    "fees-taxes",
+    "unpaid-files",
+    "ghosted-quotes",
+    "crm-bloat",
+    "whatsapp-chaos",
+  ]),
 });
 
 export type WaitlistSignupInput = z.infer<typeof waitlistSignupSchema>;

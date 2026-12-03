@@ -16,17 +16,17 @@ const SCREENSHOT_DIR = process.env.CI
     );
 
 const EXPECTED_HEADINGS = [
-  "Get paid on time. Know what's safe to keep.",
-  "Full bank balances lie. Manual chasing steals your week.",
-  "See how Finaca360 pays for itself before you join.",
-  "4 simple ways to add data. Zero manual typing.",
-  "Built for business cashflow, not personal grocery budgets.",
-  "Skip spreadsheet math and accountant bloat.",
-  "Read-only. Your money never moves.",
-  "Built for independent earners tired of guessing their true profit.",
-  "Start free. Upgrade when it pays for itself.",
+  "Send 1 link. Get approved, paid, and protected.",
+  "Boring PDFs get ghosted. Unpaid files get chased for weeks.",
+  "Build a client link & see how Finaca360 unlocks paid files.",
+  "4 simple steps from WhatsApp chat to unlocked delivery.",
+  "Zero bank APIs. Zero tax bloat. Pure deal speed.",
+  "Faster than desktop CRMs. Safer than Google Drive.",
+  "Zero bank logins. Zero money touched.",
+  "Validating simple, fast tools before writing bloated code.",
+  "Simple pricing when the Android app launches.",
   "Questions, answered.",
-  "Stop guessing. Get paid faster.",
+  "Help unlock the Finaca360 Android launch.",
 ] as const;
 
 const FORBIDDEN_PATTERNS = [
@@ -112,11 +112,11 @@ test.describe("Phase 7 Cross-Device Ruthless QA Suite (1440 / 820 / 390 / 360)",
     // 5. Pricing toggle works on every device
     const plusPrice = page.getByTestId("pricing-amount-plus");
     await plusPrice.scrollIntoViewIfNeeded();
-    await expect(plusPrice).toHaveText("$29");
+    await expect(plusPrice).toHaveText("$19");
     await page.getByRole("button", { name: /Yearly/i }).click();
-    await expect(plusPrice).toHaveText("$249");
+    await expect(plusPrice).toHaveText("$149");
     await page.getByRole("button", { name: "Monthly" }).click();
-    await expect(plusPrice).toHaveText("$29");
+    await expect(plusPrice).toHaveText("$19");
 
     // 6. FAQ accordion works on every device
     const faqButtons = page.locator("section#faq button[aria-expanded]");

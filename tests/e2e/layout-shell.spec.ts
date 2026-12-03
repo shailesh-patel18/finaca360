@@ -85,7 +85,7 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     // Footer landmarks, columns, social icons, copyright
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByText("Get paid on time. Know what's safe to keep.")).toBeVisible();
+    await expect(footer.getByText("Send 1 link. Get approved, paid, and protected.")).toBeVisible();
     await expect(footer.getByText("© 2026 Finaca360. All rights reserved.")).toBeVisible();
     await expect(footer.getByRole("link", { name: "Finaca360 on YouTube" })).toHaveAttribute(
       "href",

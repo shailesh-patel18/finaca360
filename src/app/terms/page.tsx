@@ -39,28 +39,29 @@ export default function TermsPage() {
         <div className="mt-10 space-y-6">
           <Card variant="light" padding="lg" className="space-y-3">
             <h2 className="text-xl font-bold text-navy">
-              1. Pre-launch waitlist &amp; early-access offer
+              1. Early-access waitlist &amp; founding offer
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              Joining the waitlist reserves your interest in early access to{" "}
-              {SITE_CONFIG.name} and qualifies you for our pre-launch offer of 3
-              months of Finaca360 Pro free when early access opens for your region.
+              Joining the waitlist reserves your early-access request for the{" "}
+              {SITE_CONFIG.name} Android app (planned for launch build once 1,000
+              early-access requests are reached) and qualifies founding members for 3
+              months of Pro free.
             </p>
             <p className="text-base leading-relaxed text-navy-muted">
-              Waitlist signup does not charge you anything or require payment
-              details, and early access will roll out in waves.
+              Waitlist signup is completely free, requires no payment card, and you can
+              remove your email anytime.
             </p>
           </Card>
 
           <Card variant="light" padding="lg" className="space-y-3">
             <h2 className="text-xl font-bold text-navy">
-              2. Informational guidance only
+              2. Scope &amp; workflow guidance
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              {SITE_CONFIG.name} is a cashflow and invoice-reminder tool designed to
-              help freelancers and small teams get paid faster and track what is safe
-              to pay themselves. Nothing on this website or within Finaca360 constitutes
-              certified accounting, tax filing, investment, or legal advice.
+              {SITE_CONFIG.name} helps freelancers create fast project links, track real
+              client views, route to their own payment URLs, and gate final deliverables
+              until payment is confirmed. Scope confirmations do not constitute formal legal
+              contracts, tax calculation, or payment processing services.
             </p>
           </Card>
 

@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Pre-launch privacy policy for the Finaca360 waitlist and read-only freelancer cashflow platform.",
+    "Pre-launch privacy policy for the Finaca360 Android early-access waitlist and client deal link preview.",
   alternates: {
     canonical: "/privacy",
   },
@@ -24,16 +24,16 @@ export default function PrivacyPage() {
             <Badge variant="ice-cobalt">This is a pre-launch policy</Badge>
           </div>
           <Heading as="h1" tone="light">
-            Read-only. Your money never moves.
+            Zero bank logins. Zero money touched.
           </Heading>
           <p className="text-sm font-medium text-navy-muted">
             Effective date: December 1, 2026
           </p>
           <p className="text-base leading-relaxed text-navy-muted sm:text-lg">
-            Finaca360 is built around a simple rule: your business cashflow belongs to
-            you, never to lenders or advertisers. This policy explains how we handle
-            information for our pre-launch waitlist website and how Finaca360 handles
-            connected accounts when it launches.
+            Finaca360 is built around a simple rule: freelancers should control their own
+            payments and deliverables without connecting bank APIs or sharing financial logins.
+            This policy explains how we handle waitlist emails today and how the Android app
+            handles client links when launched.
           </p>
         </div>
 
@@ -73,25 +73,24 @@ export default function PrivacyPage() {
 
           <Card variant="light" padding="lg" className="space-y-3">
             <h2 className="text-xl font-bold text-navy">
-              3. How Finaca360 handles your business records
+              3. How Finaca360 handles deal links &amp; deliverables
             </h2>
             <p className="text-base leading-relaxed text-navy-muted">
-              When Finaca360 launches on web, iOS, and Android, all bank and card
-              connections are designed to be strictly{" "}
-              <strong className="font-semibold text-navy">read-only</strong>.
+              When Finaca360 launches on Android alongside browser client links, it requires{" "}
+              <strong className="font-semibold text-navy">zero bank account connections</strong>.
             </p>
             <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-navy-muted">
               <li>
-                Finaca360 never stores your bank passwords and cannot transfer funds,
-                issue payments, or alter your accounts.
+                Finaca360 never connects to Open Banking APIs, never holds client money,
+                and routes directly to your own Stripe, PayPal, Wise, Razorpay, or UPI link.
               </li>
               <li>
-                Your invoices, work vs. personal tags, and fee alerts are used only
-                to calculate your cashflow and prepare optional exports you trigger.
+                Locked final deliverable URLs stay protected server-side until you
+                confirm payment inside the Android app.
               </li>
               <li>
-                We never sell your business data to credit bureaus, brokers, or loan
-                advertisers. You can export or permanently delete your account data anytime.
+                We never sell user emails or project records to brokers, ad networks, or
+                third parties. You can delete your records anytime.
               </li>
             </ul>
           </Card>

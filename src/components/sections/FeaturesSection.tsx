@@ -340,7 +340,7 @@ export function FeaturesSection() {
                 {COPY.features.checklistTitle}
               </p>
               <span className="rounded-pill bg-cobalt-soft px-3 py-1 text-xs font-semibold text-cobalt">
-                Business cashflow + owner pay
+                Android App · Zero bank logins
               </span>
             </div>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

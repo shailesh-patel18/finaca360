@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { COPY } from "@/content/copy";
 import { useWaitlist } from "@/components/modals/WaitlistProvider";
 import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
@@ -11,26 +12,28 @@ type ChaserStageId = (typeof COPY.liveDemo.chaserStages)[number]["id"];
 type SampleInvoiceId = (typeof COPY.liveDemo.sampleInvoices)[number]["id"];
 
 function formatCurrency(value: number): string {
-  const sign = value < 0 ? "-" : "";
-  return `${sign}$${Math.abs(Math.round(value)).toLocaleString("en-US")}`;
+  return `$${Math.abs(Math.round(value)).toLocaleString("en-US")}`;
 }
 
 export function InteractiveDemoSection() {
   const { openWaitlist } = useWaitlist();
   const [activeTab, setActiveTab] = React.useState<DemoTabId>("calculator");
 
-  // Tab 1: Safe-to-Keep Calculator state
-  const [bankBalance, setBankBalance] = React.useState(6800);
-  const [upcomingBills, setUpcomingBills] = React.useState(1620);
-  const [taxRate, setTaxRate] = React.useState(25);
-  const [unpaidInvoices, setUnpaidInvoices] = React.useState(4200);
+  // Tab 1: 30-Second Android Deal Link Builder Simulator
+  const [clientName, setClientName] = React.useState("Acme Studio");
+  const [projectTitle, setProjectTitle] = React.useState("Q4 Brand & Webflow Sprint");
+  const [dealAmount, setDealAmount] = React.useState(1500);
+  const [payProvider, setPayProvider] = React.useState<"Stripe" | "PayPal" | "Wise" | "UPI">("Stripe");
+  const [gateFiles, setGateFiles] = React.useState(true);
 
-  const taxHold = Math.round((bankBalance * taxRate) / 100);
-  const safeToKeep = bankBalance - taxHold - upcomingBills;
-
-  // Tab 2: Invoice Chaser preview state
+  // Tab 2: Bot-safe open alert simulator & follow-up nudges
   const [selectedInvoiceId, setSelectedInvoiceId] = React.useState<SampleInvoiceId>("acme");
   const [selectedStageId, setSelectedStageId] = React.useState<ChaserStageId>("day3");
+  const [simulatedViews, setSimulatedViews] = React.useState(3);
+  const [botIgnoredCount, setBotIgnoredCount] = React.useState(2);
+
+  // Tab 3: Pay-to-Unlock File Gate toggle
+  const [demoUnlocked, setDemoUnlocked] = React.useState(false);
 
   const activeInvoice =
     COPY.liveDemo.sampleInvoices.find((inv) => inv.id === selectedInvoiceId) ??
@@ -52,24 +55,6 @@ export function InteractiveDemoSection() {
     .replaceAll("{{inv}}", activeInvoice.invoiceNo)
     .replaceAll("{{amount}}", formatCurrency(activeInvoice.amount));
 
-  // Tab 3: 1-tap Work vs. Personal state
-  const [classifications, setClassifications] = React.useState<
-    Record<string, "work" | "personal">
-  >(() =>
-    Object.fromEntries(
-      COPY.liveDemo.splitterItems.map((item) => [item.id, item.defaultKind])
-    )
-  );
-
-  const workTotal = COPY.liveDemo.splitterItems.reduce(
-    (sum, item) => sum + (classifications[item.id] === "work" ? item.amount : 0),
-    0
-  );
-  const personalTotal = COPY.liveDemo.splitterItems.reduce(
-    (sum, item) => sum + (classifications[item.id] === "personal" ? item.amount : 0),
-    0
-  );
-
   return (
     <Section id="demo" tone="ice" className="scroll-mt-20 border-t border-navy/5">
       <Container>
@@ -87,7 +72,7 @@ export function InteractiveDemoSection() {
         <div className="mt-8 flex justify-center">
           <div
             role="tablist"
-            aria-label="Interactive Finaca product preview"
+            aria-label="Interactive Finaca360 Android & client link preview"
             className="inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-navy/10 bg-white p-1.5 shadow-soft sm:rounded-pill"
           >
             {COPY.liveDemo.tabs.map((tab) => {
@@ -117,7 +102,7 @@ export function InteractiveDemoSection() {
 
         {/* Interactive Demo Surface */}
         <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-[24px] border border-navy/12 bg-white shadow-[0_24px_60px_-24px_rgba(6,19,51,0.18)]">
-          {/* TAB 1: Safe-to-Keep Calculator */}
+          {/* TAB 1: 30-Sec Deal Link Builder */}
           {activeTab === "calculator" && (
             <div
               id="demo-panel-calculator"
@@ -125,196 +110,175 @@ export function InteractiveDemoSection() {
               aria-labelledby="demo-tab-calculator"
               className="grid gap-8 p-4 sm:p-8 lg:grid-cols-12"
             >
-              {/* Controls */}
-              <div className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="min-w-0 space-y-5 lg:col-span-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-navy">
-                    Test with your own monthly numbers
+                    Android App: Build a link in 30s
                   </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      { label: "Solo Freelancer", bank: 6800, bills: 1620, tax: 25, unpaid: 4200 },
-                      { label: "Consultant", bank: 11500, bills: 2100, tax: 30, unpaid: 3500 },
-                      { label: "Small Agency", bank: 22400, bills: 8900, tax: 25, unpaid: 7400 },
-                    ].map((preset) => (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        onClick={() => {
-                          setBankBalance(preset.bank);
-                          setUpcomingBills(preset.bills);
-                          setTaxRate(preset.tax);
-                          setUnpaidInvoices(preset.unpaid);
-                        }}
-                        className="rounded-pill border border-navy/15 bg-ice px-3 py-1 text-xs font-semibold text-navy transition-colors hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setClientName("Northline Co.");
+                      setProjectTitle("SaaS Onboarding Flow + 3 Figma Concepts");
+                      setDealAmount(2200);
+                      setPayProvider("Wise");
+                      setGateFiles(true);
+                    }}
+                    className="rounded-pill border border-cobalt/30 bg-cobalt-soft px-3 py-1 text-xs font-bold text-cobalt transition-colors hover:bg-cobalt hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                  >
+                    Simulate 15s voice-to-scope
+                  </button>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="demo-client-name" className="block text-xs font-bold text-navy">
+                      Client name
+                    </label>
+                    <input
+                      id="demo-client-name"
+                      type="text"
+                      value={clientName}
+                      onChange={(e) => setClientName(e.target.value)}
+                      className="mt-1.5 h-10 w-full rounded-xl border border-navy/15 bg-ice px-3 text-sm font-medium text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="demo-deal-amount" className="block text-xs font-bold text-navy">
+                      Project price (USD)
+                    </label>
+                    <input
+                      id="demo-deal-amount"
+                      type="number"
+                      min={50}
+                      max={50000}
+                      value={dealAmount}
+                      onChange={(e) => setDealAmount(Math.max(50, Number(e.target.value) || 0))}
+                      className="mt-1.5 h-10 w-full rounded-xl border border-navy/15 bg-ice px-3 text-sm font-bold text-cobalt tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                    />
                   </div>
                 </div>
 
-                {/* Slider 1: Cash in Bank */}
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <label htmlFor="calc-bank" className="font-semibold text-navy">
-                      Current cash in bank
-                    </label>
-                    <span className="font-extrabold text-cobalt tabular-nums">
-                      {formatCurrency(bankBalance)}
-                    </span>
-                  </div>
+                  <label htmlFor="demo-project-title" className="block text-xs font-bold text-navy">
+                    Scope title shown to client
+                  </label>
                   <input
-                    id="calc-bank"
-                    type="range"
-                    min={1000}
-                    max={40000}
-                    step={200}
-                    value={bankBalance}
-                    onChange={(e) => setBankBalance(Number(e.target.value))}
-                    className="mt-2 h-2 w-full cursor-pointer accent-cobalt"
+                    id="demo-project-title"
+                    type="text"
+                    value={projectTitle}
+                    onChange={(e) => setProjectTitle(e.target.value)}
+                    className="mt-1.5 h-10 w-full rounded-xl border border-navy/15 bg-ice px-3 text-sm font-medium text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                   />
                 </div>
 
-                {/* Slider 2: Upcoming Bills & Software */}
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <label htmlFor="calc-bills" className="font-semibold text-navy">
-                      Upcoming 30-day bills, contractors &amp; SaaS
-                    </label>
-                    <span className="font-extrabold text-navy tabular-nums">
-                      {formatCurrency(upcomingBills)}
-                    </span>
-                  </div>
-                  <input
-                    id="calc-bills"
-                    type="range"
-                    min={0}
-                    max={25000}
-                    step={100}
-                    value={upcomingBills}
-                    onChange={(e) => setUpcomingBills(Number(e.target.value))}
-                    className="mt-2 h-2 w-full cursor-pointer accent-cobalt"
-                  />
-                </div>
-
-                {/* Tax Reserve Selector */}
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="block text-sm font-semibold text-navy">
-                      Your tax reserve % (US, UK, AU, India, EU)
-                    </span>
-                    <span className="text-[11px] font-medium text-navy-muted">
-                      Set any % your CPA recommends
-                    </span>
-                  </div>
+                  <span className="block text-xs font-bold text-navy">
+                    Route payments to your own link
+                  </span>
                   <div className="mt-2 grid grid-cols-4 gap-2">
-                    {[10, 20, 25, 30].map((rate) => (
+                    {(["Stripe", "PayPal", "Wise", "UPI"] as const).map((provider) => (
                       <button
-                        key={rate}
+                        key={provider}
                         type="button"
-                        onClick={() => setTaxRate(rate)}
+                        onClick={() => setPayProvider(provider)}
                         className={cn(
-                          "rounded-xl border px-1.5 py-2 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt sm:px-2 sm:text-xs",
-                          taxRate === rate
+                          "rounded-xl border py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
+                          payProvider === provider
                             ? "border-cobalt bg-cobalt text-white"
                             : "border-navy/15 bg-ice text-navy hover:border-cobalt"
                         )}
                       >
-                        {rate}% Tax
+                        {provider}
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* Slider 3: Unpaid Invoices */}
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <label htmlFor="calc-unpaid" className="font-semibold text-navy">
-                      Overdue client invoices waiting to land
-                    </label>
-                    <span className="font-extrabold text-amber-dark tabular-nums">
-                      {formatCurrency(unpaidInvoices)}
-                    </span>
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-navy/12 bg-ice px-4 py-3">
+                  <div>
+                    <p className="text-xs font-bold text-navy">
+                      Lock final Drive/ZIP deliverable until marked Paid
+                    </p>
+                    <p className="text-[11px] text-navy-muted">
+                      Client sees preview image first; final URL stays hidden server-side
+                    </p>
                   </div>
                   <input
-                    id="calc-unpaid"
-                    type="range"
-                    min={0}
-                    max={25000}
-                    step={150}
-                    value={unpaidInvoices}
-                    onChange={(e) => setUnpaidInvoices(Number(e.target.value))}
-                    className="mt-2 h-2 w-full cursor-pointer accent-cobalt"
+                    type="checkbox"
+                    checked={gateFiles}
+                    onChange={(e) => setGateFiles(e.target.checked)}
+                    className="h-4 w-4 accent-cobalt"
                   />
-                </div>
+                </label>
               </div>
 
-              {/* Output Panel */}
-              <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-5">
+              {/* Right: Live Browser Client View Output */}
+              <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-6">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold text-mint">
-                    <span className="h-1.5 w-1.5 rounded-full bg-mint-dark" />
-                    Finaca360 Safe-to-Keep Engine
-                  </span>
-                  <p className="mt-5 text-sm font-medium text-slate-300">
-                    Safe to pay yourself today
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <span className="text-xs font-semibold text-cobalt-bright">
+                      finaca360.app/c/demo
+                    </span>
+                    <span className="rounded-pill border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-mint">
+                      Zero client login
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-xs text-slate-300">
+                    Prepared for {clientName || "Client"}
                   </p>
+                  <p className="mt-0.5 text-lg font-bold text-white">
+                    {projectTitle || "Project Scope"}
+                  </p>
+
                   <p
-                    className={cn(
-                      "mt-1 text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl",
-                      safeToKeep >= 0 ? "text-white" : "text-coral"
-                    )}
+                    className="mt-3 text-4xl font-extrabold tracking-tight text-white tabular-nums"
                     data-testid="calculator-safe-result"
                   >
-                    {formatCurrency(safeToKeep)}
+                    {formatCurrency(dealAmount)}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-300">
+                    Direct payment button routes straight to your {payProvider} link
                   </p>
 
-                  <dl className="mt-6 space-y-2.5 border-t border-white/10 pt-4 text-sm">
+                  <div className="mt-4 rounded-xl border border-white/10 bg-[#0B2054] p-3.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <dt className="text-slate-300">Your chosen tax reserve ({taxRate}%)</dt>
-                      <dd className="font-bold text-white tabular-nums">
-                        {formatCurrency(taxHold)}
-                      </dd>
+                      <span className="font-semibold text-slate-200">Deliverable status</span>
+                      <span
+                        className={cn(
+                          "rounded-pill px-2.5 py-0.5 text-[10px] font-bold",
+                          gateFiles
+                            ? "bg-amberOrb/20 text-amberOrb-light"
+                            : "bg-mint-light/20 text-mint"
+                        )}
+                      >
+                        {gateFiles ? "Locked until paid" : "Open download"}
+                      </span>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <dt className="text-slate-300">Held for 30-day bills</dt>
-                      <dd className="font-bold text-white tabular-nums">
-                        {formatCurrency(upcomingBills)}
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-2.5">
-                      <dt className="text-slate-300">Locked in late invoices</dt>
-                      <dd className="font-bold text-amberOrb-light tabular-nums">
-                        +{formatCurrency(unpaidInvoices)}
-                      </dd>
-                    </div>
-                  </dl>
+                  </div>
                 </div>
 
-                <div className="mt-6 space-y-2.5">
-                  <Button
-                    variant="primary"
-                    tone="dark"
-                    size="md"
-                    className="w-full"
-                    onClick={() => setActiveTab("chaser")}
+                <div className="mt-6 flex flex-col gap-2.5">
+                  <Link
+                    href="/c/demo"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-pill bg-cobalt px-5 text-sm font-bold text-white transition-colors hover:bg-cobalt-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    Preview chasing this {formatCurrency(unpaidInvoices)} →
-                  </Button>
+                    Open live /c/demo client page →
+                  </Link>
                   <button
                     type="button"
-                    onClick={() => openWaitlist("demo_calculator")}
-                    className="w-full py-1.5 text-center text-xs font-semibold text-cobalt-bright underline underline-offset-4 hover:text-white"
+                    onClick={() => openWaitlist("demo_link_builder")}
+                    className="w-full py-1 text-center text-xs font-semibold text-cobalt-bright underline underline-offset-4 hover:text-white"
                   >
-                    Save this view · Join early access
+                    Request Android early access
                   </button>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 2: Live Late-Invoice Chaser Email Preview */}
+          {/* TAB 2: Live Bot-Safe Open Alerts & Follow-Ups */}
           {activeTab === "chaser" && (
             <div
               id="demo-panel-chaser"
@@ -322,47 +286,41 @@ export function InteractiveDemoSection() {
               aria-labelledby="demo-tab-chaser"
               className="grid gap-8 p-4 sm:p-8 lg:grid-cols-12"
             >
-              {/* Left Controls */}
-              <div className="min-w-0 space-y-6 lg:col-span-5">
+              <div className="min-w-0 space-y-5 lg:col-span-5">
                 <div>
                   <h3 className="text-lg font-bold text-navy">
-                    Choose an overdue invoice
+                    Bot-filtered Android push alerts
                   </h3>
                   <p className="mt-1 text-sm text-navy-muted">
-                    Finaca sends calm, human reminders at each stage and stops the second your client pays.
+                    Finaca360 ignores WhatsApp/Slack link crawlers and notifies you only when a real client opens your link.
                   </p>
                 </div>
 
-                <div className="space-y-2">
-                  {COPY.liveDemo.sampleInvoices.map((inv) => {
-                    const selected = inv.id === selectedInvoiceId;
-                    return (
-                      <button
-                        key={inv.id}
-                        type="button"
-                        onClick={() => setSelectedInvoiceId(inv.id)}
-                        className={cn(
-                          "flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
-                          selected
-                            ? "border-cobalt bg-cobalt-soft text-navy"
-                            : "border-navy/12 bg-ice text-navy-muted hover:border-cobalt/40"
-                        )}
-                      >
-                        <div>
-                          <p className="text-sm font-bold text-navy">{inv.client}</p>
-                          <p className="text-xs text-navy-muted">Invoice {inv.invoiceNo}</p>
-                        </div>
-                        <span className="text-sm font-extrabold text-cobalt tabular-nums">
-                          {formatCurrency(inv.amount)}
-                        </span>
-                      </button>
-                    );
-                  })}
+                <div className="rounded-2xl border border-navy/12 bg-ice p-4 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-navy">Verified human opens</span>
+                    <span className="rounded-pill bg-cobalt px-2.5 py-0.5 font-extrabold text-white tabular-nums">
+                      {simulatedViews} views
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-navy-muted">
+                    Preview bots ignored: <strong className="text-navy">{botIgnoredCount}</strong> (WhatsAppbot, Slackbot)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSimulatedViews((v) => v + 1);
+                      setBotIgnoredCount((b) => b + 1);
+                    }}
+                    className="mt-3 w-full rounded-pill border border-cobalt bg-white py-2 text-xs font-bold text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+                  >
+                    Simulate client opening link +1
+                  </button>
                 </div>
 
                 <div>
                   <p className="mb-2 text-xs font-bold uppercase tracking-wider text-navy-muted">
-                    Escalation schedule
+                    Pick follow-up trigger
                   </p>
                   <div className="space-y-2">
                     {COPY.liveDemo.chaserStages.map((stage) => {
@@ -383,9 +341,7 @@ export function InteractiveDemoSection() {
                           <span
                             className={cn(
                               "rounded-full px-2 py-0.5 text-[10px]",
-                              selected
-                                ? "bg-cobalt text-white"
-                                : "bg-ice text-navy-muted"
+                              selected ? "bg-cobalt text-white" : "bg-ice text-navy-muted"
                             )}
                           >
                             {stage.toneBadge}
@@ -397,23 +353,32 @@ export function InteractiveDemoSection() {
                 </div>
               </div>
 
-              {/* Right Realistic Email Preview */}
               <div className="min-w-0 flex flex-col justify-between rounded-2xl border border-navy/12 bg-ice p-5 sm:p-6 lg:col-span-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy/10 pb-3">
                     <div className="text-xs text-navy-muted">
-                      <p>
-                        <span className="font-semibold text-navy">To:</span> billing@
-                        {activeInvoice.client.toLowerCase().replaceAll(/[^a-z]/g, "")}.com
-                      </p>
-                      <p className="mt-1">
-                        <span className="font-semibold text-navy">Subject:</span>{" "}
+                      <div className="flex flex-wrap gap-1.5">
+                        {COPY.liveDemo.sampleInvoices.map((inv) => (
+                          <button
+                            key={inv.id}
+                            type="button"
+                            onClick={() => setSelectedInvoiceId(inv.id)}
+                            className={cn(
+                              "rounded-pill px-2.5 py-0.5 text-[11px] font-bold",
+                              selectedInvoiceId === inv.id
+                                ? "bg-cobalt text-white"
+                                : "bg-white text-navy-muted"
+                            )}
+                          >
+                            {inv.client} ({formatCurrency(inv.amount)})
+                          </button>
+                        ))}
+                      </div>
+                      <p className="mt-2">
+                        <span className="font-semibold text-navy">Message / Subject:</span>{" "}
                         {resolvedSubject}
                       </p>
                     </div>
-                    <span className="rounded-pill bg-cobalt-soft px-3 py-1 text-[11px] font-bold text-cobalt">
-                      Auto-drafted · Editable
-                    </span>
                   </div>
 
                   <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-navy">
@@ -422,31 +387,34 @@ export function InteractiveDemoSection() {
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/10 bg-white px-4 py-2.5 text-xs">
                     <span className="font-semibold text-navy">
-                      Attached: Invoice {activeInvoice.invoiceNo}.pdf · {activeInvoice.dueDate}
+                      Pre-filled for 1-tap WhatsApp or automated email
                     </span>
-                    <span className="rounded-pill bg-cobalt px-3 py-1 font-bold text-white">
-                      Pay {formatCurrency(activeInvoice.amount)} now
+                    <span className="rounded-pill bg-cobalt-soft px-3 py-1 font-bold text-cobalt">
+                      Pause anytime
                     </span>
                   </div>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-4">
-                  <p className="text-xs text-navy-muted">
-                    Pause or customize any client in 1 click.
-                  </p>
+                  <Link
+                    href="/c/demo"
+                    className="text-xs font-bold text-cobalt underline underline-offset-4 hover:text-navy"
+                  >
+                    View /c/demo link →
+                  </Link>
                   <Button
                     variant="primary"
                     size="md"
-                    onClick={() => openWaitlist("demo_chaser")}
+                    onClick={() => openWaitlist("demo_alerts")}
                   >
-                    Automate my late invoices
+                    Join Android early access
                   </Button>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 3: 1-Tap Work vs. Personal Sorter */}
+          {/* TAB 3: Pay-to-Unlock File Gate */}
           {activeTab === "splitter" && (
             <div
               id="demo-panel-splitter"
@@ -454,92 +422,90 @@ export function InteractiveDemoSection() {
               aria-labelledby="demo-tab-splitter"
               className="grid gap-8 p-4 sm:p-8 lg:grid-cols-12"
             >
-              <div className="min-w-0 space-y-3 lg:col-span-7">
+              <div className="min-w-0 space-y-4 lg:col-span-6">
                 <div>
                   <h3 className="text-lg font-bold text-navy">
-                    Click Work or Personal on any line item
+                    1. Your Android Phone Action
                   </h3>
                   <p className="mt-1 text-sm text-navy-muted">
-                    Finaca learns recurring tools so your monthly CPA log sorts itself in seconds.
+                    When your Stripe, PayPal, Wise, or UPI payment lands, tap once on Android. The final Google Drive or ZIP link reveals server-side on the client link.
                   </p>
                 </div>
 
-                <div className="divide-y divide-navy/10 overflow-hidden rounded-2xl border border-navy/12 bg-ice">
-                  {COPY.liveDemo.splitterItems.map((item) => {
-                    const kind = classifications[item.id] ?? "work";
-                    return (
-                      <div
-                        key={item.id}
-                        className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3"
-                      >
-                        <div>
-                          <p className="text-sm font-bold text-navy">{item.merchant}</p>
-                          <p className="text-xs text-navy-muted">
-                            {item.date} · {formatCurrency(item.amount)}
-                          </p>
-                        </div>
+                <div className="rounded-2xl border border-navy/12 bg-ice p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-navy-muted">Acme Studio · #104</p>
+                      <p className="text-lg font-extrabold text-navy">$1,500 Final Milestone</p>
+                    </div>
+                    <span
+                      className={cn(
+                        "rounded-pill px-3 py-1 text-xs font-bold",
+                        demoUnlocked
+                          ? "bg-mint-light text-navy"
+                          : "bg-amberOrb-light/60 text-navy"
+                      )}
+                    >
+                      {demoUnlocked ? "Paid & Unlocked" : "Awaiting Payment"}
+                    </span>
+                  </div>
 
-                        <div className="inline-flex rounded-pill border border-navy/15 bg-ice p-1">
-                          {(["work", "personal"] as const).map((choice) => {
-                            const active = kind === choice;
-                            return (
-                              <button
-                                key={choice}
-                                type="button"
-                                onClick={() =>
-                                  setClassifications((prev) => ({
-                                    ...prev,
-                                    [item.id]: choice,
-                                  }))
-                                }
-                                className={cn(
-                                  "rounded-pill px-3 py-1 text-xs font-bold capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
-                                  active
-                                    ? choice === "work"
-                                      ? "bg-cobalt text-white"
-                                      : "bg-navy text-white"
-                                    : "text-navy-muted hover:text-navy"
-                                )}
-                              >
-                                {choice}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    );
-                  })}
+                  <button
+                    type="button"
+                    onClick={() => setDemoUnlocked((u) => !u)}
+                    className="w-full rounded-pill bg-cobalt py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-cobalt-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                  >
+                    {demoUnlocked
+                      ? "Reset to Locked Preview"
+                      : "Tap 'Mark as Paid' on Android"}
+                  </button>
                 </div>
               </div>
 
-              <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-5">
+              <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-6">
                 <div className="space-y-4">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold text-mint">
-                    Live Expense Split
+                    2. What Your Client Sees on /c/acme
                   </span>
-                  <div className="rounded-xl border border-cobalt-bright/30 bg-[#0B2054] p-4">
-                    <p className="text-xs text-slate-300">Work & tax-deductible total</p>
-                    <p className="mt-1 text-3xl font-extrabold text-white tabular-nums">
-                      {formatCurrency(workTotal)}
+
+                  <div className="rounded-xl border border-white/10 bg-[#0B2054] p-4">
+                    <p className="text-xs font-semibold text-slate-300">Work preview</p>
+                    <p className="mt-1 text-sm font-bold text-white">
+                      Acme-Webflow-Final-Build.zip (142 MB)
                     </p>
-                  </div>
-                  <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                    <p className="text-xs text-slate-300">Personal spending (excluded from CPA file)</p>
-                    <p className="mt-1 text-2xl font-bold text-slate-200 tabular-nums">
-                      {formatCurrency(personalTotal)}
-                    </p>
+                    <div className="mt-3 rounded-lg border border-white/10 bg-navy/70 p-3 text-xs">
+                      {demoUnlocked ? (
+                        <div className="flex items-center justify-between gap-2 text-mint">
+                          <span className="font-bold">Payment verified! Download unlocked</span>
+                          <span className="rounded-pill bg-mint-dark px-3 py-1 text-[11px] font-extrabold text-navy">
+                            Download ZIP
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-slate-300">
+                          Locked: final link stays hidden on server until your freelancer confirms payment.
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
 
-                <Button
-                  variant="primary"
-                  tone="dark"
-                  size="md"
-                  className="mt-6 w-full"
-                  onClick={() => openWaitlist("demo_splitter")}
-                >
-                  Join waitlist · Unlock CSV & PDF export
-                </Button>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href="/c/demo"
+                    className="text-xs font-semibold text-cobalt-bright underline underline-offset-4 hover:text-white"
+                  >
+                    Try full /c/demo screen →
+                  </Link>
+                  <Button
+                    variant="primary"
+                    tone="dark"
+                    size="md"
+                    onClick={() => openWaitlist("demo_unlock")}
+                  >
+                    Join Android early access
+                  </Button>
+                </div>
               </div>
             </div>
           )}

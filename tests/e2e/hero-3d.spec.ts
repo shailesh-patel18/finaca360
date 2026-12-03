@@ -32,43 +32,45 @@ test.describe("Hero Workspace, Scenario Switcher, and Trust Strip", () => {
 
     const h1 = page.getByRole("heading", {
       level: 1,
-      name: "Get paid on time. Know what's safe to keep.",
+      name: "Send 1 link. Get approved, paid, and protected.",
     });
     await expect(h1).toBeVisible();
 
     const trustStrip = page.getByLabel("Key privacy and product guarantees");
-    await expect(trustStrip.getByText("No switching banks", { exact: true })).toBeVisible();
     await expect(
-      trustStrip.getByText("Read-only sync, CSV, or PDF", { exact: true })
+      trustStrip.getByText("Android app + instant client web link", { exact: true })
     ).toBeVisible();
-    await expect(trustStrip.getByText("Zero ads or loan spam", { exact: true })).toBeVisible();
     await expect(
-      trustStrip.getByText("Global · US, UK, AU, India & EU", { exact: true })
+      trustStrip.getByText("Your own Stripe, PayPal, Wise or UPI", { exact: true })
+    ).toBeVisible();
+    await expect(
+      trustStrip.getByText("Zero bank logins or tax setup", { exact: true })
+    ).toBeVisible();
+    await expect(
+      trustStrip.getByText("Final files gated until paid", { exact: true })
     ).toBeVisible();
 
     await expect(page.locator("section#hero").getByTestId("live-waitlist-counter")).toBeVisible();
-
     await page.evaluate(() => document.fonts.ready);
 
     // Interactive workspace scenario switcher
     const safeAmount = page.getByTestId("hero-safe-amount");
-    const healthyRadio = page.getByRole("radio", { name: "Healthy cash" });
-    const overdueRadio = page.getByRole("radio", { name: "$4,200 overdue" });
-    const crunchRadio = page.getByRole("radio", { name: "Tax week crunch" });
+    const openedRadio = page.getByRole("radio", { name: "1. Link Opened (3x)" });
+    const paidRadio = page.getByRole("radio", { name: "2. Deposit Paid" });
+    const unlockedRadio = page.getByRole("radio", { name: "3. Files Unlocked" });
 
-    await expect(healthyRadio).toHaveAttribute("aria-checked", "true");
-    await expect(safeAmount).toHaveText("$2,480");
+    await expect(openedRadio).toHaveAttribute("aria-checked", "true");
+    await expect(safeAmount).toHaveText("$1,500");
 
-    await overdueRadio.click();
-    await expect(overdueRadio).toHaveAttribute("aria-checked", "true");
-    await expect(safeAmount).toHaveText("$940");
+    await paidRadio.click();
+    await expect(paidRadio).toHaveAttribute("aria-checked", "true");
+    await expect(safeAmount).toHaveText("$750");
 
-    await crunchRadio.click();
-    await expect(crunchRadio).toHaveAttribute("aria-checked", "true");
-    await expect(safeAmount).toHaveText("$380");
+    await unlockedRadio.click();
+    await expect(unlockedRadio).toHaveAttribute("aria-checked", "true");
+    await expect(safeAmount).toHaveText("$1,500");
 
-    await healthyRadio.click();
-    await expect(safeAmount).toHaveText("$2,480");
+    await openedRadio.click();
     await page.waitForTimeout(300);
 
     await page.screenshot({
@@ -124,8 +126,8 @@ test.describe("Hero Workspace, Scenario Switcher, and Trust Strip", () => {
     await expect(page.getByTestId("hero-workspace-preview")).toBeVisible();
     await expect(page.locator("canvas")).toHaveCount(0);
 
-    await page.getByRole("radio", { name: "$4,200 overdue" }).click();
-    await expect(page.getByTestId("hero-safe-amount")).toHaveText("$940");
+    await page.getByRole("radio", { name: "2. Deposit Paid" }).click();
+    await expect(page.getByTestId("hero-safe-amount")).toHaveText("$750");
 
     expect(consoleErrors).toEqual([]);
   });

@@ -38,10 +38,9 @@ export default function AboutPage() {
             <p key={para}>{para}</p>
           ))}
           <p>
-            Unlike traditional finance apps funded by high-interest credit offers or lending ads,
-            Finaca360 runs on a clean subscription model (<strong className="text-navy">$0 Starter</strong>{" "}
-            and <strong className="text-navy">$29/month Pro</strong>), meaning our only job is helping
-            you collect what you earned and avoid costly surprises.
+            Unlike bloated desktop CRMs costing $25 to $49/month with heavy tax and pipeline configuration,
+            Finaca360 runs cleanly on a simple subscription (<strong className="text-navy">$0 Starter</strong>{" "}
+            and <strong className="text-navy">$19/month Pro</strong>), funded strictly by happy freelancers.
           </p>
         </div>
 
@@ -122,8 +121,8 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="rounded-xl border border-mint-dark/30 bg-mint-light/30 p-4 text-xs leading-relaxed text-navy">
-              <strong>Read-only promise:</strong> Finaca360 never holds your funds, stores bank
-              passwords, or sells your business records. Export or delete everything anytime.
+              <strong>Zero-complexity promise:</strong> Finaca360 never connects to bank APIs, holds funds,
+              or replaces your local tax software. Your own payment link stays yours.
             </div>
           </Card>
         </div>

@@ -21,15 +21,15 @@ export function ComparisonSection() {
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-navy/10 bg-ice/70">
-                  <th className="px-6 py-4 font-bold text-navy">Daily bottleneck</th>
+                  <th className="px-6 py-4 font-bold text-navy">Workflow bottleneck</th>
                   <th className="px-6 py-4 font-semibold text-navy-muted">
-                    Spreadsheets + Gmail
+                    WhatsApp + Google Drive
                   </th>
                   <th className="px-6 py-4 font-semibold text-navy-muted">
-                    QuickBooks / Xero
+                    HoneyBook / Bonsai
                   </th>
                   <th className="bg-cobalt px-6 py-4 font-bold text-white">
-                    Finaca360 (Early Access)
+                    Finaca360 (Android + 1-Link)
                   </th>
                 </tr>
               </thead>
@@ -74,11 +74,11 @@ export function ComparisonSection() {
                 <p className="text-sm font-bold text-navy">{row.feature}</p>
                 <div className="mt-3 space-y-2 text-xs">
                   <div className="flex items-start justify-between gap-3 text-navy-muted">
-                    <span className="font-semibold">Spreadsheets:</span>
+                    <span className="font-semibold">WhatsApp/Drive:</span>
                     <span className="text-right">{row.spreadsheets}</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 text-navy-muted">
-                    <span className="font-semibold">QuickBooks:</span>
+                    <span className="font-semibold">Desktop CRMs:</span>
                     <span className="text-right">{row.accounting}</span>
                   </div>
                   <div className="flex items-start justify-between gap-3 rounded-xl bg-cobalt-soft px-3 py-2 font-bold text-cobalt">

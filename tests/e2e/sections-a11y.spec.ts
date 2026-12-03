@@ -45,34 +45,33 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Verify all section headings
     const expectedHeadings = [
-      "Get paid on time. Know what's safe to keep.",
-      "Full bank balances lie. Manual chasing steals your week.",
-      "See how Finaca360 pays for itself before you join.",
-      "4 simple ways to add data. Zero manual typing.",
-      "Built for business cashflow, not personal grocery budgets.",
-      "Skip spreadsheet math and accountant bloat.",
-      "Read-only. Your money never moves.",
-      "Built for independent earners tired of guessing their true profit.",
-      "Start free. Upgrade when it pays for itself.",
+      "Send 1 link. Get approved, paid, and protected.",
+      "Boring PDFs get ghosted. Unpaid files get chased for weeks.",
+      "Build a client link & see how Finaca360 unlocks paid files.",
+      "4 simple steps from WhatsApp chat to unlocked delivery.",
+      "Zero bank APIs. Zero tax bloat. Pure deal speed.",
+      "Faster than desktop CRMs. Safer than Google Drive.",
+      "Zero bank logins. Zero money touched.",
+      "Validating simple, fast tools before writing bloated code.",
+      "Simple pricing when the Android app launches.",
       "Questions, answered.",
-      "Stop guessing. Get paid faster.",
+      "Help unlock the Finaca360 Android launch.",
     ];
     for (const text of expectedHeadings) {
       await expect(page.getByRole("heading", { name: text })).toBeVisible();
     }
 
-    // Verify Interactive Demo tabs (Calculator -> Chaser -> Work vs Personal Splitter)
-    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$3,480");
-    await page.getByRole("button", { name: "30% Tax" }).click();
-    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$3,140");
-    await page.getByRole("tab", { name: "Late-Invoice Chaser Preview" }).click();
-    await page.getByRole("button", { name: /Day 14/i }).click();
-    await expect(
-      page.getByText(/Checking payment date for Q4 Brand & Webflow Sprint \(Invoice #104\)/)
-    ).toBeVisible();
-    await page.getByRole("tab", { name: "1-Tap Work vs. Personal" }).click();
-    await expect(page.getByText("Work & tax-deductible total")).toBeVisible();
-    await page.getByRole("tab", { name: "Safe-to-Keep Calculator" }).click();
+    // Verify Interactive Demo tabs (Link Builder -> Bot-Safe Alerts -> Pay-to-Unlock Gate)
+    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$1,500");
+    await page.getByRole("button", { name: "Simulate 15s voice-to-scope" }).click();
+    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$2,200");
+    await page.getByRole("tab", { name: "Bot-Safe Alerts & Follow-Ups" }).click();
+    await page.getByRole("button", { name: "Simulate client opening link +1" }).click();
+    await expect(page.getByText("4 views")).toBeVisible();
+    await page.getByRole("tab", { name: "Pay-to-Unlock File Gate" }).click();
+    await page.getByRole("button", { name: /Mark as Paid/i }).click();
+    await expect(page.getByText("Payment verified! Download unlocked")).toBeVisible();
+    await page.getByRole("tab", { name: "30-Sec Link Builder" }).click();
 
     // Verify forbidden copy/typos and em/en dashes are absent everywhere
     const bodyText = await page.locator("body").innerText();
@@ -111,12 +110,12 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Check Pricing Monthly / Yearly toggle
     const plusAmount = page.getByTestId("pricing-amount-plus");
-    await expect(plusAmount).toHaveText("$29");
+    await expect(plusAmount).toHaveText("$19");
     await page.getByRole("button", { name: /Yearly/i }).click();
-    await expect(plusAmount).toHaveText("$249");
+    await expect(plusAmount).toHaveText("$149");
     await expect(page.getByTestId("pricing-amount-free")).toHaveText("$0");
     await page.getByRole("button", { name: "Monthly" }).click();
-    await expect(plusAmount).toHaveText("$29");
+    await expect(plusAmount).toHaveText("$19");
 
     // Check FAQ accordion: first open by default, one open at a time, mouse + keyboard
     const faqButtons = page.locator("section#faq button[aria-expanded]");

@@ -10,7 +10,7 @@ export interface LiveWaitlistCounterProps {
   className?: string;
 }
 
-const FOUNDING_COHORT_LIMIT = 100;
+const LAUNCH_MILESTONE_GOAL = 1000;
 
 export function LiveWaitlistCounter({
   tone = "light",
@@ -41,16 +41,18 @@ export function LiveWaitlistCounter({
     return () => window.removeEventListener(WAITLIST_UPDATED_EVENT, handleUpdated);
   }, [fetchCount]);
 
-  let label = "Founding cohort open · 100 early access spots available";
+  let label = "Android Launch Wave · 1,000 founding requests goal";
   if (typeof count === "number") {
     if (count === 0) {
-      label = "Founding cohort open · 100 of 100 early access spots available";
-    } else if (count < FOUNDING_COHORT_LIMIT) {
-      const spotsLeft = FOUNDING_COHORT_LIMIT - count;
+      label = "Android Launch Wave Open · 1,000 founding access spots available";
+    } else if (count < LAUNCH_MILESTONE_GOAL) {
+      const spotsLeft = LAUNCH_MILESTONE_GOAL - count;
       const personWord = count === 1 ? "freelancer" : "freelancers";
-      label = `${count.toLocaleString("en-US")} ${personWord} joined · ${spotsLeft} of ${FOUNDING_COHORT_LIMIT} founding spots left`;
+      label = `${count.toLocaleString("en-US")} ${personWord} joined · ${spotsLeft.toLocaleString(
+        "en-US"
+      )} of 1,000 Android launch spots left`;
     } else {
-      label = `${count.toLocaleString("en-US")} freelancers & small teams in early access`;
+      label = `${count.toLocaleString("en-US")} freelancers joined · Android build wave unlocked`;
     }
   }
 
