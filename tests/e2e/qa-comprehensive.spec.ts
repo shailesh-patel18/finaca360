@@ -16,17 +16,17 @@ const SCREENSHOT_DIR = process.env.CI
     );
 
 const EXPECTED_HEADINGS = [
-  "Send 1 link. Get approved, paid, and protected.",
-  "Boring PDFs get ghosted. Unpaid files get chased for weeks.",
-  "Build a client link & see how Finaca360 unlocks paid files.",
-  "4 simple steps from WhatsApp chat to unlocked delivery.",
-  "Zero bank APIs. Zero tax bloat. Pure deal speed.",
-  "Faster than desktop CRMs. Safer than Google Drive.",
-  "Zero bank logins. Zero money touched.",
-  "Validating simple, fast tools before writing bloated code.",
+  "From first proposal to repeat retainer in one simple link.",
+  "Great work gets stuck in messy handoffs.",
+  "See both sides of a live Finaca360 link.",
+  "Proposal to Maintenance without switching apps.",
+  "Start with a template built for how you work.",
+  "Not a bloated CRM. Not accounting software.",
+  "No bank logins. No tax software. Zero bloat.",
+  "Built to end client chaos from proposal to repeat business.",
   "Simple pricing when the Android app launches.",
   "Questions, answered.",
-  "Help unlock the Finaca360 Android launch.",
+  "One link from 'Yes' to 'Repeat Buyer'.",
 ] as const;
 
 const FORBIDDEN_PATTERNS = [
@@ -95,7 +95,7 @@ test.describe("Phase 7 Cross-Device Ruthless QA Suite (1440 / 820 / 390 / 360)",
     // 4. Responsive Navigation & Mobile Menu check
     const width = page.viewportSize()?.width ?? 1440;
     if (width >= 1024) {
-      await page.getByRole("link", { name: "Features" }).first().click();
+      await page.getByRole("link", { name: "Templates" }).first().click();
       await page.waitForTimeout(300);
     } else {
       const hamburger = page.getByRole("button", { name: "Open navigation menu" });

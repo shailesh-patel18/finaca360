@@ -46,8 +46,8 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     // Nav links scroll to their target sections
     const navLinks = [
       { label: "Live demo", id: "demo" },
-      { label: "How it works", id: "how-it-works" },
-      { label: "Features", id: "features" },
+      { label: "5-stage flow", id: "how-it-works" },
+      { label: "Templates", id: "features" },
       { label: "About", id: "about" },
       { label: "Pricing", id: "pricing" },
       { label: "FAQ", id: "faq" },
@@ -85,7 +85,7 @@ test.describe("Phase 2 layout shell, navigation, mobile menu, and footer", () =>
     // Footer landmarks, columns, social icons, copyright
     const footer = page.locator("footer");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByText("Send 1 link. Get approved, paid, and protected.")).toBeVisible();
+    await expect(footer.getByText("One link from first proposal to repeat retainer.")).toBeVisible();
     await expect(footer.getByText("© 2026 Finaca360. All rights reserved.")).toBeVisible();
     await expect(footer.getByRole("link", { name: "Finaca360 on YouTube" })).toHaveAttribute(
       "href",

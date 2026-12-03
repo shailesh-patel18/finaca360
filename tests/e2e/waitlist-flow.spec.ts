@@ -90,15 +90,15 @@ test.describe.serial("Phase 5 Waitlist Flow, API, Share, Mobile Sheet & Admin St
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "phase5-success-modal-1280.png") });
 
     // Confirm discovery poll vote persists
-    await successModal.getByRole("button", { name: "Pay-to-unlock file delivery" }).click();
+    await successModal.getByRole("button", { name: "Proposal -> Kickoff delays" }).click();
     await expect(
-      successModal.getByText("Vote saved. This helps prioritize the Android build!")
+      successModal.getByText("Vote saved. This shapes Android V1!")
     ).toBeVisible();
 
     // Confirm data saved in storage (normalized lowercase + primary_pain)
     await expect
       .poll(() => readWaitlistRows()[0]?.primary_pain)
-      .toBe("unpaid-files");
+      .toBe("proposal-to-close");
     const rowsAfterFirst = readWaitlistRows();
     expect(rowsAfterFirst).toHaveLength(1);
     expect(rowsAfterFirst[0]?.email).toBe("alice@example.com");

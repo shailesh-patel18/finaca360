@@ -45,24 +45,24 @@ export function buildWaitlistWelcomeEmail({
   const subject = `You're on the Finaca360 Android waitlist (#${position}) · 3 months Pro reserved`;
 
   const text = [
-    `Finaca360 · Send 1 link. Get approved, paid, and protected.`,
+    `Finaca360 · One link from first proposal to repeat retainer.`,
     ``,
     `Welcome aboard! Your Android early-access spot (#${position}) is confirmed.`,
     `Founding reward: 3 months of Finaca360 Pro free ($57 value) is reserved for ${email} when our Android release ships.`,
     ``,
-    `What Finaca360 for Android is built to give you:`,
-    `* 30-second client deal link builder (clients open in any browser, zero login)`,
-    `* Live bot-filtered open push alerts when a client views your quote`,
-    `* Pay-to-unlock deliverables that reveal final files only after payment`,
-    `* Direct routing to your own Stripe, PayPal, Wise, or UPI link (zero bank logins)`,
+    `What Finaca360 for Android lets you track cleanly on both sides:`,
+    `* Ready-made templates for Web/App, Consulting, Events, Coaching & service businesses`,
+    `* 5 clear stages on one zero-login client link: Proposal -> Kickoff -> Mid-Project -> Closing -> Maintenance`,
+    `* Instant bot-safe alerts when a client opens your link, plus clear 'Waiting on You' vs. 'In Progress' visibility`,
+    `* Protected closing handoffs + ongoing Maintenance mode for repeat retainers (zero bank logins or tax setup)`,
     ``,
-    `Open the live interactive client link preview right now:`,
+    `Click through the live 5-stage client link preview right now:`,
     demoUrl,
     ``,
-    `Help us hit our 1,000-signup Android launch wave by sharing your link:`,
+    `Help us unlock the 1,000-request Android launch wave faster by sharing your link:`,
     referralUrl,
     ``,
-    `Reply directly to ${SITE_CONFIG.contactEmail} anytime with the feature you want most in V1. We read every note personally.`,
+    `Reply directly to ${SITE_CONFIG.contactEmail} anytime with your industry or template request. We read every note personally.`,
     ``,
     `Shailesh Patel`,
     `Founder, Finaca360`,
@@ -111,19 +111,19 @@ export function buildWaitlistWelcomeEmail({
           <tr>
             <td style="padding:28px 32px;">
               <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#33415C;">
-                Thanks for requesting early access to <strong style="color:#061333;">Finaca360 for Android</strong>. As soon as our 1,000-signup launch wave completes, we will invite founding members in order.
+                Thanks for backing <strong style="color:#061333;">Finaca360 for Android</strong>. Once our 1,000-signup validation wave finishes, we will ship Android V1 and invite founding members in order.
               </p>
 
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F5F8FF;border:1px solid #E0E8FA;border-radius:14px;margin-bottom:22px;">
                 <tr>
                   <td style="padding:18px 20px;">
                     <p style="margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#0629B6;">
-                      What Finaca360 Android V1 delivers
+                      The 5-Stage 360° Lifecycle on One Client Link
                     </p>
-                    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>30-sec deal link builder</strong> (clients view in any browser, zero login)</p>
-                    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>Bot-filtered push alerts</strong> when a client reads your quote</p>
-                    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>Pay-to-unlock deliverables</strong> hidden safely until payment clears</p>
-                    <p style="margin:0;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>Uses your own payment link</strong> (Stripe, PayPal, Wise, Razorpay, UPI)</p>
+                    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>1. Proposal &rarr; 2. Kickoff:</strong> Industry templates + 1-tap client approval</p>
+                    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>3. Mid-Project:</strong> Both sides track milestones with zero chat confusion</p>
+                    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>4. Closing:</strong> Protected handoffs + routes directly to your own pay link</p>
+                    <p style="margin:0;font-size:14px;line-height:1.5;color:#061333;">&#10003;&nbsp; <strong>5. Maintenance:</strong> Switch closed projects into repeat retainer mode</p>
                   </td>
                 </tr>
               </table>
@@ -132,7 +132,7 @@ export function buildWaitlistWelcomeEmail({
                 <tr>
                   <td align="center" style="border-radius:999px;background-color:#0629B6;">
                     <a href="${safeDemoUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:13px 26px;font-size:14px;font-weight:700;color:#FFFFFF;text-decoration:none;">
-                      Open Interactive Client Link Preview &rarr;
+                      Preview the 5-Stage Client Link (/c/demo) &rarr;
                     </a>
                   </td>
                 </tr>
@@ -145,7 +145,7 @@ export function buildWaitlistWelcomeEmail({
                       Help unlock the Android release wave faster
                     </p>
                     <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#475569;">
-                      Share your priority invite link with fellow freelancers or studio owners:
+                      Share your priority invite link with fellow freelancers, consultants, or agencies:
                     </p>
                     <p style="margin:0;font-size:12px;word-break:break-all;background-color:#F5F8FF;padding:9px 12px;border-radius:8px;color:#0629B6;font-weight:600;">
                       <a href="${safeReferralUrl}" target="_blank" rel="noopener noreferrer" style="color:#0629B6;text-decoration:none;">${safeReferralUrl}</a>
@@ -155,7 +155,7 @@ export function buildWaitlistWelcomeEmail({
               </table>
 
               <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#33415C;">
-                Want a specific feature in Android V1? Hit reply to <a href="mailto:${safeContact}" style="color:#0629B6;font-weight:600;">${safeContact}</a> anytime. We read every response personally.
+                Which industry template should we build first? Reply directly to <a href="mailto:${safeContact}" style="color:#0629B6;font-weight:600;">${safeContact}</a>. We read every response personally.
               </p>
               <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:#061333;">
                 Shailesh Patel
@@ -169,7 +169,7 @@ export function buildWaitlistWelcomeEmail({
           <tr>
             <td style="background-color:#F8FAFF;border-top:1px solid #E6ECFA;padding:18px 32px;text-align:center;">
               <p style="margin:0;font-size:12px;line-height:1.5;color:#64748B;">
-                Zero bank logins &middot; Zero ads &middot; <a href="${safeUnsubMailto}" style="color:#0629B6;text-decoration:underline;">Unsubscribe anytime</a>
+                Zero bank logins &middot; Any industry &middot; <a href="${safeUnsubMailto}" style="color:#0629B6;text-decoration:underline;">Unsubscribe anytime</a>
               </p>
               <p style="margin:6px 0 0;font-size:11px;color:#94A3B8;">
                 &copy; 2026 Finaca360. Sent because ${safeEmail} requested early access.

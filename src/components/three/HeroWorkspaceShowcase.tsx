@@ -37,7 +37,7 @@ export function HeroWorkspaceShowcase() {
           }}
         />
 
-        {/* Primary Android + Client Link Showcase Card */}
+        {/* Primary 5-Stage Lifecycle Showcase Card */}
         <div className="overflow-hidden rounded-[24px] border border-navy/15 bg-navy text-white shadow-[0_28px_64px_-20px_rgba(6,19,51,0.45),inset_0_1px_0_rgba(255,255,255,0.08)]">
           {/* App Top Chrome */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#081945] px-4 py-3 sm:px-5">
@@ -67,52 +67,68 @@ export function HeroWorkspaceShowcase() {
             </span>
           </div>
 
+          {/* 5-Stage Timeline Pill Strip */}
+          <div className="grid grid-cols-5 gap-1 border-b border-white/10 bg-[#0A1D4E] px-3 py-2.5 text-center sm:px-5">
+            {workspace.lifecycleStages.map((stage, idx) => {
+              const isCurrent = idx === activeState.activeStageIndex;
+              const isDone = idx < activeState.activeStageIndex;
+              return (
+                <div
+                  key={stage}
+                  className={cn(
+                    "rounded-pill px-1.5 py-1 text-[10px] font-bold transition-colors",
+                    isCurrent
+                      ? "bg-cobalt text-white shadow-xs"
+                      : isDone
+                        ? "bg-mint-light/20 text-mint"
+                        : "bg-white/[0.04] text-slate-300"
+                  )}
+                >
+                  {stage}
+                </div>
+              );
+            })}
+          </div>
+
           {/* Body */}
           <div className="space-y-4 p-4 sm:p-5">
-            {/* Hero Deal Summary Row */}
+            {/* Hero Stage Row */}
             <div className="rounded-2xl border border-cobalt-bright/25 bg-[#0B2054] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-medium uppercase tracking-wider text-slate-300">
-                    {workspace.kpiLabels.dealValue}
+                    {workspace.kpiLabels.stageLabel}
                   </p>
                   <p
-                    className="mt-1 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl"
+                    className="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
                     data-testid="hero-safe-amount"
                   >
                     {activeState.amount}
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-3 py-1 text-[11px] font-semibold text-white">
-                  {activeState.deliverable}
+                  {activeState.waitingOn}
                 </span>
               </div>
               <p className="mt-2 text-xs text-slate-300">{activeState.pace}</p>
 
-              {/* 3 Breakdown Mini-KPIs */}
-              <div className="mt-3.5 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+              <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
                 <div>
-                  <p className="text-[10px] text-slate-300">{workspace.kpiLabels.deposit}</p>
-                  <p className="mt-0.5 text-sm font-bold text-white tabular-nums">
-                    {activeState.deposit}
+                  <p className="text-[10px] text-slate-300">{workspace.kpiLabels.waitingOn}</p>
+                  <p className="mt-0.5 text-xs font-bold text-mint sm:text-sm">
+                    {activeState.waitingOn}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-slate-300">{workspace.kpiLabels.linkViews}</p>
-                  <p className="mt-0.5 text-sm font-bold text-white tabular-nums">
-                    {activeState.views}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-300">{workspace.kpiLabels.deliverableState}</p>
-                  <p className="mt-0.5 text-sm font-bold text-mint tabular-nums">
-                    {activeState.deliverable}
+                  <p className="text-[10px] text-slate-300">{workspace.kpiLabels.paymentRoute}</p>
+                  <p className="mt-0.5 text-xs font-bold text-white sm:text-sm tabular-nums">
+                    {activeState.paymentRoute}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Client Link Sections Inside Preview */}
+            {/* Both-Side Track Preview Rows */}
             <div className="space-y-2">
               {workspace.ledgerRows.map((row) => (
                 <div
@@ -125,10 +141,10 @@ export function HeroWorkspaceShowcase() {
                     </p>
                     <p className="truncate text-[10px] text-slate-300">{row.meta}</p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2.5">
+                  <div className="flex shrink-0 items-center gap-2">
                     <span
                       className={cn(
-                        "hidden rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline-flex",
+                        "rounded-full px-2 py-0.5 text-[10px] font-semibold",
                         row.tone === "mint"
                           ? "bg-mint-light/20 text-mint"
                           : row.tone === "amber"
@@ -136,9 +152,6 @@ export function HeroWorkspaceShowcase() {
                             : "bg-white/10 text-slate-200"
                       )}
                     >
-                      {row.status}
-                    </span>
-                    <span className="text-xs font-extrabold text-white tabular-nums">
                       {row.amount}
                     </span>
                   </div>
@@ -149,7 +162,7 @@ export function HeroWorkspaceShowcase() {
         </div>
 
         {/* Floating Android Lock-Screen Alert Badge */}
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-cobalt/15 bg-white px-4 py-3 text-navy shadow-[0_14px_32px_-12px_rgba(6,19,51,0.2)] sm:ml-auto sm:-mt-5 sm:mr-4 sm:max-w-[360px]">
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-cobalt/15 bg-white px-4 py-3 text-navy shadow-[0_14px_32px_-12px_rgba(6,19,51,0.2)] sm:ml-auto sm:-mt-5 sm:mr-4 sm:max-w-[370px]">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"

@@ -138,18 +138,23 @@ export function HowItWorksSection() {
           </p>
         </Reveal>
 
-        {/* 4 Ways Data Enters Finaca360 */}
-        <Reveal delay={0.05} className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {COPY.howItWorks.dataMethods.map((method, idx) => (
+        {/* 5-Stage Lifecycle Strip */}
+        <Reveal delay={0.05} className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {COPY.howItWorks.fiveStages.map((item) => (
             <div
-              key={method.title}
+              key={item.stage}
               className="rounded-2xl border border-navy/10 bg-white p-4 text-left shadow-xs"
             >
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cobalt-soft text-[11px] font-bold text-cobalt tabular-nums">
-                {idx + 1}
+                {item.num}
               </span>
-              <p className="mt-2.5 text-sm font-bold text-navy">{method.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-navy-muted">{method.detail}</p>
+              <p className="mt-2.5 text-sm font-bold text-navy">{item.stage}</p>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-navy-muted">
+                <span className="font-semibold text-navy">You:</span> {item.creator}
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-navy-muted">
+                <span className="font-semibold text-cobalt">Client:</span> {item.client}
+              </p>
             </div>
           ))}
         </Reveal>

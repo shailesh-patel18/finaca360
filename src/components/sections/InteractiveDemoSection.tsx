@@ -8,52 +8,26 @@ import { Button, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 type DemoTabId = (typeof COPY.liveDemo.tabs)[number]["id"];
-type ChaserStageId = (typeof COPY.liveDemo.chaserStages)[number]["id"];
-type SampleInvoiceId = (typeof COPY.liveDemo.sampleInvoices)[number]["id"];
-
-function formatCurrency(value: number): string {
-  return `$${Math.abs(Math.round(value)).toLocaleString("en-US")}`;
-}
+type StageId = (typeof COPY.liveDemo.stages)[number]["id"];
+type IndustryId = (typeof COPY.liveDemo.industryTemplates)[number]["id"];
 
 export function InteractiveDemoSection() {
   const { openWaitlist } = useWaitlist();
-  const [activeTab, setActiveTab] = React.useState<DemoTabId>("calculator");
+  const [activeTab, setActiveTab] = React.useState<DemoTabId>("lifecycle");
+  const [activeStageId, setActiveStageId] = React.useState<StageId>("proposal");
+  const [activeIndustryId, setActiveIndustryId] = React.useState<IndustryId>("agency");
+  const [closingStageUnlocked, setClosingStageUnlocked] = React.useState(false);
 
-  // Tab 1: 30-Second Android Deal Link Builder Simulator
-  const [clientName, setClientName] = React.useState("Acme Studio");
-  const [projectTitle, setProjectTitle] = React.useState("Q4 Brand & Webflow Sprint");
-  const [dealAmount, setDealAmount] = React.useState(1500);
-  const [payProvider, setPayProvider] = React.useState<"Stripe" | "PayPal" | "Wise" | "UPI">("Stripe");
-  const [gateFiles, setGateFiles] = React.useState(true);
+  const stageIndex = COPY.liveDemo.stages.findIndex((s) => s.id === activeStageId);
+  const currentStage =
+    COPY.liveDemo.stages[stageIndex] ?? COPY.liveDemo.stages[0];
+  const nextStage =
+    COPY.liveDemo.stages[(stageIndex + 1) % COPY.liveDemo.stages.length] ??
+    COPY.liveDemo.stages[0];
 
-  // Tab 2: Bot-safe open alert simulator & follow-up nudges
-  const [selectedInvoiceId, setSelectedInvoiceId] = React.useState<SampleInvoiceId>("acme");
-  const [selectedStageId, setSelectedStageId] = React.useState<ChaserStageId>("day3");
-  const [simulatedViews, setSimulatedViews] = React.useState(3);
-  const [botIgnoredCount, setBotIgnoredCount] = React.useState(2);
-
-  // Tab 3: Pay-to-Unlock File Gate toggle
-  const [demoUnlocked, setDemoUnlocked] = React.useState(false);
-
-  const activeInvoice =
-    COPY.liveDemo.sampleInvoices.find((inv) => inv.id === selectedInvoiceId) ??
-    COPY.liveDemo.sampleInvoices[0];
-  const activeStage =
-    COPY.liveDemo.chaserStages.find((stage) => stage.id === selectedStageId) ??
-    COPY.liveDemo.chaserStages[0];
-
-  const resolvedSubject = activeStage.subject
-    .replaceAll("{{project}}", activeInvoice.projectTitle)
-    .replaceAll("{{inv}}", activeInvoice.invoiceNo)
-    .replaceAll("{{amount}}", formatCurrency(activeInvoice.amount));
-
-  const resolvedBody = activeStage.body
-    .replaceAll("{{contact}}", activeInvoice.contactName)
-    .replaceAll("{{client}}", activeInvoice.client)
-    .replaceAll("{{project}}", activeInvoice.projectTitle)
-    .replaceAll("{{dueDate}}", activeInvoice.dueDate)
-    .replaceAll("{{inv}}", activeInvoice.invoiceNo)
-    .replaceAll("{{amount}}", formatCurrency(activeInvoice.amount));
+  const activeTemplate =
+    COPY.liveDemo.industryTemplates.find((t) => t.id === activeIndustryId) ??
+    COPY.liveDemo.industryTemplates[0];
 
   return (
     <Section id="demo" tone="ice" className="scroll-mt-20 border-t border-navy/5">
@@ -68,11 +42,11 @@ export function InteractiveDemoSection() {
           </p>
         </div>
 
-        {/* Interactive Tab Selector */}
+        {/* Main Playground Mode Tabs */}
         <div className="mt-8 flex justify-center">
           <div
             role="tablist"
-            aria-label="Interactive Finaca360 Android & client link preview"
+            aria-label="Interactive 5-stage client lifecycle preview"
             className="inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-navy/10 bg-white p-1.5 shadow-soft sm:rounded-pill"
           >
             {COPY.liveDemo.tabs.map((tab) => {
@@ -100,364 +74,268 @@ export function InteractiveDemoSection() {
           </div>
         </div>
 
-        {/* Interactive Demo Surface */}
+        {/* Playground Surface */}
         <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-[24px] border border-navy/12 bg-white shadow-[0_24px_60px_-24px_rgba(6,19,51,0.18)]">
-          {/* TAB 1: 30-Sec Deal Link Builder */}
-          {activeTab === "calculator" && (
+          {/* TAB 1: Creator vs Client across 5 Stages */}
+          {activeTab === "lifecycle" && (
             <div
-              id="demo-panel-calculator"
+              id="demo-panel-lifecycle"
               role="tabpanel"
-              aria-labelledby="demo-tab-calculator"
-              className="grid gap-8 p-4 sm:p-8 lg:grid-cols-12"
+              aria-labelledby="demo-tab-lifecycle"
+              className="space-y-6 p-4 sm:p-8"
             >
-              <div className="min-w-0 space-y-5 lg:col-span-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-bold text-navy">
-                    Android App: Build a link in 30s
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setClientName("Northline Co.");
-                      setProjectTitle("SaaS Onboarding Flow + 3 Figma Concepts");
-                      setDealAmount(2200);
-                      setPayProvider("Wise");
-                      setGateFiles(true);
-                    }}
-                    className="rounded-pill border border-cobalt/30 bg-cobalt-soft px-3 py-1 text-xs font-bold text-cobalt transition-colors hover:bg-cobalt hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-                  >
-                    Simulate 15s voice-to-scope
-                  </button>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="demo-client-name" className="block text-xs font-bold text-navy">
-                      Client name
-                    </label>
-                    <input
-                      id="demo-client-name"
-                      type="text"
-                      value={clientName}
-                      onChange={(e) => setClientName(e.target.value)}
-                      className="mt-1.5 h-10 w-full rounded-xl border border-navy/15 bg-ice px-3 text-sm font-medium text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="demo-deal-amount" className="block text-xs font-bold text-navy">
-                      Project price (USD)
-                    </label>
-                    <input
-                      id="demo-deal-amount"
-                      type="number"
-                      min={50}
-                      max={50000}
-                      value={dealAmount}
-                      onChange={(e) => setDealAmount(Math.max(50, Number(e.target.value) || 0))}
-                      className="mt-1.5 h-10 w-full rounded-xl border border-navy/15 bg-ice px-3 text-sm font-bold text-cobalt tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="demo-project-title" className="block text-xs font-bold text-navy">
-                    Scope title shown to client
-                  </label>
-                  <input
-                    id="demo-project-title"
-                    type="text"
-                    value={projectTitle}
-                    onChange={(e) => setProjectTitle(e.target.value)}
-                    className="mt-1.5 h-10 w-full rounded-xl border border-navy/15 bg-ice px-3 text-sm font-medium text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-                  />
-                </div>
-
-                <div>
-                  <span className="block text-xs font-bold text-navy">
-                    Route payments to your own link
-                  </span>
-                  <div className="mt-2 grid grid-cols-4 gap-2">
-                    {(["Stripe", "PayPal", "Wise", "UPI"] as const).map((provider) => (
-                      <button
-                        key={provider}
-                        type="button"
-                        onClick={() => setPayProvider(provider)}
-                        className={cn(
-                          "rounded-xl border py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
-                          payProvider === provider
-                            ? "border-cobalt bg-cobalt text-white"
-                            : "border-navy/15 bg-ice text-navy hover:border-cobalt"
-                        )}
-                      >
-                        {provider}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-navy/12 bg-ice px-4 py-3">
-                  <div>
-                    <p className="text-xs font-bold text-navy">
-                      Lock final Drive/ZIP deliverable until marked Paid
-                    </p>
-                    <p className="text-[11px] text-navy-muted">
-                      Client sees preview image first; final URL stays hidden server-side
-                    </p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={gateFiles}
-                    onChange={(e) => setGateFiles(e.target.checked)}
-                    className="h-4 w-4 accent-cobalt"
-                  />
-                </label>
+              {/* 5 Stage Selector Bar */}
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                {COPY.liveDemo.stages.map((st, idx) => {
+                  const selected = st.id === activeStageId;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setActiveStageId(st.id)}
+                      className={cn(
+                        "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
+                        selected
+                          ? "border-cobalt bg-cobalt text-white shadow-xs"
+                          : idx < stageIndex
+                            ? "border-mint-dark/40 bg-mint-light/35 text-navy"
+                            : "border-navy/12 bg-ice text-navy-muted hover:border-cobalt/40 hover:text-navy"
+                      )}
+                    >
+                      <span className="tabular-nums">{st.num}.</span>
+                      <span>{st.name}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Right: Live Browser Client View Output */}
-              <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-6">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                    <span className="text-xs font-semibold text-cobalt-bright">
-                      finaca360.app/c/demo
-                    </span>
-                    <span className="rounded-pill border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-mint">
-                      Zero client login
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-xs text-slate-300">
-                    Prepared for {clientName || "Client"}
-                  </p>
-                  <p className="mt-0.5 text-lg font-bold text-white">
-                    {projectTitle || "Project Scope"}
-                  </p>
-
-                  <p
-                    className="mt-3 text-4xl font-extrabold tracking-tight text-white tabular-nums"
-                    data-testid="calculator-safe-result"
-                  >
-                    {formatCurrency(dealAmount)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-300">
-                    Direct payment button routes straight to your {payProvider} link
-                  </p>
-
-                  <div className="mt-4 rounded-xl border border-white/10 bg-[#0B2054] p-3.5 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-200">Deliverable status</span>
-                      <span
-                        className={cn(
-                          "rounded-pill px-2.5 py-0.5 text-[10px] font-bold",
-                          gateFiles
-                            ? "bg-amberOrb/20 text-amberOrb-light"
-                            : "bg-mint-light/20 text-mint"
-                        )}
-                      >
-                        {gateFiles ? "Locked until paid" : "Open download"}
+              {/* Both Sides Comparison Cards */}
+              <div className="grid gap-6 lg:grid-cols-12">
+                {/* Creator Android Phone Side */}
+                <div className="min-w-0 flex flex-col justify-between rounded-2xl border border-navy/12 bg-ice p-5 sm:p-6 lg:col-span-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-pill bg-cobalt-soft px-3 py-1 text-[11px] font-bold text-cobalt">
+                        Creator View (Your Android Phone)
+                      </span>
+                      <span className="text-xs font-bold text-navy-muted tabular-nums">
+                        Stage {currentStage.num} of 5
                       </span>
                     </div>
+
+                    <h3
+                      className="mt-4 text-xl font-extrabold text-navy"
+                      data-testid="lifecycle-creator-title"
+                    >
+                      {currentStage.creatorTitle}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-navy-muted">
+                      {currentStage.creatorDetail}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-navy/10 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setActiveStageId(nextStage.id)}
+                      className="rounded-pill bg-navy px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                    >
+                      {currentStage.creatorAction} →
+                    </button>
+                    <span className="text-[11px] font-medium text-navy-muted">
+                      Next stage: {nextStage.name}
+                    </span>
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-2.5">
-                  <Link
-                    href="/c/demo"
-                    className="inline-flex h-11 w-full items-center justify-center rounded-pill bg-cobalt px-5 text-sm font-bold text-white transition-colors hover:bg-cobalt-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    Open live /c/demo client page →
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => openWaitlist("demo_link_builder")}
-                    className="w-full py-1 text-center text-xs font-semibold text-cobalt-bright underline underline-offset-4 hover:text-white"
-                  >
-                    Request Android early access
-                  </button>
+                {/* Client Zero-Login Link Side */}
+                <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-6">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                      <span className="text-xs font-semibold text-cobalt-bright">
+                        finaca360.app/c/demo
+                      </span>
+                      <span className="rounded-pill border border-white/15 bg-white/[0.08] px-3 py-0.5 text-[11px] font-bold text-mint">
+                        {currentStage.clientBadge}
+                      </span>
+                    </div>
+
+                    <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                      Client View (Zero App Install or Login)
+                    </p>
+                    <h4 className="mt-1 text-xl font-extrabold text-white">
+                      {currentStage.clientTitle}
+                    </h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+                      {currentStage.clientDetail}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <Link
+                      href="/c/demo"
+                      className="inline-flex h-10 items-center justify-center rounded-pill bg-cobalt px-5 text-xs font-bold text-white transition-colors hover:bg-cobalt-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      Open real /c/demo link →
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => openWaitlist("demo_lifecycle")}
+                      className="text-xs font-semibold text-cobalt-bright underline underline-offset-4 hover:text-white"
+                    >
+                      Join Android waitlist
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 2: Live Bot-Safe Open Alerts & Follow-Ups */}
-          {activeTab === "chaser" && (
+          {/* TAB 2: Pre-Built Industry Templates */}
+          {activeTab === "templates" && (
             <div
-              id="demo-panel-chaser"
+              id="demo-panel-templates"
               role="tabpanel"
-              aria-labelledby="demo-tab-chaser"
+              aria-labelledby="demo-tab-templates"
               className="grid gap-8 p-4 sm:p-8 lg:grid-cols-12"
             >
-              <div className="min-w-0 space-y-5 lg:col-span-5">
+              <div className="min-w-0 space-y-4 lg:col-span-5">
                 <div>
                   <h3 className="text-lg font-bold text-navy">
-                    Bot-filtered Android push alerts
+                    Pick a ready-made industry template
                   </h3>
                   <p className="mt-1 text-sm text-navy-muted">
-                    Finaca360 ignores WhatsApp/Slack link crawlers and notifies you only when a real client opens your link.
+                    Adaptable across tech, consulting, events, coaching, or custom services in 30 seconds.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-navy/12 bg-ice p-4 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-navy">Verified human opens</span>
-                    <span className="rounded-pill bg-cobalt px-2.5 py-0.5 font-extrabold text-white tabular-nums">
-                      {simulatedViews} views
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-navy-muted">
-                    Preview bots ignored: <strong className="text-navy">{botIgnoredCount}</strong> (WhatsAppbot, Slackbot)
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSimulatedViews((v) => v + 1);
-                      setBotIgnoredCount((b) => b + 1);
-                    }}
-                    className="mt-3 w-full rounded-pill border border-cobalt bg-white py-2 text-xs font-bold text-cobalt transition-colors hover:bg-cobalt hover:text-white"
-                  >
-                    Simulate client opening link +1
-                  </button>
-                </div>
-
-                <div>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-navy-muted">
-                    Pick follow-up trigger
-                  </p>
-                  <div className="space-y-2">
-                    {COPY.liveDemo.chaserStages.map((stage) => {
-                      const selected = stage.id === selectedStageId;
-                      return (
-                        <button
-                          key={stage.id}
-                          type="button"
-                          onClick={() => setSelectedStageId(stage.id)}
-                          className={cn(
-                            "flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
-                            selected
-                              ? "border-cobalt bg-navy text-white"
-                              : "border-navy/12 bg-white text-navy hover:bg-ice"
-                          )}
-                        >
-                          <span>{stage.label}</span>
-                          <span
-                            className={cn(
-                              "rounded-full px-2 py-0.5 text-[10px]",
-                              selected ? "bg-cobalt text-white" : "bg-ice text-navy-muted"
-                            )}
-                          >
-                            {stage.toneBadge}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="space-y-2">
+                  {COPY.liveDemo.industryTemplates.map((tpl) => {
+                    const selected = tpl.id === activeIndustryId;
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        onClick={() => setActiveIndustryId(tpl.id)}
+                        className={cn(
+                          "flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt",
+                          selected
+                            ? "border-cobalt bg-cobalt-soft text-navy"
+                            : "border-navy/12 bg-ice text-navy-muted hover:border-cobalt/40"
+                        )}
+                      >
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wide text-cobalt">
+                            {tpl.industry}
+                          </p>
+                          <p className="mt-0.5 text-sm font-bold text-navy">{tpl.templateName}</p>
+                        </div>
+                        <span className="text-sm font-extrabold text-navy tabular-nums">
+                          {tpl.priceLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="min-w-0 flex flex-col justify-between rounded-2xl border border-navy/12 bg-ice p-5 sm:p-6 lg:col-span-7">
+              <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-7">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy/10 pb-3">
-                    <div className="text-xs text-navy-muted">
-                      <div className="flex flex-wrap gap-1.5">
-                        {COPY.liveDemo.sampleInvoices.map((inv) => (
-                          <button
-                            key={inv.id}
-                            type="button"
-                            onClick={() => setSelectedInvoiceId(inv.id)}
-                            className={cn(
-                              "rounded-pill px-2.5 py-0.5 text-[11px] font-bold",
-                              selectedInvoiceId === inv.id
-                                ? "bg-cobalt text-white"
-                                : "bg-white text-navy-muted"
-                            )}
-                          >
-                            {inv.client} ({formatCurrency(inv.amount)})
-                          </button>
-                        ))}
-                      </div>
-                      <p className="mt-2">
-                        <span className="font-semibold text-navy">Message / Subject:</span>{" "}
-                        {resolvedSubject}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                      <p className="text-xs font-semibold text-cobalt-bright">
+                        {activeTemplate.industry}
+                      </p>
+                      <p className="text-lg font-extrabold text-white">
+                        {activeTemplate.templateName}
                       </p>
                     </div>
-                  </div>
-
-                  <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-navy">
-                    {resolvedBody}
-                  </pre>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/10 bg-white px-4 py-2.5 text-xs">
-                    <span className="font-semibold text-navy">
-                      Pre-filled for 1-tap WhatsApp or automated email
-                    </span>
-                    <span className="rounded-pill bg-cobalt-soft px-3 py-1 font-bold text-cobalt">
-                      Pause anytime
+                    <span className="rounded-pill bg-cobalt px-3 py-1 text-xs font-bold text-white tabular-nums">
+                      Default: {activeTemplate.priceLabel}
                     </span>
                   </div>
+
+                  <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Included 5-stage blueprint
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {activeTemplate.stages.map((st) => (
+                      <li
+                        key={st}
+                        className="rounded-xl border border-white/10 bg-[#0B2054] px-4 py-2.5 text-xs font-semibold text-white sm:text-sm"
+                      >
+                        {st}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <Link
                     href="/c/demo"
-                    className="text-xs font-bold text-cobalt underline underline-offset-4 hover:text-navy"
+                    className="inline-flex h-10 items-center justify-center rounded-pill bg-cobalt px-5 text-xs font-bold text-white transition-colors hover:bg-cobalt-electric"
                   >
-                    View /c/demo link →
+                    Preview template on /c/demo →
                   </Link>
                   <Button
                     variant="primary"
-                    size="md"
-                    onClick={() => openWaitlist("demo_alerts")}
+                    tone="dark"
+                    size="sm"
+                    onClick={() => openWaitlist("demo_templates")}
                   >
-                    Join Android early access
+                    Request Android early access
                   </Button>
                 </div>
               </div>
             </div>
           )}
 
-          {/* TAB 3: Pay-to-Unlock File Gate */}
-          {activeTab === "splitter" && (
+          {/* TAB 3: Closing Vault -> Maintenance Mode */}
+          {activeTab === "unlock" && (
             <div
-              id="demo-panel-splitter"
+              id="demo-panel-unlock"
               role="tabpanel"
-              aria-labelledby="demo-tab-splitter"
+              aria-labelledby="demo-tab-unlock"
               className="grid gap-8 p-4 sm:p-8 lg:grid-cols-12"
             >
               <div className="min-w-0 space-y-4 lg:col-span-6">
                 <div>
                   <h3 className="text-lg font-bold text-navy">
-                    1. Your Android Phone Action
+                    From Closing Protection to Ongoing Retainers
                   </h3>
                   <p className="mt-1 text-sm text-navy-muted">
-                    When your Stripe, PayPal, Wise, or UPI payment lands, tap once on Android. The final Google Drive or ZIP link reveals server-side on the client link.
+                    At Stage 4 (Closing), final files stay hidden until settled. The moment you tap Paid, deliverables unlock and the link smoothly activates Stage 5 (Maintenance).
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-navy/12 bg-ice p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-medium text-navy-muted">Acme Studio · #104</p>
-                      <p className="text-lg font-extrabold text-navy">$1,500 Final Milestone</p>
+                      <p className="text-xs font-medium text-navy-muted">Acme Studio Sprint</p>
+                      <p className="text-lg font-extrabold text-navy">
+                        {closingStageUnlocked ? "Stage 5 · Maintenance" : "Stage 4 · Closing"}
+                      </p>
                     </div>
                     <span
                       className={cn(
                         "rounded-pill px-3 py-1 text-xs font-bold",
-                        demoUnlocked
+                        closingStageUnlocked
                           ? "bg-mint-light text-navy"
                           : "bg-amberOrb-light/60 text-navy"
                       )}
                     >
-                      {demoUnlocked ? "Paid & Unlocked" : "Awaiting Payment"}
+                      {closingStageUnlocked ? "Unlocked + Retainer On" : "Final Pay Pending"}
                     </span>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() => setDemoUnlocked((u) => !u)}
+                    onClick={() => setClosingStageUnlocked((u) => !u)}
                     className="w-full rounded-pill bg-cobalt py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-cobalt-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                   >
-                    {demoUnlocked
-                      ? "Reset to Locked Preview"
-                      : "Tap 'Mark as Paid' on Android"}
+                    {closingStageUnlocked
+                      ? "Reset to Stage 4 Closing Lock"
+                      : "Tap Mark Paid -> Activate Maintenance"}
                   </button>
                 </div>
               </div>
@@ -465,28 +343,31 @@ export function InteractiveDemoSection() {
               <div className="min-w-0 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white sm:p-6 lg:col-span-6">
                 <div className="space-y-4">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold text-mint">
-                    2. What Your Client Sees on /c/acme
+                    Live Client Link State
                   </span>
 
-                  <div className="rounded-xl border border-white/10 bg-[#0B2054] p-4">
-                    <p className="text-xs font-semibold text-slate-300">Work preview</p>
-                    <p className="mt-1 text-sm font-bold text-white">
-                      Acme-Webflow-Final-Build.zip (142 MB)
-                    </p>
-                    <div className="mt-3 rounded-lg border border-white/10 bg-navy/70 p-3 text-xs">
-                      {demoUnlocked ? (
-                        <div className="flex items-center justify-between gap-2 text-mint">
-                          <span className="font-bold">Payment verified! Download unlocked</span>
-                          <span className="rounded-pill bg-mint-dark px-3 py-1 text-[11px] font-extrabold text-navy">
-                            Download ZIP
-                          </span>
-                        </div>
-                      ) : (
-                        <p className="text-slate-300">
-                          Locked: final link stays hidden on server until your freelancer confirms payment.
-                        </p>
-                      )}
+                  <div className="rounded-xl border border-white/10 bg-[#0B2054] p-4 space-y-3">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-300">Closing deliverable</p>
+                      <p className="mt-0.5 text-sm font-bold text-white">
+                        Acme-Final-Files.zip + Handover Doc
+                      </p>
                     </div>
+
+                    {closingStageUnlocked ? (
+                      <div className="space-y-2 rounded-lg border border-mint-dark/35 bg-mint-light/10 p-3 text-xs">
+                        <p className="font-bold text-mint">
+                          Stage 4 Complete: Final download unlocked for Acme Studio!
+                        </p>
+                        <p className="text-slate-200">
+                          Stage 5 Maintenance Mode is now live on the same URL for monthly updates and repeat requests.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="rounded-lg border border-white/10 bg-navy/70 p-3 text-xs text-slate-300">
+                        Preview thumbnails visible. Final download URL remains server-hidden until freelancer marks balance Paid.
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -495,7 +376,7 @@ export function InteractiveDemoSection() {
                     href="/c/demo"
                     className="text-xs font-semibold text-cobalt-bright underline underline-offset-4 hover:text-white"
                   >
-                    Try full /c/demo screen →
+                    Try full 5-stage /c/demo link →
                   </Link>
                   <Button
                     variant="primary"

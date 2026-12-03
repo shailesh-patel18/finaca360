@@ -45,33 +45,39 @@ test.describe("Phase 4 full page sections, interactions, accessibility, and resp
 
     // Verify all section headings
     const expectedHeadings = [
-      "Send 1 link. Get approved, paid, and protected.",
-      "Boring PDFs get ghosted. Unpaid files get chased for weeks.",
-      "Build a client link & see how Finaca360 unlocks paid files.",
-      "4 simple steps from WhatsApp chat to unlocked delivery.",
-      "Zero bank APIs. Zero tax bloat. Pure deal speed.",
-      "Faster than desktop CRMs. Safer than Google Drive.",
-      "Zero bank logins. Zero money touched.",
-      "Validating simple, fast tools before writing bloated code.",
+      "From first proposal to repeat retainer in one simple link.",
+      "Great work gets stuck in messy handoffs.",
+      "See both sides of a live Finaca360 link.",
+      "Proposal to Maintenance without switching apps.",
+      "Start with a template built for how you work.",
+      "Not a bloated CRM. Not accounting software.",
+      "No bank logins. No tax software. Zero bloat.",
+      "Built to end client chaos from proposal to repeat business.",
       "Simple pricing when the Android app launches.",
       "Questions, answered.",
-      "Help unlock the Finaca360 Android launch.",
+      "One link from 'Yes' to 'Repeat Buyer'.",
     ];
     for (const text of expectedHeadings) {
       await expect(page.getByRole("heading", { name: text })).toBeVisible();
     }
 
-    // Verify Interactive Demo tabs (Link Builder -> Bot-Safe Alerts -> Pay-to-Unlock Gate)
-    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$1,500");
-    await page.getByRole("button", { name: "Simulate 15s voice-to-scope" }).click();
-    await expect(page.getByTestId("calculator-safe-result")).toHaveText("$2,200");
-    await page.getByRole("tab", { name: "Bot-Safe Alerts & Follow-Ups" }).click();
-    await page.getByRole("button", { name: "Simulate client opening link +1" }).click();
-    await expect(page.getByText("4 views")).toBeVisible();
-    await page.getByRole("tab", { name: "Pay-to-Unlock File Gate" }).click();
-    await page.getByRole("button", { name: /Mark as Paid/i }).click();
-    await expect(page.getByText("Payment verified! Download unlocked")).toBeVisible();
-    await page.getByRole("tab", { name: "30-Sec Link Builder" }).click();
+    // Verify Interactive Demo tabs (5-Stage Lifecycle -> Industry Templates -> Closing & Maintenance)
+    await expect(page.getByTestId("lifecycle-creator-title")).toHaveText(
+      "Pick template, set price & send link in 30s"
+    );
+    await page.getByRole("button", { name: "Tap Share Proposal Link →" }).click();
+    await expect(page.getByTestId("lifecycle-creator-title")).toHaveText(
+      "Trigger start checklist & deposit check"
+    );
+    await page.getByRole("tab", { name: "Pre-Built Industry Templates" }).click();
+    await page.getByRole("button", { name: /Consultants & Advisors/i }).click();
+    await expect(page.getByText("Consulting: Strategy & Audit Package template")).toBeVisible();
+    await page.getByRole("tab", { name: "Closing & Maintenance Mode" }).click();
+    await page.getByRole("button", { name: /Tap Mark Paid -> Activate Maintenance/i }).click();
+    await expect(
+      page.getByText("Stage 4 Complete: Final download unlocked for Acme Studio!")
+    ).toBeVisible();
+    await page.getByRole("tab", { name: "Creator vs. Client (5 Stages)" }).click();
 
     // Verify forbidden copy/typos and em/en dashes are absent everywhere
     const bodyText = await page.locator("body").innerText();

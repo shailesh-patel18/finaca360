@@ -41,18 +41,18 @@ const CONTACT_EMAIL = "finaca702@gmail.com";
 
 export const SITE_CONFIG: SiteConfig = {
   name: "Finaca360",
-  title: "Finaca360: 1-Link Client Quotes, Paid File Unlock & Alerts",
-  tagline: "Send 1 link. Get approved, paid, and protected.",
+  title: "Finaca360: Proposal to Retainer Client Lifecycle App",
+  tagline: "One link from first proposal to repeat retainer.",
   description:
-    "Android app for freelancers: send 30-second deal links over WhatsApp, get live open alerts, and unlock final files only when paid. Request early access.",
+    "Android app for freelancers: send template proposals, track kickoff to closing with clients on 1 link, and keep retainers. Request early access.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://finaca.app",
   locale: "en-US",
   contactEmail: CONTACT_EMAIL,
   contactMailto: `mailto:${CONTACT_EMAIL}`,
   navLinks: [
     { label: "Live demo", href: "/#demo" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Features", href: "/#features" },
+    { label: "5-stage flow", href: "/#how-it-works" },
+    { label: "Templates", href: "/#features" },
     { label: "About", href: "/#about" },
     { label: "Pricing", href: "/#pricing" },
     { label: "FAQ", href: "/#faq" },
@@ -63,9 +63,9 @@ export const SITE_CONFIG: SiteConfig = {
       {
         heading: "Product",
         links: [
-          { label: "Live Demo", href: "/#demo" },
-          { label: "Sample Client Link", href: "/c/demo" },
-          { label: "Features", href: "/#features" },
+          { label: "Interactive Demo", href: "/#demo" },
+          { label: "Live Client Link", href: "/c/demo" },
+          { label: "5-Stage Workflow", href: "/#how-it-works" },
           { label: "Pricing", href: "/#pricing" },
         ],
       },

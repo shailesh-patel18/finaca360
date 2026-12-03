@@ -32,6 +32,9 @@ export const waitlistPainPatchSchema = z.object({
     "ghosted-quotes",
     "crm-bloat",
     "whatsapp-chaos",
+    "proposal-to-close",
+    "client-updates",
+    "repeat-retainers",
   ]),
 });
 

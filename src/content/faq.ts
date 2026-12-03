@@ -13,52 +13,52 @@ export const FAQ_CONTENT: FaqContent = {
   heading: "Questions, answered.",
   items: [
     {
-      id: "client-app-required",
-      question: "Do my clients need to install an app or create a login?",
+      id: "what-are-5-stages",
+      question: "How does the 5-stage client lifecycle work from start to finish?",
       answer:
-        "No. You build and manage deals inside the Finaca360 Android app, and your client opens a fast mobile browser link (like finaca360.app/c/project) to view the scope, approve, pay, and unlock files with zero login.",
+        "Every project moves along one clear 360-degree track visible to both sides: 1. Proposal (template + scope approval), 2. Kickoff (deposit link + start checklist), 3. Mid-Project (milestone progress updates), 4. Closing (pay-to-unlock final deliverables), and 5. Maintenance (ongoing support, requests, and repeat retainers).",
+    },
+    {
+      id: "what-industries",
+      question: "Can founders and freelancers in any industry use Finaca360?",
+      answer:
+        "Yes. Finaca360 includes ready-made templates for web & software agencies, consultants, event planners, coaching & training cohorts, videographers, and service contractors. Customize any milestone or scope step in 30 seconds.",
+    },
+    {
+      id: "client-app-required",
+      question: "Do my clients need to install an app or create an account?",
+      answer:
+        "Never. You manage projects inside the Finaca360 Android app, while your client opens one clean browser link (like finaca360.app/c/project) to approve proposals, see what is waiting on them, pay directly, and stay connected for ongoing maintenance with zero login.",
     },
     {
       id: "bank-or-tax",
-      question: "Do I need to connect my bank account or set up local taxes?",
+      question: "Do I have to connect a bank account or configure local taxes?",
       answer:
-        "Never. Finaca360 never connects to bank APIs, never holds your money, and does not calculate country taxes. You simply paste your own Stripe, PayPal, Wise, Razorpay, or bank transfer link directly into the deal.",
+        "No. Finaca360 stays simple by design: zero Open Banking logins, zero tax software clutter, and zero legal compliance bloat. Paste your own Stripe, PayPal, Wise, Razorpay, or transfer link right inside any project stage.",
     },
     {
-      id: "how-unlock-works",
-      question: "How does pay-to-unlock file delivery prevent unpaid final work?",
+      id: "how-closing-and-maintenance-work",
+      question: "How do Closing and Maintenance help me earn repeat business?",
       answer:
-        "You can show a preview image or status while keeping your final Google Drive, Figma, or ZIP download URL gated on the server. When you confirm payment in 1 tap on your phone, the final download button unlocks for your client immediately.",
-    },
-    {
-      id: "bot-open-alerts",
-      question: "Will WhatsApp link previews trigger fake open notifications?",
-      answer:
-        "No. Messaging apps crawl shared URLs to build preview cards. Finaca360 filters out crawler bots and waits for a real client browser session before sending a lock-screen push alert.",
+        "At Closing, preview files stay safe until settlement. Right after Closing, you flip the exact same client link into Maintenance mode so clients have a permanent place to send follow-up requests, book check-ins, and hire you again.",
     },
     {
       id: "why-pay-pro",
-      question: "Why pay $19/month when WhatsApp, Gmail, and Google Drive are free?",
+      question: "Why pay $19/month when WhatsApp, PDFs, and Google Drive are free?",
       answer:
-        "Free tools scatter quotes, files, and payment links across chats, give zero open alerts when a hot client reads your quote, and force you to hand over final Drive links on trust. Protecting just one $1,000 project pays for over 4 years of Pro.",
+        "Free tools lose proposals in chats, create endless 'any update?' messages mid-project, leave final files exposed, and let past clients forget you after closing. Closing just one extra project or keeping one $1,000 retainer client covers years of Pro.",
     },
     {
       id: "when-android-launch",
       question: "When does the Finaca360 Android app launch?",
       answer:
-        "This site is our pre-launch validation and early-access waitlist. Once we hit our 1,000 early-access request milestone from freelancers and small agencies, we move straight into shipping the Android release and inviting waitlist members in order.",
-    },
-    {
-      id: "how-add-data",
-      question: "How fast is it to create a client deal link on mobile?",
-      answer:
-        "Under 30 seconds. Pick a saved template (or dictate a 15-second voice note to format your scope), attach your saved payment link, and tap Share to send right into WhatsApp.",
+        "This website collects founding early-access requests first. Once we cross our 1,000-request milestone across industries, we move immediately into shipping the Android app and onboarding waitlist members in waves.",
     },
     {
       id: "privacy-and-opt-out",
       question: "What do you do with my waitlist email?",
       answer:
-        "We use your email solely to notify you as early access opens and apply your 3 months of Pro free. Every message has an unsubscribe link, or email finaca702@gmail.com anytime to delete your record.",
+        "We email you solely about early access and your 3 months of Pro free reward. Unsubscribe with one click anytime or write finaca702@gmail.com to delete your record.",
     },
   ],
 };
